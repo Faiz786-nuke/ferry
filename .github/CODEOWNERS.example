@@ -1,0 +1,9 @@
+# Copy to CODEOWNERS and replace the names with real GitHub teams or users.
+*                      your-org/ferry-maintainers
+# These can lose data or open access, so a second group must look at them.
+/internal/cutover/     your-org/ferry-maintainers your-org/database-reviewers
+/internal/pgmove/      your-org/ferry-maintainers your-org/database-reviewers
+/internal/store/       your-org/ferry-maintainers your-org/database-reviewers
+/internal/auth/        your-org/ferry-maintainers your-org/security-reviewers
+/internal/httpapi/     your-org/ferry-maintainers your-org/security-reviewers
+/.github/              your-org/ferry-maintainers your-org/security-reviewers

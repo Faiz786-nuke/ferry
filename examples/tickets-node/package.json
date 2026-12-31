@@ -1,0 +1,11 @@
+{
+  "name": "tickets-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sample for ferry convert: support tickets with API keys and comments, on Fastify 5 and Drizzle.",
+  "scripts": { "build": "tsc", "start": "node dist/server.js", "migrations": "drizzle-kit generate" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "drizzle-orm": "^0.45.0", "fastify": "^5.10.0", "pg": "^8.16.0" },
+  "devDependencies": { "@types/node": "^24.0.0", "@types/pg": "^8.15.0", "drizzle-kit": "^0.31.0", "typescript": "^5.8.0" }
+}

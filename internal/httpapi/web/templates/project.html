@@ -1,0 +1,42 @@
+{{define "activity"}}{{template "head" .}}{{$v := .Data}}
+<div class="title"><h1>Activity</h1><p class="small">Every change by a person or by Ferry. Entries can't be edited or deleted.</p></div>
+<div class="days">{{range $i, $d := $v.Days}}<section class="box" aria-labelledby="day-{{$i}}"><div class="head"><h2 id="day-{{$i}}">{{.Date}}</h2><span class="counter">{{len .Events}}</span></div>
+<ul class="list events">{{range .Events}}<li><span class="glyph {{.Tone}}">{{template "icon" .Icon}}</span><p class="what">{{.What}}</p>{{if .URL}}<a class="on" href="{{.URL}}">{{.Migration}}</a>{{else}}<span class="on"></span>{{end}}<span class="by small">{{.Actor}}</span><time class="small" datetime="{{iso .At}}">{{when .At}} UTC</time></li>{{end}}</ul></section>
+{{else}}<div class="box empty"><h2>Nothing happened yet</h2></div>{{end}}</div>
+{{if or $v.Older $v.Later}}<p class="pager">{{if $v.Later}}<a class="button" href="?">Newest</a>{{end}}{{if $v.Older}}<a class="button" href="?before={{$v.Older}}">Older</a>{{end}}</p>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "roles"}}{{range .}}<option value="{{.}}">{{.}}</option>{{end}}{{end}}
+
+{{define "people"}}{{template "head" .}}{{$v := .Data}}
+<div class="title"><h1>People and tokens</h1></div>
+{{with $v.Secret}}<section class="verdict good" aria-label="New token">{{template "mark" "good"}}<div><h2>Copy the new token now</h2><p>Ferry keeps only a fingerprint of it and can't show it again.</p><p class="secret"><code>{{.}}</code></p></div><button type="button" class="button js" data-copy="{{.}}" hidden>{{template "icon" "copy"}}Copy</button></section>{{end}}
+{{with $v.Errors}}<div class="note error" role="alert">{{range .}}<p>{{.}}.</p>{{end}}</div>{{end}}
+<div class="layout">
+<div class="main">
+<section class="box" aria-labelledby="h-people"><div class="head"><h2 id="h-people">People</h2><span class="counter">{{len $v.Members}}</span></div>
+<ul class="list people">{{range $i, $x := $v.Members}}<li><span class="avatar" aria-hidden="true">{{initial .Email}}</span><p class="what">{{.Email}}</p>
+{{if eq .Email $v.Me}}<span class="small">{{.Role}}, you</span>{{else}}<form method="post" action="{{$v.URL}}"><input type="hidden" name="do" value="set"><input type="hidden" name="email" value="{{.Email}}">
+<select name="role" aria-label="Role of {{.Email}}">{{range $v.Roles}}<option value="{{.}}"{{if eq . $x.Role}} selected{{end}}>{{.}}</option>{{end}}</select><button class="button">Save role</button></form>
+<details class="pop"><summary class="button danger">Remove</summary><div class="panel"><h2>Remove {{.Email}}?</h2><p>They lose access to this project at once. Their tokens keep working until you revoke them.</p>
+<form method="post" action="{{$v.URL}}"><input type="hidden" name="do" value="remove"><input type="hidden" name="email" value="{{.Email}}"><button class="button wide danger solid">Remove</button></form></div></details>{{end}}</li>{{end}}</ul>
+<form class="add" method="post" action="{{$v.URL}}"><input type="hidden" name="do" value="set">
+<div class="field grow"><label for="email">Email address</label><input id="email" name="email" type="email" required maxlength="254" autocomplete="off" value="{{$v.Email}}"></div>
+<div class="field"><label for="role">Role</label><select id="role" name="role">{{template "roles" $v.Roles}}</select></div><button class="button primary">Add person</button></form></section>
+
+<section class="box" aria-labelledby="h-tokens"><div class="head"><h2 id="h-tokens">Tokens</h2><span class="counter">{{len $v.Tokens}}</span></div>
+{{if $v.Tokens}}<ul class="list tokens">{{range $v.Tokens}}<li><span class="glyph {{if eq .State "Active"}}good{{end}}">{{template "icon" "key"}}</span><div class="what"><p><strong>{{.Name}}</strong> <span class="pill{{if eq .State "Active"}} good{{end}}">{{.State}}</span></p><p class="small">{{.Role}}, for {{.Owner}}, {{if eq .State "Expired"}}expired{{else}}expires{{end}} {{.ExpiresAt.UTC.Format "2 January 2006"}}</p></div>
+{{if eq .State "Active"}}<details class="pop"><summary class="button danger">Revoke</summary><div class="panel"><h2>Revoke {{.Name}}?</h2><p>It stops working at once. A proxy that uses it keeps its last configuration, but can't follow the migration any more.</p>
+<form method="post" action="{{$v.URL}}"><input type="hidden" name="do" value="revoke"><input type="hidden" name="token" value="{{.ID}}"><button class="button wide danger solid">Revoke</button></form></div></details>{{end}}</li>{{end}}</ul>
+{{else}}<p class="empty">No tokens yet. Proxies and the <code>ferry</code> command need one.</p>{{end}}
+{{with $v.TokenErrors}}<div class="note error inside" role="alert">{{range .}}<p>{{.}}.</p>{{end}}</div>{{end}}
+<form class="add" method="post" action="{{$v.URL}}"><input type="hidden" name="do" value="token">
+<div class="field grow"><label for="token-name">Name</label><input id="token-name" name="name" required maxlength="63" pattern="[a-z0-9][a-z0-9\-]*" autocomplete="off" placeholder="proxy-eu" value="{{$v.Name}}"></div>
+<div class="field"><label for="token-role">Role</label><select id="token-role" name="role"><option value="proxy">proxy</option>{{template "roles" $v.Roles}}</select></div>
+<div class="field days-field"><label for="days">Days</label><input id="days" name="days" type="number" inputmode="numeric" min="1" max="365" required value="{{$v.Days}}"></div><button class="button">Create token</button></form></section>
+</div>
+<div class="side single"><section aria-labelledby="h-roles"><h2 id="h-roles">What each role can do</h2>
+<dl class="roles"><div><dt>viewer</dt><dd>Sees everything in the project</dd></div><div><dt>operator</dt><dd>Also creates, starts, pauses and rolls back migrations</dd></div><div><dt>approver</dt><dd>Also approves the database switch and finishes migrations</dd></div><div><dt>admin</dt><dd>Also manages people and tokens</dd></div><div><dt>proxy</dt><dd>Only for tokens: runs <code>ferry-proxy</code></dd></div></dl></section>
+<section aria-labelledby="h-two"><h2 id="h-two">Two people for a switch</h2><p class="small">Whoever requests a database switch can't approve it. A token counts as the person who created it.</p></section></div>
+</div>
+{{template "foot" .}}{{end}}

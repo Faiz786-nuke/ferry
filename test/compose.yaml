@@ -1,0 +1,18 @@
+# Two separate PostgreSQL servers for integration and end-to-end tests.
+# Data is kept in memory and vanishes with the containers.
+name: ferry-test
+x-pg: &pg
+  image: postgres:17-alpine
+  environment: { POSTGRES_PASSWORD: test-only }
+  command: ["postgres", "-c", "wal_level=logical", "-c", "max_connections=500", "-c", "max_replication_slots=50",
+            "-c", "max_wal_senders=50", "-c", "max_logical_replication_workers=50", "-c", "max_worker_processes=60",
+            "-c", "max_sync_workers_per_subscription=4"]
+  tmpfs: [/var/lib/postgresql/data]
+  healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres"], interval: 1s, retries: 30 }
+services:
+  pg-old:
+    <<: *pg
+    ports: ["127.0.0.1:55432:5432"]
+  pg-new:
+    <<: *pg
+    ports: ["127.0.0.1:55433:5432"]

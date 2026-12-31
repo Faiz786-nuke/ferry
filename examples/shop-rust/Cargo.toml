@@ -1,0 +1,47 @@
+# Written by Ferry. Only these packages may be used; don't change this file.
+[package]
+name = "service"
+version = "0.0.0"
+edition = "2024"
+publish = false
+build = false
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
+base64 = "0.23"
+bcrypt = "0.19"
+bytes = "1.12"
+deadpool-postgres = "0.15.0"
+flate2 = "1.2"
+futures-util = { version = "0.3", default-features = false }
+http-body-util = "0.1.5"
+hyper = { version = "1.13", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["http1", "server", "server-graceful", "tokio"] }
+jiff = "1.1"
+jsonwebtoken = { version = "12", default-features = false, features = ["aws_lc_rs"] }
+percent-encoding = "2.3"
+rand = "0.10"
+regex = "1.13"
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+rustls-native-certs = "0.8"
+ryu-js = "1"
+scrypt = { version = "0.12", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order", "raw_value", "unbounded_depth"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-postgres = { version = "0.7.19", features = ["with-jiff-1", "with-serde_json-1"] }
+tokio-postgres-rustls = "0.14"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "json"] }
+
+[dev-dependencies]
+hyper = { version = "1.13", features = ["client"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.cargo]
+unused_dependencies = "allow"
+
+[profile.release]
+strip = "debuginfo"

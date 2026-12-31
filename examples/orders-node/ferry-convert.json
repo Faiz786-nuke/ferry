@@ -1,0 +1,10 @@
+{
+  "schema": "../schema.sql",
+  "routes": [
+    { "method": "GET", "path": "/healthz" },
+    { "method": "POST", "path": "/orders" },
+    { "method": "GET", "path": "/orders" },
+    { "method": "GET", "path": "/orders/:id" },
+    { "method": "PATCH", "path": "/orders/:id" }
+  ]
+}

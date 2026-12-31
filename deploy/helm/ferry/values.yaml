@@ -1,0 +1,50 @@
+image:
+  repository: ferry
+  tag: ""              # defaults to the chart's appVersion; prefer a digest
+  digest: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# Secret with FERRY_DATABASE_URL, and FERRY_OIDC_CLIENT_SECRET if sign-in is on.
+controlSecret: ferry-control
+# Secret with FERRY_DSN_* entries for the databases being moved. Only the worker sees it.
+databaseSecret: ferry-databases
+
+control:
+  replicas: 2
+  baseURL: ""          # required, for example https://ferry.example.com
+  upstreamAllow: ""    # required, for example "orders-*:8080"
+  trustedProxies: ""   # networks of your ingress, for example 10.0.0.0/8
+  oidc: { issuer: "", clientID: "" }
+  resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { memory: 512Mi } }
+  ingress: { enabled: false, className: "", host: "", tlsSecret: "", annotations: {} }
+
+worker:
+  replicas: 2
+  resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { memory: 1Gi } }
+
+# Enable after creating a migration and a token with the proxy role.
+proxy:
+  enabled: false
+  replicas: 3
+  projectID: ""
+  migrationID: ""
+  tokenSecret: ferry-proxy   # Secret with FERRY_TOKEN
+  trustedProxies: ""
+  service: { type: ClusterIP, port: 80 }
+  resources: { requests: { cpu: 500m, memory: 256Mi }, limits: { memory: 1Gi } }
+
+backup:
+  enabled: false
+  image: ferry-backup:0.1.0
+  schedule: "15 * * * *"
+  keepDays: 30
+  recipient: ""        # public age key; keep the private key outside the cluster
+  claim: ""            # existing PersistentVolumeClaim, on other storage than the database
+
+monitoring:
+  serviceMonitor: false   # needs the Prometheus Operator
+  rules: false
+
+networkPolicy: true
+tracing: { endpoint: "" }  # OpenTelemetry collector, for example http://otel-collector:4318

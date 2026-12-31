@@ -1,0 +1,811 @@
+{"method": "GET", "path": "/health"}
+{"method": "HEAD", "path": "/health"}
+{"method": "GET", "path": "/health/"}
+{"method": "POST", "path": "/health"}
+{"method": "GET", "path": "/nothing?x=1"}
+{"method": "GET", "path": "/Health"}
+{"method": "GET", "path": "/links"}
+{"method": "GET", "path": "/links/"}
+{"method": "HEAD", "path": "/links"}
+{"method": "POST", "path": "/links", "json": {"code": "abc", "url": "https://a.example/x?y=1&z=ü"}}
+{"method": "POST", "path": "/links", "json": {"code": "with-tags", "url": "http://b.example", "weight": 2.345, "active": false, "options": {"z": 1, "a": {"b": [1, null, "x"]}}, "tags": ["zeta", "alpha", "Beta"]}}
+{"method": "GET", "path": "/links/{{10.body.id}}"}
+{"method": "GET", "path": "/links/{{11.body.id}}"}
+{"method": "GET", "path": "/links/1"}
+{"method": "HEAD", "path": "/links/1"}
+{"method": "GET", "path": "/links/2"}
+{"method": "GET", "path": "/links/999"}
+{"method": "GET", "path": "/links/0"}
+{"method": "GET", "path": "/links/-1"}
+{"method": "GET", "path": "/links/abc"}
+{"method": "GET", "path": "/links/1.5"}
+{"method": "GET", "path": "/links/1.0"}
+{"method": "GET", "path": "/links/01"}
+{"method": "GET", "path": "/links/1e0"}
+{"method": "GET", "path": "/links/%31"}
+{"method": "GET", "path": "/links/2147483648"}
+{"method": "GET", "path": "/links/2147483647"}
+{"method": "GET", "path": "/links/+1"}
+{"method": "GET", "path": "/links/%201"}
+{"method": "GET", "path": "/links/0x1"}
+{"method": "GET", "path": "/links/true"}
+{"method": "GET", "path": "/links/null"}
+{"method": "GET", "path": "/links/1/"}
+{"method": "GET", "path": "/links//"}
+{"method": "GET", "path": "/links?tag=public"}
+{"method": "GET", "path": "/links?tag=help"}
+{"method": "GET", "path": "/links?tag=none"}
+{"method": "GET", "path": "/links?tag="}
+{"method": "GET", "path": "/links?search=EXAMPLE"}
+{"method": "GET", "path": "/links?search=%25"}
+{"method": "GET", "path": "/links?search=_ocs"}
+{"method": "GET", "path": "/links?search=docs&tag=public"}
+{"method": "GET", "path": "/links?limit=1"}
+{"method": "GET", "path": "/links?limit=1&page=2"}
+{"method": "GET", "path": "/links?limit=50"}
+{"method": "GET", "path": "/links?limit=51"}
+{"method": "GET", "path": "/links?limit=0"}
+{"method": "GET", "path": "/links?limit=x"}
+{"method": "GET", "path": "/links?limit="}
+{"method": "GET", "path": "/links?limit=1.0"}
+{"method": "GET", "path": "/links?limit=1.5"}
+{"method": "GET", "path": "/links?page=0"}
+{"method": "GET", "path": "/links?page=9"}
+{"method": "GET", "path": "/links?active=true"}
+{"method": "GET", "path": "/links?active=false"}
+{"method": "GET", "path": "/links?active=1"}
+{"method": "GET", "path": "/links?active="}
+{"method": "GET", "path": "/links?active=yes"}
+{"method": "GET", "path": "/links?active=TRUE"}
+{"method": "GET", "path": "/links?tag=a&tag=b"}
+{"method": "GET", "path": "/links?limit=1&limit=2"}
+{"method": "GET", "path": "/links?other=1"}
+{"method": "GET", "path": "/links?search=a+b"}
+{"method": "GET", "path": "/links?search=%C3%BC"}
+{"method": "GET", "path": "/links?limit=%202"}
+{"method": "GET", "path": "/links?page=2&limit=2"}
+{"method": "GET", "path": "/links?tag[]=public"}
+{"method": "GET", "path": "/links?search=a%00b"}
+{"method": "POST", "path": "/links", "json": {}}
+{"method": "POST", "path": "/links", "json": {"code": "abc"}}
+{"method": "POST", "path": "/links", "json": {"url": "x"}}
+{"method": "POST", "path": "/links", "json": {"code": "a", "url": "x"}}
+{"method": "POST", "path": "/links", "json": {"code": "UP", "url": "x"}}
+{"method": "POST", "path": "/links", "json": {"code": "ccccccccccccccccccccc", "url": "x"}}
+{"method": "POST", "path": "/links", "json": {"code": "okk", "url": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"}}
+{"method": "POST", "path": "/links", "json": {"code": null, "url": "x"}}
+{"method": "POST", "path": "/links", "json": {"code": 123, "url": "x"}}
+{"method": "POST", "path": "/links", "json": {"code": true, "url": "y"}}
+{"method": "POST", "path": "/links", "json": {"code": "obj", "url": {}}}
+{"method": "POST", "path": "/links", "json": {"code": "arr", "url": ["one"]}}
+{"method": "POST", "path": "/links", "json": {"code": "arr2", "url": ["one", "two"]}}
+{"method": "POST", "path": "/links", "json": {"code": "w1", "url": "x", "weight": "3.5"}}
+{"method": "POST", "path": "/links", "json": {"code": "w2", "url": "x", "weight": "x"}}
+{"method": "POST", "path": "/links", "json": {"code": "w3", "url": "x", "weight": -1}}
+{"method": "POST", "path": "/links", "json": {"code": "w4", "url": "x", "weight": 1000}}
+{"method": "POST", "path": "/links", "json": {"code": "w5", "url": "x", "weight": 999.999}}
+{"method": "POST", "path": "/links", "json": {"code": "w6", "url": "x", "weight": null}}
+{"method": "POST", "path": "/links", "json": {"code": "w7", "url": "x", "weight": ""}}
+{"method": "POST", "path": "/links", "json": {"code": "w8", "url": "x", "weight": true}}
+{"method": "POST", "path": "/links", "json": {"code": "w9", "url": "x", "weight": 0.125}}
+{"method": "POST", "path": "/links", "json": {"code": "w10", "url": "x", "weight": []}}
+{"method": "POST", "path": "/links", "json": {"code": "a1", "url": "x", "active": "false"}}
+{"method": "POST", "path": "/links", "json": {"code": "a2", "url": "x", "active": 0}}
+{"method": "POST", "path": "/links", "json": {"code": "a3", "url": "x", "active": 2}}
+{"method": "POST", "path": "/links", "json": {"code": "a4", "url": "x", "active": null}}
+{"method": "POST", "path": "/links", "json": {"code": "a5", "url": "x", "active": "no"}}
+{"method": "POST", "path": "/links", "json": {"code": "o1", "url": "x", "options": []}}
+{"method": "POST", "path": "/links", "json": {"code": "o2", "url": "x", "options": "{}"}}
+{"method": "POST", "path": "/links", "json": {"code": "o3", "url": "x", "options": null}}
+{"method": "POST", "path": "/links", "json": {"code": "o4", "url": "x", "options": {"n": 1.0, "big": 12345678901234567890, "s": "é "}}}
+{"method": "POST", "path": "/links", "json": {"code": "t1", "url": "x", "tags": "single"}}
+{"method": "POST", "path": "/links", "json": {"code": "t2", "url": "x", "tags": ["a", "a"]}}
+{"method": "POST", "path": "/links", "json": {"code": "t3", "url": "x", "tags": ["a", "b", "c", "d"]}}
+{"method": "POST", "path": "/links", "json": {"code": "t4", "url": "x", "tags": [""]}}
+{"method": "POST", "path": "/links", "json": {"code": "t5", "url": "x", "tags": [1, "1"]}}
+{"method": "POST", "path": "/links", "json": {"code": "t6", "url": "x", "tags": []}}
+{"method": "POST", "path": "/links", "json": {"code": "t7", "url": "x", "tags": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]}}
+{"method": "POST", "path": "/links", "json": {"code": "t8", "url": "x", "tags": [null]}}
+{"method": "POST", "path": "/links", "json": {"code": "t9", "url": "x", "tags": null}}
+{"method": "POST", "path": "/links", "json": {"code": "t10", "url": "x", "tags": [1.5, true]}}
+{"method": "POST", "path": "/links", "json": {"code": "t11", "url": "x", "tags": [{}]}}
+{"method": "POST", "path": "/links", "json": {"code": "extra", "url": "x", "id": 77, "clicks": 5, "foo": "bar"}}
+{"method": "POST", "path": "/links", "json": {"code": "abc", "url": "again"}}
+{"method": "POST", "path": "/links", "json": {"code": "new\n", "url": "x"}}
+{"method": "POST", "path": "/links", "json": {"code": "empty-url", "url": ""}}
+{"method": "POST", "path": "/links", "json": {"code": "emoji", "url": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"}}
+{"method": "POST", "path": "/links", "json": {"code": "emoji2", "url": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"}}
+{"method": "POST", "path": "/links", "json": {"code": "nul", "url": "a\u0000b"}}
+{"method": "POST", "path": "/links", "json": {"code": "nul2", "url": "x", "options": {"a": "\u0000"}}}
+{"method": "POST", "path": "/links", "json": []}
+{"method": "POST", "path": "/links", "json": null}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"dup\",\"url\":\"1\",\"url\":\"2\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{bad"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": ""}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"p\",\"__proto__\":{\"a\":1}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"constructor\":{\"prototype\":1}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/x-www-form-urlencoded"}, "text": "code=a"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "text/plain"}, "text": "hello"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json; charset=utf-8"}, "text": "{\"code\":\"cs\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "Application/JSON"}, "text": "{\"code\":\"cs2\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links"}
+{"method": "POST", "path": "/links", "text": "{\"code\":\"noct\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "\"text\""}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "5"}
+{"method": "POST", "path": "/links/", "json": {"code": "slash", "url": "x"}}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "﻿{\"code\":\"bom\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/vnd.api+json"}, "text": "{\"code\":\"vnd\",\"url\":\"x\"}"}
+{"method": "GET", "path": "/go/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"method": "GET", "path": "/links/11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"}
+{"method": "GET", "path": "/links/0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"}
+{"method": "GET", "path": "/links?page=Infinity"}
+{"method": "GET", "path": "/links?page=1e30"}
+{"method": "GET", "path": "/links?limit=-1e400"}
+{"method": "GET", "path": "/links;tag=help"}
+{"method": "GET", "path": "/links?tag=help;x"}
+{"method": "GET", "path": "/links?&&tag=help&"}
+{"method": "GET", "path": "/links?=1"}
+{"method": "GET", "path": "/links?tag=%zz"}
+{"method": "GET", "path": "/links?tag=help%20&search"}
+{"method": "GET", "path": "/%6cinks/1"}
+{"method": "HEAD", "path": "/links?limit=0"}
+{"method": "GET", "path": "/links?limit=2&active=true&tag=public&search=http"}
+{"method": "GET", "path": "/go/docs"}
+{"method": "GET", "path": "/go/docs"}
+{"method": "HEAD", "path": "/go/docs"}
+{"method": "GET", "path": "/go/none"}
+{"method": "GET", "path": "/go/none?a=b"}
+{"method": "GET", "path": "/go/"}
+{"method": "GET", "path": "/go"}
+{"method": "GET", "path": "/go/a/b"}
+{"method": "GET", "path": "/go/DOCS"}
+{"method": "GET", "path": "/go/a5"}
+{"method": "GET", "path": "/go/a1"}
+{"method": "GET", "path": "/go/abc"}
+{"method": "GET", "path": "/go/emoji"}
+{"method": "GET", "path": "/go/d%6fcs"}
+{"method": "GET", "path": "/go/a%2Fb"}
+{"method": "GET", "path": "/go/a%00"}
+{"method": "POST", "path": "/go/docs", "json": {}}
+{"method": "GET", "path": "/links/1"}
+{"method": "GET", "path": "/links"}
+{"method": "GET", "path": "/links?page=2"}
+{"method": "GET", "path": "/links?limit=50&search=x"}
+{"method": "GET", "path": "/links?tag=help"}
+{"method": "GET", "path": "/go/empty-url"}
+{"method": "PUT", "path": "/links", "json": {}}
+{"method": "PATCH", "path": "/links/1", "json": {}}
+{"method": "OPTIONS", "path": "/links"}
+{"method": "DELETE", "path": "/links/x"}
+{"method": "DELETE", "path": "/links/999"}
+{"method": "DELETE", "path": "/links/{{11.body.id}}"}
+{"method": "GET", "path": "/links/{{11.body.id}}"}
+{"method": "DELETE", "path": "/links/2", "header": {"Content-Type": "application/json"}, "text": "{}"}
+{"method": "DELETE", "path": "/links/1", "header": {"Content-Type": "application/json"}, "text": ""}
+{"method": "DELETE", "path": "/links/1", "header": {"Content-Type": "text/x"}, "text": "x"}
+{"method": "GET", "path": "/links/3", "header": {"Accept-Encoding": "gzip", "Origin": "http://x"}}
+{"method": "GET", "path": "/a%2Fb?q=<script>"}
+{"method": "DELETE", "path": "/nothing"}
+{"method": "PUT", "path": "/nothing", "header": {"Content-Type": "text/y"}, "text": "x"}
+{"method": "GET", "path": "//links"}
+{"method": "GET", "path": "/links/%ff"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{bad"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": ""}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "text/xml"}, "text": "<a/>"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "nonsense"}, "text": "x"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"__proto__\":1}"}
+{"method": "DELETE", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{"}
+{"method": "OPTIONS", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{"}
+{"method": "PUT", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json; charset"}, "text": "{}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json;"}, "text": "{}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json ; a=\"b;c\""}, "text": "{}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/jsonx"}, "text": "{}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "APPLICATION/JSON"}, "text": "{}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "text/plain;a=b"}, "text": "x"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json, text/plain"}, "text": "{}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "text/plain"}, "text": "x"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{"}
+{"method": "GET", "path": "/links?limit=1;page=2"}
+{"method": "GET", "path": "/links/1;x"}
+{"method": "GET", "path": "/links/1?x=%zz"}
+{"method": "GET", "path": "/links/%ff?x=1&x="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"rich\",\"url\":\"https://rich.example\",\"options\":{\"e\":[1E21,1e+21,1e20,123456789012345678901,1.5e21,1.25e-7,1e-6,1e-7,0.00001,-1E-10,1e100,-0,0.1,100,1e1,12.5e1],\"t\":\"\\\"\\\\\\/\\b\\f\\n\\r\\t\\u0001\\u001f \\u007f\\u00e9\\u2028\\ud83d\\ude00é😀\\uABCD\\uabcd\\u9A0f\\uffff\",\"n\":null,\"b\":[true,false],\"o\":{\"\":{}},\"\\nk\\\"\":[[]]}}"}
+{"method": "GET", "path": "/links/{{216.body.id}}"}
+{"method": "GET", "path": "/links?search=rich.example"}
+{"method": "GET", "path": "/links/{{216.body.id}}?a=1+2&b"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"half-0\",\"url\":\"x\",\"options\":{\"a\":\"\\ud83d\"}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"half-1\",\"url\":\"x\",\"options\":{\"a\":\"\\ud83dx\"}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"half-2\",\"url\":\"x\",\"options\":{\"a\":\"\\ude00\\ud83d\"}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"half-3\",\"url\":\"x\",\"options\":{\"a\":\"\\ud83d\\u0041\"}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"half-4\",\"url\":\"x\",\"options\":{\"a\":\"\\ufffd\"}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"half-5\",\"url\":\"x\",\"options\":{\"a\":[\"\\ud83d\\ud83d\\ude00\"]}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "\n\n {a"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "\r\n x"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "\r\r x"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "\t{} y"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{,}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"a\":1 \"b\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"a\":1,}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"a\",1}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"a\""}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"a\":"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"a\":1"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[1 2]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[1"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "["}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[1,"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[1,]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[-]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[1.]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[1.x]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[1e]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[1ex]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[1e+]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[01]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[1.5x]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[1E5x]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "-"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[-x]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "1 2"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "tru"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "trux"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "nul "}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "fals"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[truX]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"\\x\"]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"\\u12\"]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"\\u12"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"\\uZZZZ\"]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"\\u00fg\"]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"\\u00:0\"]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"\\u00@0\"]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"\\u00`0\"]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"\\ud83d\\uxx\"]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"a"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"a\\"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"a\u0001\"]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"a\u001f\"]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"a\n\"]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"😀\" x]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"￿\" x]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"\\ud83d\\ude00\":x}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"aaaaaaaaaaaaaaaaaaaaaaaaaaaa\":x,\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\":1}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "x\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",x"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" 1]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"x"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "123456789x"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"aaaaaaaaaaaaaaaaaaaaa\",x"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[\"aaaaaaaaaaaaaaaaaaaa\",x"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "x23456789012345678901"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "x2345678901234567890"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "undefined"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "NaN"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "Infinity"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[object Object]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[NaN]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"a\":undefined}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "\u000b{}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": " {}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"constructor\":{\"prototype\":1}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"a\":[{\"__proto__\":1}]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"\\u0063onstructor\":{\"prototype\":null}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[{\"\\u005f_proto__\":1}]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"constructor\":{\"x\":1}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"constructor\":1}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"a\":\"__proto__\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"x\":{\"prototype\":1}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"a\":{\"constructor\":[]}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": " \t\r\n{ \t\r\n\"a\" : [ 1E5 , 1e+5,-1.5e-3 ,0.0 , -0 ] }\r\n"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "\n\n {a"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "\r\n x"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "\r\r x"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "\t{} y"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{,}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"a\":1 \"b\"}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"a\":1,}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"a\",1}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"a\""}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"a\":"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"a\":1"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[1 2]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[1"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "["}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[1,"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[1,]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[-]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[1.]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[1.x]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[1e]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[1ex]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[1e+]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[01]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[1.5x]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[1E5x]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "-"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[-x]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "1 2"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "tru"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "trux"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "nul "}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "fals"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[truX]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"\\x\"]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"\\u12\"]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"\\u12"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"\\uZZZZ\"]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"\\u00fg\"]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"\\u00:0\"]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"\\u00@0\"]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"\\u00`0\"]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"\\ud83d\\uxx\"]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"a"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"a\\"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"a\u0001\"]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"a\u001f\"]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"a\n\"]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"😀\" x]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"￿\" x]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"\\ud83d\\ude00\":x}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"aaaaaaaaaaaaaaaaaaaaaaaaaaaa\":x,\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\":1}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "x\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",x"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" 1]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"x"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "123456789x"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"aaaaaaaaaaaaaaaaaaaaa\",x"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[\"aaaaaaaaaaaaaaaaaaaa\",x"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "x23456789012345678901"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "x2345678901234567890"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "undefined"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "NaN"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "Infinity"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[object Object]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[NaN]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"a\":undefined}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "\u000b{}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": " {}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"constructor\":{\"prototype\":1}}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"a\":[{\"__proto__\":1}]}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"\\u0063onstructor\":{\"prototype\":null}}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "[{\"\\u005f_proto__\":1}]"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"constructor\":{\"x\":1}}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"constructor\":1}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"a\":\"__proto__\"}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"x\":{\"prototype\":1}}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{\"a\":{\"constructor\":[]}}"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": " \t\r\n{ \t\r\n\"a\" : [ 1E5 , 1e+5,-1.5e-3 ,0.0 , -0 ] }\r\n"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "\n\n {a"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "\r\n x"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "\r\r x"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "\t{} y"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{,}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{\"a\":1 \"b\"}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{\"a\":1,}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{\"a\",1}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{\"a\""}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{\"a\":"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{\"a\":1"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[1 2]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[1"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "["}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[1,"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[1,]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[-]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[1.]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[1.x]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[1e]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[1ex]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[1e+]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[01]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[1.5x]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[1E5x]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "-"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[-x]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "1 2"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "tru"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "trux"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "nul "}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "fals"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[truX]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"\\x\"]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"\\u12\"]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"\\u12"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"\\uZZZZ\"]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"\\u00fg\"]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"\\u00:0\"]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"\\u00@0\"]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"\\u00`0\"]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"\\ud83d\\uxx\"]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"a"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"a\\"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"a\u0001\"]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"a\u001f\"]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"a\n\"]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"😀\" x]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"￿\" x]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{\"\\ud83d\\ude00\":x}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{\"aaaaaaaaaaaaaaaaaaaaaaaaaaaa\":x,\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\":1}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "x\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",x"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" 1]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"x"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "123456789x"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"aaaaaaaaaaaaaaaaaaaaa\",x"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[\"aaaaaaaaaaaaaaaaaaaa\",x"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "x23456789012345678901"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "x2345678901234567890"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "undefined"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "NaN"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "Infinity"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[object Object]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[NaN]"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{\"a\":undefined}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "\u000b{}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": " {}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{\"constructor\":{\"prototype\":1}}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{\"a\":[{\"__proto__\":1}]}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "{\"\\u0063onstructor\":{\"prototype\":null}}"}
+{"method": "DELETE", "path": "/links/77777", "header": {"Content-Type": "application/json"}, "text": "[{\"\\u005f_proto__\":1}]"}
+{"method": "GET", "path": "/links/Infinity"}
+{"method": "GET", "path": "/links/+Infinity"}
+{"method": "GET", "path": "/links/-Infinity"}
+{"method": "GET", "path": "/links/0x1F"}
+{"method": "GET", "path": "/links/0X1f"}
+{"method": "GET", "path": "/links/0b1"}
+{"method": "GET", "path": "/links/0B1"}
+{"method": "GET", "path": "/links/0o7"}
+{"method": "GET", "path": "/links/0xg"}
+{"method": "GET", "path": "/links/0b2"}
+{"method": "GET", "path": "/links/0x:"}
+{"method": "GET", "path": "/links/0x@"}
+{"method": "GET", "path": "/links/0x"}
+{"method": "GET", "path": "/links/1E1"}
+{"method": "GET", "path": "/links/1e1"}
+{"method": "GET", "path": "/links/1e+1"}
+{"method": "GET", "path": "/links/1e-1"}
+{"method": "GET", "path": "/links/1_0"}
+{"method": "GET", "path": "/links/1,"}
+{"method": "GET", "path": "/links/1a"}
+{"method": "GET", "path": "/links/%E2%80%801"}
+{"method": "GET", "path": "/links/%E2%80%8A1"}
+{"method": "GET", "path": "/links/1%E2%80%8B"}
+{"method": "GET", "path": "/links/%EF%BB%BF1"}
+{"method": "GET", "path": "/links/%C2%A01"}
+{"method": "GET", "path": "/links/%09%0A%0B%0C%0D1"}
+{"method": "GET", "path": "/links/%E3%80%801"}
+{"method": "GET", "path": "/links/%E1%9A%801"}
+{"method": "GET", "path": "/links/%E2%80%A81"}
+{"method": "GET", "path": "/links/%E2%80%AF1"}
+{"method": "GET", "path": "/links/%E2%81%9F1"}
+{"method": "GET", "path": "/links/++1"}
+{"method": "GET", "path": "/links/+"}
+{"method": "GET", "path": "/links/-"}
+{"method": "GET", "path": "/links/-0"}
+{"method": "GET", "path": "/links/00"}
+{"method": "GET", "path": "/links/00x1"}
+{"method": "GET", "path": "/links/1x1"}
+{"method": "GET", "path": "/links/9x1"}
+{"method": "GET", "path": "/links/10"}
+{"method": "GET", "path": "/links/1e400"}
+{"method": "GET", "path": "/links/%20"}
+{"method": "GET", "path": "/links/0.0000001"}
+{"method": "GET", "path": "/links/1e-7"}
+{"method": "GET", "path": "/links/."}
+{"method": "GET", "path": "/links/1..2"}
+{"method": "DELETE", "path": "/links/9999Infinity"}
+{"method": "DELETE", "path": "/links/9999+Infinity"}
+{"method": "DELETE", "path": "/links/9999-Infinity"}
+{"method": "DELETE", "path": "/links/99990x1F"}
+{"method": "DELETE", "path": "/links/99990X1f"}
+{"method": "DELETE", "path": "/links/99990b1"}
+{"method": "DELETE", "path": "/links/99990B1"}
+{"method": "DELETE", "path": "/links/99990o7"}
+{"method": "DELETE", "path": "/links/99990xg"}
+{"method": "DELETE", "path": "/links/99990b2"}
+{"method": "DELETE", "path": "/links/99990x:"}
+{"method": "DELETE", "path": "/links/99990x@"}
+{"method": "DELETE", "path": "/links/99990x"}
+{"method": "DELETE", "path": "/links/99991E1"}
+{"method": "DELETE", "path": "/links/99991e1"}
+{"method": "DELETE", "path": "/links/99991e+1"}
+{"method": "DELETE", "path": "/links/99991e-1"}
+{"method": "DELETE", "path": "/links/99991_0"}
+{"method": "DELETE", "path": "/links/99991,"}
+{"method": "DELETE", "path": "/links/99991a"}
+{"method": "DELETE", "path": "/links/9999%E2%80%801"}
+{"method": "DELETE", "path": "/links/9999%E2%80%8A1"}
+{"method": "DELETE", "path": "/links/99991%E2%80%8B"}
+{"method": "DELETE", "path": "/links/9999%EF%BB%BF1"}
+{"method": "DELETE", "path": "/links/9999%C2%A01"}
+{"method": "DELETE", "path": "/links/9999%09%0A%0B%0C%0D1"}
+{"method": "DELETE", "path": "/links/9999%E3%80%801"}
+{"method": "DELETE", "path": "/links/9999%E1%9A%801"}
+{"method": "DELETE", "path": "/links/9999%E2%80%A81"}
+{"method": "DELETE", "path": "/links/9999%E2%80%AF1"}
+{"method": "DELETE", "path": "/links/9999%E2%81%9F1"}
+{"method": "DELETE", "path": "/links/9999++1"}
+{"method": "DELETE", "path": "/links/9999+"}
+{"method": "DELETE", "path": "/links/9999-"}
+{"method": "DELETE", "path": "/links/9999-0"}
+{"method": "DELETE", "path": "/links/999900"}
+{"method": "DELETE", "path": "/links/999900x1"}
+{"method": "DELETE", "path": "/links/99991x1"}
+{"method": "DELETE", "path": "/links/99999x1"}
+{"method": "DELETE", "path": "/links/999910"}
+{"method": "DELETE", "path": "/links/99991e400"}
+{"method": "DELETE", "path": "/links/9999%20"}
+{"method": "DELETE", "path": "/links/99990.0000001"}
+{"method": "DELETE", "path": "/links/99991e-7"}
+{"method": "DELETE", "path": "/links/9999."}
+{"method": "DELETE", "path": "/links/99991..2"}
+{"method": "GET", "path": "/links?limit=Infinity"}
+{"method": "GET", "path": "/links?limit=+Infinity"}
+{"method": "GET", "path": "/links?limit=-Infinity"}
+{"method": "GET", "path": "/links?limit=0x1F"}
+{"method": "GET", "path": "/links?limit=0X1f"}
+{"method": "GET", "path": "/links?limit=0b1"}
+{"method": "GET", "path": "/links?limit=0B1"}
+{"method": "GET", "path": "/links?limit=0o7"}
+{"method": "GET", "path": "/links?limit=0xg"}
+{"method": "GET", "path": "/links?limit=0b2"}
+{"method": "GET", "path": "/links?limit=0x:"}
+{"method": "GET", "path": "/links?limit=0x@"}
+{"method": "GET", "path": "/links?limit=0x"}
+{"method": "GET", "path": "/links?limit=1E1"}
+{"method": "GET", "path": "/links?limit=1e1"}
+{"method": "GET", "path": "/links?limit=1e+1"}
+{"method": "GET", "path": "/links?limit=1e-1"}
+{"method": "GET", "path": "/links?limit=1_0"}
+{"method": "GET", "path": "/links?limit=1,"}
+{"method": "GET", "path": "/links?limit=1a"}
+{"method": "GET", "path": "/links?limit=%E2%80%801"}
+{"method": "GET", "path": "/links?limit=%E2%80%8A1"}
+{"method": "GET", "path": "/links?limit=1%E2%80%8B"}
+{"method": "GET", "path": "/links?limit=%EF%BB%BF1"}
+{"method": "GET", "path": "/links?limit=%C2%A01"}
+{"method": "GET", "path": "/links?limit=%09%0A%0B%0C%0D1"}
+{"method": "GET", "path": "/links?limit=%E3%80%801"}
+{"method": "GET", "path": "/links?limit=%E1%9A%801"}
+{"method": "GET", "path": "/links?limit=%E2%80%A81"}
+{"method": "GET", "path": "/links?limit=%E2%80%AF1"}
+{"method": "GET", "path": "/links?limit=%E2%81%9F1"}
+{"method": "GET", "path": "/links?limit=++1"}
+{"method": "GET", "path": "/links?limit=+"}
+{"method": "GET", "path": "/links?limit=-"}
+{"method": "GET", "path": "/links?limit=-0"}
+{"method": "GET", "path": "/links?limit=00"}
+{"method": "GET", "path": "/links?limit=00x1"}
+{"method": "GET", "path": "/links?limit=1x1"}
+{"method": "GET", "path": "/links?limit=9x1"}
+{"method": "GET", "path": "/links?limit=10"}
+{"method": "GET", "path": "/links?limit=1e400"}
+{"method": "GET", "path": "/links?limit=%20"}
+{"method": "GET", "path": "/links?limit=0.0000001"}
+{"method": "GET", "path": "/links?limit=1e-7"}
+{"method": "GET", "path": "/links?limit=."}
+{"method": "GET", "path": "/links?limit=1..2"}
+{"method": "GET", "path": "/links?page=Infinity"}
+{"method": "GET", "path": "/links?page=+Infinity"}
+{"method": "GET", "path": "/links?page=-Infinity"}
+{"method": "GET", "path": "/links?page=0x1F"}
+{"method": "GET", "path": "/links?page=0X1f"}
+{"method": "GET", "path": "/links?page=0b1"}
+{"method": "GET", "path": "/links?page=0B1"}
+{"method": "GET", "path": "/links?page=0o7"}
+{"method": "GET", "path": "/links?page=0xg"}
+{"method": "GET", "path": "/links?page=0b2"}
+{"method": "GET", "path": "/links?page=0x:"}
+{"method": "GET", "path": "/links?page=0x@"}
+{"method": "GET", "path": "/links?page=0x"}
+{"method": "GET", "path": "/links?page=1E1"}
+{"method": "GET", "path": "/links?page=1e1"}
+{"method": "GET", "path": "/links?page=1e+1"}
+{"method": "GET", "path": "/links?page=1e-1"}
+{"method": "GET", "path": "/links?page=1_0"}
+{"method": "GET", "path": "/links?page=1,"}
+{"method": "GET", "path": "/links?page=1a"}
+{"method": "GET", "path": "/links?page=%E2%80%801"}
+{"method": "GET", "path": "/links?page=%E2%80%8A1"}
+{"method": "GET", "path": "/links?page=1%E2%80%8B"}
+{"method": "GET", "path": "/links?page=%EF%BB%BF1"}
+{"method": "GET", "path": "/links?page=%C2%A01"}
+{"method": "GET", "path": "/links?page=%09%0A%0B%0C%0D1"}
+{"method": "GET", "path": "/links?page=%E3%80%801"}
+{"method": "GET", "path": "/links?page=%E1%9A%801"}
+{"method": "GET", "path": "/links?page=%E2%80%A81"}
+{"method": "GET", "path": "/links?page=%E2%80%AF1"}
+{"method": "GET", "path": "/links?page=%E2%81%9F1"}
+{"method": "GET", "path": "/links?page=++1"}
+{"method": "GET", "path": "/links?page=+"}
+{"method": "GET", "path": "/links?page=-"}
+{"method": "GET", "path": "/links?page=-0"}
+{"method": "GET", "path": "/links?page=00"}
+{"method": "GET", "path": "/links?page=00x1"}
+{"method": "GET", "path": "/links?page=1x1"}
+{"method": "GET", "path": "/links?page=9x1"}
+{"method": "GET", "path": "/links?page=10"}
+{"method": "GET", "path": "/links?page=1e400"}
+{"method": "GET", "path": "/links?page=%20"}
+{"method": "GET", "path": "/links?page=0.0000001"}
+{"method": "GET", "path": "/links?page=1e-7"}
+{"method": "GET", "path": "/links?page=."}
+{"method": "GET", "path": "/links?page=1..2"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-637\",\"url\":\"x\",\"weight\":\"12\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-638\",\"url\":\"x\",\"weight\":\" 12.5 \"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-639\",\"url\":\"x\",\"weight\":\"0x1f\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-640\",\"url\":\"x\",\"weight\":\"1e2\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-641\",\"url\":\"x\",\"weight\":\"-0\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-642\",\"url\":\"x\",\"weight\":\"\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-643\",\"url\":\"x\",\"weight\":\" \"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-644\",\"url\":\"x\",\"weight\":\"+5\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-645\",\"url\":\"x\",\"weight\":\"abc\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-646\",\"url\":\"x\",\"weight\":999.999}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-647\",\"url\":\"x\",\"weight\":999.9999}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-648\",\"url\":\"x\",\"weight\":1e3}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-649\",\"url\":\"x\",\"weight\":1000}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-650\",\"url\":\"x\",\"weight\":1e-7}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-651\",\"url\":\"x\",\"weight\":0.0000001}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-652\",\"url\":\"x\",\"weight\":1e400}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-653\",\"url\":\"x\",\"weight\":-1e-9}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-654\",\"url\":\"x\",\"weight\":-0}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-655\",\"url\":\"x\",\"weight\":[7]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-656\",\"url\":\"x\",\"weight\":[\"8\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-657\",\"url\":\"x\",\"weight\":[]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-658\",\"url\":\"x\",\"weight\":[[]]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-659\",\"url\":\"x\",\"weight\":{}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-660\",\"url\":\"x\",\"weight\":false}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-661\",\"url\":\"x\",\"weight\":true}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-662\",\"url\":\"x\",\"weight\":\"Infinity\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-663\",\"url\":\"x\",\"weight\":\"1e400\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-664\",\"url\":\"x\",\"weight\":12.345}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-665\",\"url\":\"x\",\"weight\":12.355}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"w-666\",\"url\":\"x\",\"weight\":0.005}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-667\",\"url\":\"x\",\"tags\":[\"1\",1]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-668\",\"url\":\"x\",\"tags\":[1e21,1e-7]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-669\",\"url\":\"x\",\"tags\":[\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-670\",\"url\":\"x\",\"tags\":[\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-671\",\"url\":\"x\",\"tags\":[\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-672\",\"url\":\"x\",\"tags\":[0,false]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-673\",\"url\":\"x\",\"tags\":\"a\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-674\",\"url\":\"x\",\"tags\":[\"a\",\"b\",\"a\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-675\",\"url\":\"x\",\"tags\":[\"a\",\"b\",\"c\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-676\",\"url\":\"x\",\"tags\":[null,null]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-677\",\"url\":\"x\",\"active\":\"1\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-678\",\"url\":\"x\",\"active\":1}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-679\",\"url\":\"x\",\"active\":\"\",\"url\":null}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-680\",\"url\":\"x\",\"url\":0,\"x\":1,\"y\":2}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-681\",\"url\":\"x\",\"url\":false}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-682\",\"url\":\"x\",\"url\":1e21}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"g-683\",\"url\":\"x\",\"url\":-1.5e-8}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"cccccccccccccccccccc\",\"url\":\"uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"full\",\"url\":\"x\"}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       "}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"full2\",\"url\":\"x\"}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       "}
+{"method": "POST", "path": "/links", "json": {"code": "u-687", "url": "a\tb"}}
+{"method": "GET", "path": "/go/{{688.body.code}}"}
+{"method": "GET", "path": "/links/{{688.body.id}}"}
+{"method": "POST", "path": "/links", "json": {"code": "u-690", "url": "a\u0001"}}
+{"method": "GET", "path": "/go/{{691.body.code}}"}
+{"method": "GET", "path": "/links/{{691.body.id}}"}
+{"method": "POST", "path": "/links", "json": {"code": "u-693", "url": "a\u001f"}}
+{"method": "GET", "path": "/go/{{694.body.code}}"}
+{"method": "GET", "path": "/links/{{694.body.id}}"}
+{"method": "POST", "path": "/links", "json": {"code": "u-696", "url": "a b"}}
+{"method": "GET", "path": "/go/{{697.body.code}}"}
+{"method": "GET", "path": "/links/{{697.body.id}}"}
+{"method": "POST", "path": "/links", "json": {"code": "u-699", "url": "a~"}}
+{"method": "GET", "path": "/go/{{700.body.code}}"}
+{"method": "GET", "path": "/links/{{700.body.id}}"}
+{"method": "POST", "path": "/links", "json": {"code": "u-702", "url": "a"}}
+{"method": "GET", "path": "/go/{{703.body.code}}"}
+{"method": "GET", "path": "/links/{{703.body.id}}"}
+{"method": "POST", "path": "/links", "json": {"code": "u-705", "url": "a"}}
+{"method": "GET", "path": "/go/{{706.body.code}}"}
+{"method": "GET", "path": "/links/{{706.body.id}}"}
+{"method": "POST", "path": "/links", "json": {"code": "u-708", "url": "aÿ"}}
+{"method": "GET", "path": "/go/{{709.body.code}}"}
+{"method": "GET", "path": "/links/{{709.body.id}}"}
+{"method": "POST", "path": "/links", "json": {"code": "u-711", "url": "aĀ"}}
+{"method": "GET", "path": "/go/{{712.body.code}}"}
+{"method": "GET", "path": "/links/{{712.body.id}}"}
+{"method": "POST", "path": "/links", "json": {"code": "u-714", "url": "é"}}
+{"method": "GET", "path": "/go/{{715.body.code}}"}
+{"method": "GET", "path": "/links/{{715.body.id}}"}
+{"method": "GET", "path": "/links?tag=help&&"}
+{"method": "GET", "path": "/links?&tag=help"}
+{"method": "GET", "path": "/links?tag=he%6cp"}
+{"method": "GET", "path": "/links?t%61g=help"}
+{"method": "GET", "path": "/links?tag=he+lp"}
+{"method": "GET", "path": "/links?search=a+example"}
+{"method": "GET", "path": "/links?search=%C3%A9"}
+{"method": "GET", "path": "/links?search=%zz"}
+{"method": "GET", "path": "/links?search=%ff"}
+{"method": "GET", "path": "/links?search=%"}
+{"method": "GET", "path": "/links?search=%2"}
+{"method": "GET", "path": "/links?search=%2B"}
+{"method": "GET", "path": "/links?search"}
+{"method": "GET", "path": "/links?=help"}
+{"method": "GET", "path": "/links?=="}
+{"method": "GET", "path": "/links?tag==help"}
+{"method": "GET", "path": "/links?tag=help&tag"}
+{"method": "GET", "path": "/links?tag=help&tag=&tag=x"}
+{"method": "GET", "path": "/links?search="}
+{"method": "GET", "path": "/links?limit=2#x"}
+{"method": "GET", "path": "/links?limit=2;x"}
+{"method": "GET", "path": "/go/d%4Fcs"}
+{"method": "GET", "path": "/go/docs%2F"}
+{"method": "GET", "path": "/go/do%63s"}
+{"method": "GET", "path": "/go/doc%73"}
+{"method": "GET", "path": "/go/%64ocs?x"}
+{"method": "GET", "path": "/g%6F/docs"}
+{"method": "GET", "path": "/go/%C3%A9"}
+{"method": "GET", "path": "/go/rich"}
+{"method": "GET", "path": "/go/docs/"}
+{"method": "GET", "path": "/go//"}
+{"method": "GET", "path": "/links/%2F"}
+{"method": "GET", "path": "/links/1%2F"}
+{"method": "GET", "path": "/links/1%3F"}
+{"method": "GET", "path": "/li%6eks"}
+{"method": "GET", "path": "/links%2F1"}
+{"method": "GET", "path": "/%2Flinks"}
+{"method": "GET", "path": "/links/%25"}
+{"method": "GET", "path": "/links/1%23x"}
+{"method": "GET", "path": "/a%3Ab%40?x=1"}
+{"method": "GET", "path": "/a%2525"}
+{"method": "DELETE", "path": "/links/1%2F"}
+{"method": "DELETE", "path": "/go/docs"}
+{"method": "POST", "path": "/links/1%2F"}
+{"method": "POST", "path": "/go/docs"}
+{"method": "DELETE", "path": "/links/88888", "header": {"Content-Type": "application/json; charset=utf-8"}, "text": "x"}
+{"method": "DELETE", "path": "/links/88888", "header": {"Content-Type": "text/plain"}, "text": "x"}
+{"method": "DELETE", "path": "/links/88888", "text": "x"}
+{"method": "PUT", "path": "/nope", "text": "x"}
+{"method": "PUT", "path": "/nope", "header": {"Content-Type": "text/plain"}, "text": "x"}
+{"method": "DELETE", "path": "/links/88888", "header": {"Content-Type": "application/json; charset=utf-8"}, "text": "{}"}
+{"method": "DELETE", "path": "/links/88888", "header": {"Content-Type": "text/plain"}, "text": "{}"}
+{"method": "DELETE", "path": "/links/88888", "text": "{}"}
+{"method": "PUT", "path": "/nope", "text": "{}"}
+{"method": "PUT", "path": "/nope", "header": {"Content-Type": "text/plain"}, "text": "{}"}
+{"method": "DELETE", "path": "/links/88888", "header": {"Content-Type": "application/json; charset=utf-8"}, "text": ""}
+{"method": "DELETE", "path": "/links/88888", "header": {"Content-Type": "text/plain"}, "text": ""}
+{"method": "DELETE", "path": "/links/88888", "text": ""}
+{"method": "PUT", "path": "/nope", "text": ""}
+{"method": "PUT", "path": "/nope", "header": {"Content-Type": "text/plain"}, "text": ""}
+{"method": "DELETE", "path": "/links/88888", "header": {"Content-Type": "application/json"}, "text": "{}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              "}
+{"method": "DELETE", "path": "/links/88888", "header": {"Content-Type": "application/json"}, "text": "{}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               "}
+{"method": "PUT", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              "}
+{"method": "PUT", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               "}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "eyJjb2RlIjoiY3V0LTAiLCJ1cmwiOiL//nwifQ=="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "//4="}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "body": "WyL//g=="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "eyJjb2RlIjoiY3V0LTEiLCJ1cmwiOiLignwifQ=="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "4oI="}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "body": "WyLigg=="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "eyJjb2RlIjoiY3V0LTIiLCJ1cmwiOiLigmF8In0="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "4oJh"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "body": "WyLigmE="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "eyJjb2RlIjoiY3V0LTMiLCJ1cmwiOiLwn5h8In0="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "8J+Y"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "body": "WyLwn5g="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "eyJjb2RlIjoiY3V0LTQiLCJ1cmwiOiLwn5jignwifQ=="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "8J+Y4oI="}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "body": "WyLwn5jigg=="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "eyJjb2RlIjoiY3V0LTUiLCJ1cmwiOiLAgHwifQ=="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "wIA="}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "body": "WyLAgA=="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "eyJjb2RlIjoiY3V0LTYiLCJ1cmwiOiLtoIB8In0="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "7aCA"}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "body": "WyLtoIA="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "eyJjb2RlIjoiY3V0LTciLCJ1cmwiOiLifCJ9"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "4g=="}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "body": "WyLi"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "eyJjb2RlIjoiY3V0LTgiLCJ1cmwiOiL1gHwifQ=="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "9YA="}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "body": "WyL1gA=="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "eyJjb2RlIjoiY3V0LTkiLCJ1cmwiOiKAgHwifQ=="}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "body": "gIA="}
+{"method": "POST", "path": "/nope", "header": {"Content-Type": "application/json"}, "body": "WyKAgA=="}

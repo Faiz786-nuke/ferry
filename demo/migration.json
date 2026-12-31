@@ -1,0 +1,20 @@
+{
+  "legacy": { "url": "http://orders-node:3000" },
+  "candidate": { "url": "http://orders-go:8080" },
+  "sticky": { "header": "X-User" },
+  "routes": [
+    { "method": "GET", "path": "/orders/{id}", "read_only": true, "compare_headers": ["Content-Type"] },
+    { "method": "GET", "path": "/orders", "read_only": true },
+    { "method": "POST", "path": "/orders", "idempotency_header": "Idempotency-Key" }
+  ],
+  "shadow": { "min_compared": 500, "min_duration": "15s" },
+  "canary": { "steps": [1, 5, 25, 50, 100], "step_min_time": "10s", "step_min_requests": 5 },
+  "health": { "window": "15s", "min_requests": 20 },
+  "observe": "1m",
+  "data": {
+    "source_ref": "env:FERRY_DSN_OLD",
+    "target_ref": "env:FERRY_DSN_NEW",
+    "candidate_url": "http://orders-go-new-db:8080",
+    "disk_confirmed": true
+  }
+}

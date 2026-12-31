@@ -1,0 +1,273 @@
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"body\":null}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"body\":\"\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"body\":5}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"body\":[1]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"body\":[\"a\",\"b\"]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"body\":{}}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"body\":\"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"body\":\"ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"body\":\"a\\u0000b\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"priority\":\"HIGH\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"priority\":null}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"priority\":[\"low\"]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"priority\":1}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":\"abc\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":[\"abc\",\"abc\"]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":[\"ABC\"]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":[\"a1\"]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":[\"abcdefghijklm\"]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":[\"abc\\n\"]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":[null]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":[true]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":[\"a\",\"b\",\"c\",\"d\",\"e\"]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":null}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":[]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"labels\":{}}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":\"2024-02-29\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":\"2023-02-29\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":\"1900-02-29\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":\"2000-02-29\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":\"0000-02-29\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":\"0001-01-01\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":\"9999-12-31\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":\"2024-2-9\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":\"2024-02-29T00:00:00Z\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":\"\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":null}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":20240229}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":[\"2024-05-05\"]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"due\":false}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":\"5\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":\"5.555\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":1.005}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":1.115}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":0.125}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":0.375}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":2.675}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":99999}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":99999.001}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":-0}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":-0.001}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":1e-9}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":0.005}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":null}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":\"\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":true}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":\"abc\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":[1]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":\"Infinity\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"cost\":1e400}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"version\":9}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"status\":\"closed\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"id\":1,\"authorId\":2,\"ref\":\"x\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"title\":\"Again\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"title\":\"ab\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"title\":\"😀😀😀\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"title\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"title\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"title\":12345}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"title\":null}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"title\":[\"one\"]}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"title\":\"\\ud83dabc\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "[]"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "null"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "5"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "\"x\""}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"abc\""}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"abc\",}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"Title\":\"abc\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"abc\",\"__proto__\":{}}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"abc\",\"a\":{\"constructor\":{\"prototype\":1}}}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"abc\",\"constructor\":{\"prototype\":null}}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": ""}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "   "}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{'a':1}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "user-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "user-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"body\":null,\"priority\":\"low\"}"}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{\"title\":\"Held out\",\"body\":\"keep\"}"}
+{"method": "GET", "path": "/v1/me"}
+{"method": "POST", "path": "/v1/tickets", "header": {"Content-Type": "application/json"}, "text": "{"}
+{"method": "GET", "path": "/v1/me", "header": {"x-api-key": "AGENT-KEY"}}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "AGENT-KEY", "Content-Type": "application/json"}, "text": "{"}
+{"method": "GET", "path": "/v1/me", "header": {"x-api-key": " agent-key "}}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": " agent-key ", "Content-Type": "application/json"}, "text": "{"}
+{"method": "GET", "path": "/v1/me", "header": {"x-api-key": "agent-key, user-key"}}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "agent-key, user-key", "Content-Type": "application/json"}, "text": "{"}
+{"method": "GET", "path": "/v1/me", "header": {"x-api-key": "kéy"}}
+{"method": "POST", "path": "/v1/tickets", "header": {"x-api-key": "kéy", "Content-Type": "application/json"}, "text": "{"}
+{"method": "GET", "path": "/v1/me", "header": {"Authorization": "agent-key"}}
+{"method": "POST", "path": "/v1/tickets", "header": {"Authorization": "agent-key", "Content-Type": "application/json"}, "text": "{"}
+{"method": "GET", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/{{91.body.id}}", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets/{{91.body.id}}", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/{{90.body.id}}", "header": {"if-none-match": "\"v1\"", "x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/{{90.body.id}}", "header": {"if-none-match": "\"v1\", \"v2\"", "x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/{{90.body.id}}", "header": {"if-none-match": "W/\"v1\"", "x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets/{{90.body.id}}", "header": {"if-none-match": "*", "x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/{{90.body.id}}", "header": {"if-none-match": "v1", "x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/{{90.body.id}}", "header": {"if-none-match": "\"V1\"", "x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/{{90.body.id}}", "header": {"if-none-match": "", "x-api-key": "agent-key"}}
+{"method": "HEAD", "path": "/v1/tickets/{{90.body.id}}", "header": {"if-none-match": "\"v1\"", "x-api-key": "agent-key"}}
+{"method": "HEAD", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "user-key"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "user-key"}, "json": {"version": 1, "title": "New title"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "user-key"}, "json": {"version": 1, "title": "Late"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "user-key"}, "json": {"version": 2, "cost": null}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "user-key"}, "json": {"version": 3, "status": "waiting"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": 3, "status": "waiting"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": "4", "body": "text"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": 5.0, "labels": ["x"]}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": 6, "foo": 1}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": 7}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"title": "x"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": null, "title": "abc"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "user-key"}, "json": {"version": 7, "due": "2030-01-01", "cost": "9.999", "priority": "high"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "user-key"}, "json": {"version": 8, "title": "ab"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": 1.5, "title": "abc"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": -1, "title": "abc"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": 2147483648, "title": "abc"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": true, "title": "abc"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": 8, "status": "closed", "labels": []}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": 9, "title": "Closed?"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": 9, "status": null}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}, "json": {"version": 9, "status": "open", "title": "Reopened"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "json": {"version": 1, "title": "foreign"}}
+{"method": "PATCH", "path": "/v1/tickets/{{91.body.id}}", "header": {"x-api-key": "user-key"}, "json": {"version": 1, "title": "not mine"}}
+{"method": "PATCH", "path": "/v1/tickets/99999", "header": {"x-api-key": "agent-key"}, "json": {"version": 1, "title": "nobody"}}
+{"method": "PATCH", "path": "/v1/tickets/0", "header": {"x-api-key": "agent-key"}, "json": {"version": 1, "title": "zero"}}
+{"method": "PATCH", "path": "/v1/tickets/x", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{"}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}/", "header": {"x-api-key": "user-key"}, "json": {"version": 10, "title": "slash"}}
+{"method": "PATCH", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "user-key", "Content-Type": "text/plain"}, "text": "{\"version\":11,\"title\":\"plain\"}"}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "user-key"}, "json": {"text": "One"}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "user-key"}, "json": {"text": ""}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "user-key"}, "json": {"text": null}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "user-key"}, "json": {"text": 5}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "agent-key"}, "json": {"text": ["a"]}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "agent-key"}, "json": {"text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "agent-key"}, "json": {"text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "agent-key"}, "json": {"text": "n\u0000"}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "agent-key"}, "json": {"text": "t", "close": "false"}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "agent-key"}, "json": {"text": "t", "close": "no"}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "agent-key"}, "json": {"text": "t", "close": null}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "user-key"}, "json": {"text": "t", "close": 1, "more": 2}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "user-key"}, "json": {"text": "again", "close": true}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "user-key"}, "json": {"text": "after"}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "user-key"}, "json": {}}
+{"method": "POST", "path": "/v1/tickets/{{90.body.id}}/comments", "header": {"x-api-key": "user-key"}, "json": []}
+{"method": "GET", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "user-key"}}
+{"method": "POST", "path": "/v1/tickets/{{91.body.id}}/comments", "header": {"x-api-key": "user-key"}, "json": {"text": "x"}}
+{"method": "POST", "path": "/v1/tickets/9e15/comments", "header": {"x-api-key": "agent-key"}, "json": {"text": "x"}}
+{"method": "GET", "path": "/v1/tickets/1/comments", "header": {"x-api-key": "agent-key"}}
+{"method": "POST", "path": "/v1/tickets/1/comments/", "header": {"x-api-key": "agent-key"}, "json": {"text": "slash"}}
+{"method": "POST", "path": "/v1/tickets/1/Comments", "header": {"x-api-key": "agent-key"}, "json": {"text": "x"}}
+{"method": "GET", "path": "/v1/tickets?limit=1", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=2&sort=due", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=2&after=9", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=2&after=9", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?after=3&limit=100", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?after=0", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?after=-5", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?after=1.5", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?after=1.5", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?after=", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?after=", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?after=1e3", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?after=1e3", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?after=9223372036854775807", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?after=9223372036854775808", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=0", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=101", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=101", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=100", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=100", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=1e1", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=1e1", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=%2010", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=5&limit=6", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=5&limit=6", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?sort=due&limit=100", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?sort=due&limit=100", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?sort=old", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?sort=", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?sort=due&after=20&limit=5", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?status=open", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?status=closed&limit=50", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?status=", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?status=open&status=closed", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?status=OPEN", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?mine=true", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?mine=true", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?mine=1", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?mine=1", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?mine=yes", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?mine=&limit=3", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?mine=0", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?mine=0", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?q=held", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?q=held", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?q=HELD%20OUT&limit=100", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?q=%25", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?q=_&limit=3", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?q=%5C", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?q=%5C%25", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?q=%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?q=keep", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?q=keep", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets?q=%00", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?q=&limit=1", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?foo=1&limit=1", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?q=a+b", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?mine=true&status=waiting&q=e&sort=due&limit=7&after=1000", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=3#x", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets?limit=3#x", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/tickets/1.0", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/1e0", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/%201", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/0", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/-1", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/1.5", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/abc", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/9007199254740993", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/9223372036854775808", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/1e30", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/2", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/0x2", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/%31", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/+1", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/null", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/1%2F2", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/stats/", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/Stats", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/stats/x", "header": {"x-api-key": "agent-key"}}
+{"method": "DELETE", "path": "/v1/tickets/{{91.body.id}}", "header": {"x-api-key": "agent-key"}}
+{"method": "DELETE", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "user-key"}}
+{"method": "DELETE", "path": "/v1/tickets/{{90.body.id}}", "header": {"x-api-key": "agent-key"}}
+{"method": "DELETE", "path": "/v1/tickets/1", "header": {"x-api-key": "agent-key"}}
+{"method": "DELETE", "path": "/v1/tickets/0", "header": {"x-api-key": "agent-key"}}
+{"method": "DELETE", "path": "/v1/tickets/x", "header": {"x-api-key": "user-key"}}
+{"method": "DELETE", "path": "/v1/tickets/1e30", "header": {"x-api-key": "agent-key"}}
+{"method": "DELETE", "path": "/v1/tickets/77777", "header": {"x-api-key": "agent-key"}}
+{"method": "DELETE", "path": "/v1/tickets/{{3.body.id}}", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": ""}
+{"method": "DELETE", "path": "/v1/tickets/{{3.body.id}}", "header": {"x-api-key": "agent-key", "Content-Type": "application/json"}, "text": "{}"}
+{"method": "DELETE", "path": "/v1/tickets/{{3.body.id}}", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/stats", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/tickets/stats", "header": {"x-api-key": "user-key"}}
+{"method": "HEAD", "path": "/v1/tickets/stats", "header": {"x-api-key": "agent-key"}}
+{"method": "POST", "path": "/v1/tickets/stats", "header": {"x-api-key": "agent-key"}, "json": {}}
+{"method": "GET", "path": "/v1", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/V1/me", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/v1/me/", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/me//", "header": {"x-api-key": "user-key"}}
+{"method": "GET", "path": "/v1/me?x#y", "header": {"x-api-key": "user-key"}}
+{"method": "PUT", "path": "/v1/tickets", "header": {"x-api-key": "agent-key"}, "json": {"title": "abc"}}
+{"method": "OPTIONS", "path": "/v1/tickets", "header": {"x-api-key": "agent-key"}}
+{"method": "GET", "path": "/nope?x=é"}
+{"method": "GET", "path": "/%C3%A9/%2F"}
+{"method": "DELETE", "path": "/nope", "header": {"Content-Type": "text/plain"}, "text": "x"}

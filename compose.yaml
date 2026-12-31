@@ -1,0 +1,94 @@
+# Demo of a complete migration on one computer. Start it with ./demo/run.sh.
+# Every password here is for the demo only.
+name: ferry-demo
+x-pg: &pg
+  image: postgres:17-alpine
+  environment: { POSTGRES_PASSWORD: demo-only }
+  command: ["postgres", "-c", "wal_level=logical", "-c", "max_replication_slots=20", "-c", "max_wal_senders=20"]
+  volumes: ["./examples/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro"]
+  healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"], interval: 1s, retries: 60 }
+x-ferry: &ferry
+  image: ferry:demo
+  build: .
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+x-dsn: &dsn
+  FERRY_DATABASE_URL: postgres://postgres:demo-only@pg-control/postgres?sslmode=disable
+x-orders: &orders
+  image: ferry-examples:demo
+  build: { context: ., dockerfile: examples/Dockerfile }
+
+services:
+  pg-old: *pg
+  pg-new: *pg
+  pg-control:
+    <<: *pg
+    volumes: []
+
+  orders-node:
+    <<: *orders
+    environment: { DATABASE_URL: "postgres://postgres:demo-only@pg-old/postgres?sslmode=disable", PORT: "3000" }
+    depends_on: { pg-old: { condition: service_healthy } }
+  orders-go:
+    <<: *orders
+    command: ["orders-go"]
+    environment: { DATABASE_URL: "postgres://postgres:demo-only@pg-old/postgres?sslmode=disable" }
+    depends_on: { pg-old: { condition: service_healthy } }
+  orders-go-new-db:
+    <<: *orders
+    command: ["orders-go"]
+    environment: { DATABASE_URL: "postgres://postgres:demo-only@pg-new/postgres?sslmode=disable" }
+    depends_on: { pg-new: { condition: service_healthy } }
+
+  # Sign-in for the demo. Browsers resolve *.localhost to this computer.
+  dex:
+    image: ghcr.io/dexidp/dex:v2.43.1
+    command: ["dex", "serve", "/etc/dex/config.yaml"]
+    volumes: ["./demo/dex.yaml:/etc/dex/config.yaml:ro"]
+    ports: ["127.0.0.1:5556:5556"]
+    networks: { default: { aliases: [dex.localhost] } }
+
+  control:
+    <<: *ferry
+    environment:
+      <<: *dsn
+      FERRY_AUTO_MIGRATE: "true"
+      FERRY_BASE_URL: http://localhost:8081
+      FERRY_UPSTREAM_ALLOW: "orders-*:*"
+      FERRY_OIDC_ISSUER: http://dex.localhost:5556/dex
+      FERRY_OIDC_CLIENT_ID: ferry
+      FERRY_OIDC_CLIENT_SECRET: demo-only
+    ports: ["127.0.0.1:8081:8080"]
+    healthcheck: { test: ["CMD", "ferry-control", "healthcheck", "http://127.0.0.1:9090/readyz"], interval: 1s, retries: 60 }
+    restart: on-failure
+    depends_on: { pg-control: { condition: service_healthy }, dex: { condition: service_started } }
+  worker:
+    <<: *ferry
+    command: ["ferry-worker"]
+    environment:
+      <<: *dsn
+      FERRY_DSN_OLD: postgres://postgres:demo-only@pg-old/postgres?sslmode=disable
+      FERRY_DSN_NEW: postgres://postgres:demo-only@pg-new/postgres?sslmode=disable
+    depends_on: { control: { condition: service_healthy } }
+  proxy:
+    <<: *ferry
+    command: ["ferry-proxy"]
+    environment:
+      FERRY_CONTROL_URL: http://control:8080
+      FERRY_TOKEN: ${DEMO_PROXY_TOKEN:-}
+      FERRY_PROJECT_ID: ${DEMO_PROJECT:-}
+      FERRY_MIGRATION_ID: ${DEMO_MIGRATION:-}
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck: { test: ["CMD", "ferry-control", "healthcheck", "http://127.0.0.1:9090/readyz"], interval: 1s, retries: 60 }
+    depends_on: { control: { condition: service_healthy } }
+  load:
+    <<: *orders
+    command: ["load", "-url", "http://proxy:8080"]
+    depends_on: { proxy: { condition: service_healthy } }
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    volumes: ["./demo/prometheus.yaml:/etc/prometheus/prometheus.yml:ro", "./deploy/monitoring/alerts.yaml:/etc/prometheus/alerts.yaml:ro"]
+    ports: ["127.0.0.1:9091:9090"]

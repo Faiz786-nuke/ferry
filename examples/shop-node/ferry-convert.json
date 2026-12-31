@@ -1,0 +1,6 @@
+{
+  "build": "build",
+  "start": ["node", "dist/server.js"],
+  "schema": "schema.sql",
+  "env": { "JWT_SECRET": "only-for-tests-0123456789abcdef" }
+}

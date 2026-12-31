@@ -1,0 +1,78 @@
+{{define "stat"}}<strong><i class="key {{index . 0}}"></i><span class="sr">{{if eq (index . 0) "old"}}Old{{else}}New{{end}} service: </span>{{index . 1}}</strong> {{end}}
+
+{{define "mark"}}<span class="mark {{.}}">{{if eq . "good"}}{{template "icon" "check"}}{{else if eq . "error"}}{{template "icon" "cross"}}{{else if eq . "warn"}}{{template "icon" "warn"}}{{else if eq . "same"}}{{template "icon" "same"}}{{else}}{{template "icon" "clock"}}{{end}}</span>{{end}}
+
+{{define "event"}}<li><span>{{.What}}</span><span class="small">{{.Actor}}, <time datetime="{{iso .At}}">{{when .At}} UTC</time></span></li>{{end}}
+
+{{define "change"}}{{if .Change}}<span class="change {{.Tone}}">{{if eq .Tone "good"}}{{template "icon" "down"}}{{else if eq .Tone "warn"}}{{template "icon" "up"}}{{end}}{{.Change}}</span>{{end}}{{end}}
+
+{{define "migration"}}{{template "head" .}}{{$d := .Data}}{{$m := $d.S.Migration}}
+<section class="box channel" aria-label="Where requests go">
+<div class="head"><div id="next" role="status" data-live><p{{if blocked $d.S.Next}} class="blocked"{{end}}><strong>{{phase $m.Phase}}{{if $m.Paused}} (paused){{end}}:</strong> {{$d.S.Next}}</p></div>{{template "motion"}}</div>
+<div class="crossing"><div class="flow"><div id="pipes" data-live>{{template "pipes" $d.Flow}}</div><canvas aria-hidden="true"></canvas>
+<div class="users" id="users" data-live><p>Your users</p><p class="small">{{if $d.Flow.Rate}}{{num $d.Flow.Rate}} requests per second{{else}}No requests right now{{end}}</p></div>
+<p class="gate" aria-hidden="true"><img src="{{asset "icon.svg"}}" alt="" width="40" height="40"></p></div>
+<div class="ends" id="crossing" data-live>
+<div><strong data-count>{{$d.Flow.Old}}%</strong><p>Old service</p><p class="small">{{host $m.Spec.Legacy.URL}}</p></div>
+<div><strong data-count>{{$d.Flow.Weight}}%</strong><p>New service</p><p class="small">{{host $m.Spec.Candidate.URL}}</p></div>
+</div></div>
+<div class="steps"><ol id="phases" aria-label="Steps" data-live>{{range $d.Phases}}<li class="{{if .Now}}now{{else if .Done}}done{{end}}"{{if .Now}} aria-current="step"{{end}}><button type="button" data-name="{{phase .Phase}}" data-help="{{.Help}}"><span class="dot">{{if .Done}}{{template "icon" "check"}}{{end}}</span><span class="step">{{phase .Phase}}</span>
+{{if .Shares}}<span class="shares">{{range .Shares}}<span class="{{if .Now}}now{{else if .Done}}done{{end}}">{{.Percent}}%</span> {{end}}</span>{{else if .Took}}<span class="lasted">{{.Took}}</span>{{else if .Now}}<span class="lasted">Now</span>{{end}}</button></li>{{end}}</ol></div>
+<div id="about" class="about" data-live>{{range $d.Phases}}{{if .Now}}<p>{{.Help}}</p>{{end}}{{end}}</div>
+</section>
+
+<div class="layout">
+<div class="main">
+<section class="box traffic" aria-labelledby="h-traffic"><div class="head"><h2 id="h-traffic">Traffic <span class="small">last {{span $m.Spec.Health.Window.D}}</span></h2>
+<p class="legend"><span><i class="key old"></i>Old service</span><span><i class="key new"></i>New service</span></p></div>
+<fieldset id="metric" class="stats"><legend class="sr">Show in the chart</legend>{{with $d.S.Observation}}
+<label><input type="radio" name="metric" value="0" aria-label="Requests" aria-describedby="stat-0" checked><span>Requests</span><span class="pairs" id="stat-0" data-live>{{template "stat" (list "old" (num .Legacy.Requests))}}{{template "stat" (list "new" (num .Candidate.Requests))}}</span></label>
+<label><input type="radio" name="metric" value="2" aria-label="Response time" aria-describedby="stat-2"><span>95% are faster than</span><span class="pairs" id="stat-2" data-live>{{template "stat" (list "old" (ms .Legacy.P95))}}{{template "stat" (list "new" (ms .Candidate.P95))}}</span></label>
+<label><input type="radio" name="metric" value="1" aria-label="Failed" aria-describedby="stat-1"><span>Failed</span><span class="pairs" id="stat-1" data-live>{{template "stat" (list "old" (failed .Legacy))}}{{template "stat" (list "new" (failed .Candidate))}}</span></label>
+{{end}}</fieldset>
+<div class="js" id="chart" hidden></div><div id="points" data-live hidden><span data-points="{{$d.Traffic}}"></span></div></section>
+
+<section class="box" aria-labelledby="h-speed"><div class="head"><h2 id="h-speed">Before and after</h2><a class="more-link" href="/p/{{$m.ProjectID}}/m/{{$m.ID}}/performance">Full performance report{{template "icon" "right"}}</a></div>
+<div id="speed" data-live><p class="lead">{{if ne $d.Speed.Tone "idle"}}{{template "mark" $d.Speed.Tone}}{{end}}{{$d.Speed.Title}}</p>{{if not $d.Speed.Figures}}<p class="small body tight">{{$d.Speed.Detail}}</p>{{end}}
+{{if $d.Speed.Figures}}<ul class="speeds">{{range $d.Speed.Figures}}<li><p>{{.Name}}</p><p class="ba"><span><i class="key old"></i><span class="sr">Before: </span>{{.Before}}</span> <span aria-hidden="true">&rarr;</span> <span><i class="key new"></i><span class="sr">After: </span>{{.After}}</span></p>{{template "change" .}}</li>{{end}}</ul>{{end}}</div></section>
+
+<section class="box" aria-labelledby="h-history"><div class="head"><h2 id="h-history">History</h2></div>
+<div id="history" class="body" data-live><ol class="log">{{range $d.Events}}{{template "event" .}}{{end}}</ol>
+{{if $d.Earlier}}<details class="more"><summary>Show {{len $d.Earlier}} earlier</summary><ol class="log">{{range $d.Earlier}}{{template "event" .}}{{end}}</ol></details>{{end}}</div></section>
+</div>
+
+<div class="side">
+<div id="needs" data-live>{{with $d.S.Forecast}}{{if .Needs}}<section aria-labelledby="h-needs"><h2 id="h-needs">Before the next step</h2>
+{{if .NextIn}}<p class="reading"><strong>{{about .NextIn}}</strong>{{if .AllIn}} <span class="line">All users could be on the new service in {{about .AllIn | lower}}, at the earliest.</span>{{end}}</p>{{end}}
+<ul class="checks">{{range .Needs}}<li>{{if .Met}}{{template "mark" "good"}}{{else if .Blocked}}{{template "mark" "warn"}}{{else}}{{template "mark" "idle"}}{{end}}<div><p>{{.Name}}</p>{{with .Detail}}<p class="small">{{.}}</p>{{end}}{{if and (not .Met) .Share}}<svg class="meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="track" width="100" height="6"/><rect class="fill" width="{{part .Share}}" height="6"/></svg>{{end}}</div>{{if and (not .Met) .Share}}<span class="took">{{part .Share}}%</span>{{end}}</li>{{end}}</ul></section>{{end}}{{end}}</div>
+<section aria-labelledby="h-guard"><h2 id="h-guard">Rollback guard</h2>
+<div id="guard" data-live>{{with $d.Guard}}{{if eq .State "on"}}
+<p class="reading"><strong>{{.Percent}}%</strong> of the evidence it takes to go back</p>
+<svg class="meter {{.Tone}}" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="track" width="100" height="6"/><rect class="fill" width="{{.Meter}}" height="6"/></svg>
+<dl><div><dt>Failures that count now</dt><dd>{{if .Run.Errors}}{{num .Run.Errors}} of {{num .Run.Requests}}{{else}}None{{end}}</dd></div><div><dt>Normal on the old service</dt><dd>{{if .Normal.Requests}}{{pct .Normal.Ratio}}{{else}}Not known{{end}}</dd></div><div><dt>A rise that matters</dt><dd>{{.Matters}}</dd></div></dl>
+{{else if eq .State "tripped"}}<p class="flagged">{{template "mark" "error"}}<span>Ferry sent all users back to the old service.</span></p>
+{{else}}<p class="small">{{if $m.Phase.Terminal}}The migration is finished, so it is off.{{else}}Starts with the first users on the new service. Ferry then goes back by itself when chance can't explain the failures.{{end}}</p>{{end}}{{end}}</div>
+<a class="more-link" href="/p/{{$m.ProjectID}}/m/{{$m.ID}}/decisions">Why Ferry decided this{{template "icon" "right"}}</a></section>
+
+<section aria-labelledby="h-checks"><h2 id="h-checks">Checks</h2>
+<ul class="checks" id="checks" data-live>
+{{with $d.S.Observation}}<li>{{if .Mismatched}}{{template "mark" "error"}}<div><p>{{num .Mismatched}} of {{num .Compared}} answers differ</p><p class="small">Old and new service, for the same request</p></div>{{else if .Compared}}{{template "mark" "good"}}<div><p>Answers match</p><p class="small">{{num .Compared}} compared, none different</p></div>{{else}}{{template "mark" "idle"}}<div><p>No answers compared in this step</p></div>{{end}}</li>{{end}}
+{{if $m.Spec.Data}}{{with $d.S.Data}}
+<li>{{if .PreflightOK}}{{template "mark" "good"}}<div><p>Databases are ready to copy</p></div>{{else}}{{template "mark" "error"}}<div><p>Databases aren't ready to copy</p><ul class="small">{{range .Problems}}<li>{{.}}</li>{{end}}</ul></div>{{end}}</li>
+<li>{{if .CopyDone}}{{template "mark" "good"}}<div><p>Existing rows copied</p><p class="small">{{bytes .LagBytes}} of new changes waiting</p></div>{{else}}{{template "mark" "idle"}}<div><p>Existing rows not copied yet</p></div>{{end}}</li>
+<li>{{if .Differences}}{{template "mark" "error"}}<div><p>{{num .Differences}} rows differ</p><ul class="small">{{range .Examples}}<li>{{.}}</li>{{end}}</ul></div>{{else if .VerifiedAt}}{{template "mark" "good"}}<div><p>Rows match</p><p class="small">{{num .RowsChecked}} compared</p></div>{{else}}{{template "mark" "idle"}}<div><p>Rows not compared yet</p></div>{{end}}</li>
+{{else}}<li>{{template "mark" "idle"}}<div><p>Database not started</p><p class="small">It moves once all traffic is on the new service</p></div></li>{{end}}{{end}}
+</ul><a class="more-link" href="/p/{{$m.ProjectID}}/m/{{$m.ID}}/differences">Where answers differ{{template "icon" "right"}}</a></section>
+
+<div id="switch" data-live>{{if $d.S.Steps}}<section aria-labelledby="h-steps"><h2 id="h-steps">Database switch</h2>
+<ol class="checks">{{range $d.S.Steps}}<li>{{if .OK}}{{template "mark" "good"}}{{else}}{{template "mark" "error"}}{{end}}<div><p>{{.Step}}</p>{{if .Detail}}<p class="small">{{.Detail}}</p>{{end}}</div><span class="took">{{num .TookMS}} ms</span></li>{{end}}</ol></section>{{end}}</div>
+
+<section aria-labelledby="h-proxies"><h2 id="h-proxies">Proxies</h2>
+<div id="proxies" data-live>{{if $d.S.Proxies}}<ul class="checks">{{range $d.S.Proxies}}
+<li>{{if .Quiet}}{{template "mark" "error"}}<div><p>{{.ID}}</p><p class="small">Not reporting since <time datetime="{{iso .LastSeen}}">{{when .LastSeen}} UTC</time></p></div>{{else if .BreakerOpen}}{{template "mark" "error"}}<div><p>{{.ID}}</p><p class="small">Stopped using the new service</p></div>{{else}}{{template "mark" "good"}}<div><p>{{.ID}}</p></div><span class="took">Reporting</span>{{end}}</li>{{end}}</ul>
+{{else}}<p class="small">No proxy has connected. Start <code>ferry-proxy</code> with this migration's ID:</p><p class="copy"><code>{{$m.ID}}</code><button type="button" class="button js" data-copy="{{$m.ID}}" hidden>{{template "icon" "copy"}}<span>Copy</span></button></p>{{end}}</div></section>
+
+<section aria-labelledby="h-setup"><h2 id="h-setup">Setup</h2>
+<dl><div><dt>Routes that move</dt><dd>{{len $m.Spec.Routes}}{{if $m.Spec.UnlistedStayOnOld}}, others stay{{end}}</dd></div><div><dt>Database</dt><dd>{{if $m.Spec.Data}}Moves too{{else}}Stays{{end}}</dd></div><div><dt>Too slow above</dt><dd>{{$m.Spec.Health.MaxLatencyRatio}} times the old</dd></div><div><dt>Created</dt><dd><time datetime="{{iso $m.CreatedAt}}">{{when $m.CreatedAt}} UTC</time></dd></div></dl></section>
+</div></div>
+{{template "foot" .}}{{end}}

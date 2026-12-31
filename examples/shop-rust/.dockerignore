@@ -1,0 +1,7 @@
+target
+tests
+testdata
+*.md
+migration.json
+.git
+.env*

@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+[[allowlists]]
+description = "Dependencies, build output and local results"
+paths = ['''node_modules/''', '''^/?(src/)?bin/''', '''test/results/''']
+[[allowlists]]
+description = "Made-up tokens in test requests, signed with a secret that is only used in tests"
+targetRules = ["jwt"]
+paths = ['''examples/shop-(node/requests\.jsonl|(converted|rust)/testdata/)''', '''internal/convert/testdata/holdout/shop''']

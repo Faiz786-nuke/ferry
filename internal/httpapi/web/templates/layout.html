@@ -1,0 +1,172 @@
+{{define "head"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} - Ferry</title>
+<link rel="preload" href="/assets/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{asset "app.css"}}">
+<link rel="icon" href="{{asset "icon.svg"}}" type="image/svg+xml">
+<script src="{{asset "theme.js"}}"></script>
+<script src="{{asset "app.js"}}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{if .Who}}<header class="top"><div class="bar">
+<a class="brand" href="/"><img src="{{asset "icon.svg"}}" alt="" width="28" height="28"><span>Ferry</span></a>
+{{if .Crumbs}}<nav aria-label="Breadcrumb"><ol class="crumbs">{{range .Crumbs}}<li><a href="{{.URL}}">{{.Name}}</a></li>{{end}}</ol></nav>{{end}}
+<details class="pop account"><summary aria-label="Account and theme"><span class="avatar" aria-hidden="true">{{initial .Who}}</span></summary><div class="panel">
+<p class="small">Signed in as</p><p class="who">{{.Who}}</p>
+<fieldset class="js" id="theme" hidden><legend>Theme</legend><div class="segments">
+<label><input type="radio" name="theme" value="" checked><span>System</span></label><label><input type="radio" name="theme" value="light"><span>Light</span></label><label><input type="radio" name="theme" value="dark"><span>Dark</span></label></div></fieldset>
+<form method="post" action="/logout"><button class="button wide">{{template "icon" "out"}}Sign out</button></form></div></details>
+</div></header>{{end}}
+{{with .Side}}<div class="frame">{{template "sidebar" .}}{{end}}<main id="main">{{with .Shell}}{{template "top" .}}{{end}}{{end}}
+
+{{define "sidebar"}}{{$b := .}}{{if .Projects}}<nav class="sidebar home-nav" aria-labelledby="nav-projects"><p class="caption" id="nav-projects">Your projects</p>
+<ul>{{range .Projects}}<li><a href="/p/{{.ID}}">{{template "icon" "project"}}<span class="grow">{{.Name}}</span></a></li>{{end}}</ul></nav>
+{{else if .Project.ID}}{{$p := printf "/p/%s" .Project.ID}}<nav class="sidebar{{if .Deep}} deep{{end}}" aria-label="Project">
+<ul class="places"><li><a href="{{$p}}"{{if now .Here "Migrations"}} aria-current="page"{{end}}>{{template "icon" "flow"}}<span>Migrations</span></a></li>
+<li><a href="{{$p}}/activity"{{if now .Here "Activity"}} aria-current="page"{{end}}>{{template "icon" "pulse"}}<span>Activity</span></a></li>
+{{if .Manage}}<li><a href="{{$p}}/people"{{if now .Here "People"}} aria-current="page"{{end}}>{{template "icon" "people"}}<span>People and tokens</span></a></li>{{end}}</ul>
+{{if .Migrations}}<div class="recent"><p class="caption" id="nav-recent">Recent migrations</p>
+<ul id="nav-list" aria-labelledby="nav-recent" data-live>{{range .Migrations}}<li><a href="/p/{{.ProjectID}}/m/{{.ID}}"{{if now $b.Here .ID}} aria-current="page"{{end}}><span class="glyph {{tone .}}">{{template "icon" (state .)}}</span><span class="grow">{{.Name}}</span><span class="small" title="{{phase .Phase}}, {{.Weight}}% on the new service">{{.Weight}}%</span></a></li>{{end}}</ul></div>{{end}}</nav>{{end}}{{end}}
+
+{{define "feed"}}<ul class="feed">{{range .}}<li><span class="glyph {{.Tone}}">{{template "icon" .Icon}}</span><div><p>{{if .URL}}<a href="{{.URL}}">{{.Migration}}</a> {{end}}{{.What}}</p><p class="small">{{.Actor}}, <time datetime="{{iso .At}}">{{when .At}} UTC</time></p></div></li>{{end}}</ul>{{end}}
+
+{{define "top"}}{{$m := .Migration}}<div class="title"><div class="named"><h1>{{$m.Name}}</h1><div id="state" data-live>{{template "pill" $m}}<span class="small">{{$m.Weight}}% on the new service</span></div></div>
+<section class="actions" id="actions" aria-label="Actions" data-live>
+{{range .Actions}}<details class="pop"><summary class="button{{if .Main}} primary{{else if .Danger}} danger{{end}}">{{template "icon" .Icon}}{{.Label}}</summary><div class="panel"><h2>{{.Label}}?</h2><p>{{.Help}}</p>
+<form class="act" method="post" action="/p/{{$m.ProjectID}}/m/{{$m.ID}}/actions" data-done="{{.Done}}">
+<input type="hidden" name="action" value="{{.Name}}"><input type="hidden" name="version" value="{{$m.Version}}">
+<label for="reason-{{.Name}}">Reason (optional)</label><input id="reason-{{.Name}}" name="reason" maxlength="500" autocomplete="off" placeholder="Shown in the history">
+<p class="note error" role="alert" hidden></p>
+<button class="button wide {{if .Danger}}danger solid{{else}}primary{{end}}">{{.Label}}</button></form></div></details>{{end}}</section></div>
+{{$s := .}}<nav class="tabs" aria-label="Migration">{{range .Tabs}}<a href="{{.URL}}"{{if now $s.Tab .Name}} aria-current="page"{{end}}>{{template "icon" .Icon}}{{.Name}}</a>{{end}}</nav>
+<p id="stale" class="note error" role="alert" hidden>Can't reach Ferry. These numbers may be out of date.</p>{{end}}
+{{define "foot"}}</main>{{if .Side}}</div>{{end}}<div id="toasts" aria-live="polite"></div></body></html>{{end}}
+
+{{define "icon"}}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+{{- if eq . "play"}}<path d="M7 5.5v13l11-6.5z"/>
+{{- else if eq . "pause"}}<path d="M8.5 5.5v13M15.5 5.5v13"/>
+{{- else if eq . "restart"}}<path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"/>
+{{- else if eq . "swap"}}<path d="M4 8.5h15l-4-4M20 15.5H5l4 4"/>
+{{- else if eq . "flag"}}<path d="M6 21V4.5h12l-3 4 3 4H6"/>
+{{- else if eq . "back"}}<path d="M9 5 4 10l5 5M4.5 10H14a5.5 5.5 0 0 1 0 11h-3"/>
+{{- else if eq . "plus"}}<path d="M12 5v14M5 12h14"/>
+{{- else if eq . "trash"}}<path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7"/>
+{{- else if eq . "check"}}<path d="m5 12.5 4.5 4.5L19 7.5"/>
+{{- else if eq . "cross"}}<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>
+{{- else if eq . "clock"}}<path d="M12 7.5V12l3 2M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/>
+{{- else if eq . "warn"}}<path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17v.1"/>
+{{- else if eq . "right"}}<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>
+{{- else if eq . "search"}}<path d="M16 10.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 15l4.5 4.5"/>
+{{- else if eq . "copy"}}<path d="M9 9h10.5v10.5H9zM15 9V4.5H4.5V15H9"/>
+{{- else if eq . "out"}}<path d="M10 4.5H5v15h5M9.5 12H20l-4-4M20 12l-4 4"/>
+{{- else if eq . "flow"}}<path d="M4 6.5h4.5c6.5 0 .5 11 7 11H20M17 14.5l3 3-3 3M14.5 6.5H20"/>
+{{- else if eq . "chart"}}<path d="M4 4v16h16M8 15.5l3.5-4.5 3 2.5L19.5 7"/>
+{{- else if eq . "shield"}}<path d="M12 3.5 5 6v5.5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6zM9 12l2.2 2.2L15.2 10"/>
+{{- else if eq . "draft"}}<path d="M12 4a8 8 0 0 0-2 .3M5.5 7.3a8 8 0 0 0-1.2 2.2M4 13a8 8 0 0 0 1 2.9M8 18.9a8 8 0 0 0 2.5 1M14 19.8a8 8 0 0 0 2.7-1.3M19 15.8a8 8 0 0 0 .9-2.8M19.6 9.5a8 8 0 0 0-1.3-2.4"/>
+{{- else if eq . "project"}}<path d="M5 4.5h14v15H5zM5 9h14M9.5 9v10.5"/>
+{{- else if eq . "down"}}<path d="M12 5v13M6.5 13l5.5 5.5 5.5-5.5"/>
+{{- else if eq . "up"}}<path d="M12 19V6M6.5 11 12 5.5 17.5 11"/>
+{{- else if eq . "same"}}<path d="M5 9.5h14M5 14.5h14"/>
+{{- else if eq . "save"}}<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/>
+{{- else if eq . "pulse"}}<path d="M3 12h4l3-7 4 14 3-7h4"/>
+{{- else if eq . "people"}}<path d="M12.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M2.5 19.5c.4-3.6 3-5.5 6.5-5.5s6.100 1.900 6.500 5.500M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .8 3.200 2.500 3.500 5"/>
+{{- else if eq . "key"}}<path d="M12 8.500a4.500 4.500 0 1 1-9 0 4.500 4.500 0 0 1 9 0M11 11.500l8.500 8.500M16 16.500l2.500-2.500"/>
+{{- else if eq . "diff"}}<path d="M12 4v8M8 8h8M8 18.500h8"/>
+{{- end}}</svg>{{end}}
+
+{{define "pipes"}}<svg class="pipes" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<defs>{{range $c := "user old new" | words}}<linearGradient id="fade-{{$c}}" class="{{$c}}"><stop offset="0"/><stop offset="1"/></linearGradient>{{end}}</defs>
+<path class="body user" d="M0 80H420V140H0z"/><path class="edge user" d="M0 80H420M0 140H420"/>
+{{if .Old}}<path class="body old" d="{{.OldBody}}"/><path class="edge old" d="{{.OldEdge}}"/>{{else}}<path class="none old" d="M420 80C600 80 620 55 800 55H1000"/>{{end}}
+{{if .Weight}}<path class="body new" d="{{.NewBody}}"/><path class="edge new" d="{{.NewEdge}}"/>{{else}}<path class="none new" d="M420 140C600 140 620 165 800 165H1000"/>{{end}}
+</svg><span id="flow-state" hidden data-mode="{{.Mode}}" data-weight="{{.Weight}}" data-rate="{{.Rate}}"></span>{{end}}
+
+{{define "pill"}}<span class="state {{tone .}}">{{template "icon" (state .)}}{{phase .Phase}}{{if .Paused}}, paused{{end}}</span>{{end}}
+
+{{define "login"}}{{template "head" .}}
+<div class="welcome">
+<div class="enter"><p class="brand"><img src="{{asset "icon.svg"}}" alt="" width="36" height="36"><span>Ferry</span></p>
+<h1>Move live services to Go or Rust</h1>
+<p>Ferry shifts the traffic step by step and goes back by itself if something breaks. Your users keep working.</p>
+{{if .Data}}<form method="post" action="/auth/start"><button class="button primary big">Continue to sign in{{template "icon" "right"}}</button></form>
+{{else}}<p class="note warn">Browser sign-in isn't set up on this server. Set <code>FERRY_OIDC_ISSUER</code>, or use the <code>ferry</code> command with a token.</p>{{end}}</div>
+<ol class="log promise"><li><strong>Compare</strong><span>Copies of safe reads go to both services, and the answers must match.</span></li>
+<li><strong>Move</strong><span>Users follow in steps, from 1% to 100%.</span></li>
+<li><strong>Go back</strong><span>If failures rise, everyone returns to the old service by itself.</span></li>
+<li><strong>Prove it</strong><span>A report shows response times before and after.</span></li></ol>
+<div class="scene"><div class="flow">{{template "pipes" (flow "split" 40 30)}}<canvas aria-hidden="true"></canvas>
+<p class="gate" aria-hidden="true"><img src="{{asset "icon.svg"}}" alt="" width="56" height="56"></p></div>
+<div class="ends"><p>Old service</p><p>New service</p></div>
+{{template "motion"}}</div></div>
+{{template "foot" .}}{{end}}
+
+{{define "motion"}}<button type="button" class="motion js" hidden>{{template "icon" "pause"}}<span>Stop animation</span></button>{{end}}
+
+{{define "error"}}{{template "head" .}}
+<div class="box message">
+<h1>{{.Data.Title}}</h1>
+{{with .Data.Detail}}<p id="problem">{{.}}</p>{{end}}
+{{if .Data.Fields}}<ul>{{range .Data.Fields}}<li><code>{{.Field}}</code> {{.Message}}</li>{{end}}</ul>{{end}}
+<p><a class="button primary" href="/">Go to your projects</a></p>
+<p class="small">Request ID: <code>{{.Data.RequestID}}</code></p>
+</div>
+{{template "foot" .}}{{end}}
+
+{{define "row"}}{{$m := .Migration}}<li class="migration" data-group="{{group $m}}"><span class="glyph {{tone $m}}">{{template "icon" (state $m)}}</span>
+<div class="what"><p><a class="name" href="/p/{{$m.ProjectID}}/m/{{$m.ID}}">{{$m.Name}}</a> <span class="pill {{tone $m}}">{{phase $m.Phase}}{{if $m.Paused}}, paused{{end}}</span></p>
+<p class="small">{{with .Project}}{{.}}, {{end}}<span class="route">{{host $m.Spec.Legacy.URL}} <span aria-label="to">&rarr;</span> {{host $m.Spec.Candidate.URL}}</span>, changed <time datetime="{{iso $m.UpdatedAt}}">{{when $m.UpdatedAt}} UTC</time></p></div>
+{{with .Track}}<div class="track"><span>Step {{$.At}} of {{len .}}</span><span class="dots" aria-hidden="true">{{range .}}<i class="{{if .Now}}now{{else if .Done}}done{{end}}"></i>{{end}}</span></div>{{end}}
+<div class="share"><span><strong>{{$m.Weight}}%</strong> on the new service</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="old" d="M{{$m.Weight}} 0H100V6H{{$m.Weight}}z"/><path class="new" d="M0 0H{{$m.Weight}}V6H0z"/></svg></div></li>{{end}}
+
+{{define "projects"}}{{template "head" .}}{{$v := .Data}}
+<h1 class="sr">Projects</h1>
+{{if $v.Projects}}<div class="layout">
+<section class="box" aria-labelledby="h-recent"><div class="head"><h2 id="h-recent">Recently changed migrations</h2></div>
+{{if $v.Migrations}}<ul class="list" id="recent" data-live>{{range $v.Migrations}}{{template "row" .}}{{end}}</ul>
+{{else}}<div class="empty"><h3>No migrations yet</h3><p>Open a project to create the first one.</p></div>{{end}}</section>
+<div class="side single"><section aria-labelledby="h-latest"><h2 id="h-latest">Latest activity</h2><div id="latest" data-live>{{template "feed" $v.Activity}}</div></section></div></div>
+{{else}}<div class="box empty"><h2>No projects yet</h2><p>You aren't a member of any project. Ask a project admin to add your email address.</p></div>{{end}}
+{{template "foot" .}}{{end}}
+
+{{define "project"}}{{template "head" .}}{{$p := .Data}}
+<div class="title"><h1>{{$p.Project.Name}}</h1></div>
+{{if $p.CanCreate}}<details class="create" id="new"{{if or $p.Errors (not $p.Migrations)}} open{{end}}><summary class="button primary">{{template "icon" "plus"}}New migration</summary>
+<form class="box builder" method="post" action="/p/{{$p.Project.ID}}/migrations">
+{{with $p.Errors}}<div class="note error" role="alert"><p>Fix these and create it again:</p><ul>{{range .}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
+<div class="field"><label for="name">Name</label><p class="small" id="name-help">Lowercase letters, digits and dashes.</p>
+<input id="name" name="name" required maxlength="63" pattern="[a-z0-9][a-z0-9\-]*" autocomplete="off" placeholder="orders-to-go" aria-describedby="name-help" value="{{$p.Name}}"></div>
+<fieldset class="js" id="mode" hidden><legend class="sr">How to configure it</legend><div class="segments">
+<label><input type="radio" name="how" value="guided"><span>Guided</span></label><label><input type="radio" name="how" value="json" checked><span>JSON</span></label></div></fieldset>
+<div id="guided" hidden>
+<div class="pair"><div class="field"><label for="old-url"><i class="key old"></i>Old service address</label><input id="old-url" type="url" placeholder="http://orders-old:3000"></div>
+<div class="field"><label for="new-url"><i class="key new"></i>New service address</label><input id="new-url" type="url" placeholder="http://orders-new:8080"></div></div>
+<fieldset class="field"><legend>Routes to move</legend><p class="small">Ferry compares both services on routes that only read. At least one GET route must.</p>
+<ul id="routes"></ul><button type="button" class="button" id="add-route">{{template "icon" "plus"}}Add route</button></fieldset>
+<label class="check"><input type="checkbox" id="unlisted"><span>Keep all other requests on the old service</span></label>
+<p class="small">To move a database too, add it under JSON. What you entered here stays.</p>
+</div>
+<div class="field" id="json"><label for="spec">Configuration (JSON)</label><p class="small" id="spec-help">Where the old and new services are, and which routes move.</p>
+<textarea id="spec" name="spec" required spellcheck="false" aria-describedby="spec-help">{{$p.Spec}}</textarea></div>
+<p class="note error" id="json-problem" role="alert" hidden></p>
+<div class="end"><button class="button primary">Create migration</button><p class="small">Nothing changes for your users until you start it.</p></div>
+</form>
+<template id="route"><li><select>{{range $p.Methods}}<option>{{.}}</option>{{end}}</select><input type="text" placeholder="/orders/{id}"><label class="check"><input type="checkbox"><span>Only reads</span></label><button type="button" class="button square">{{template "icon" "trash"}}</button></li></template>
+</details>{{end}}
+<div class="layout"><div>
+{{if $p.Migrations}}
+<section class="box" aria-labelledby="h-migrations"><h2 class="sr" id="h-migrations">Migrations</h2>
+<div class="head tools"><fieldset id="filter" class="js" hidden><legend class="sr">Show</legend><div class="choices">
+<label><input type="radio" name="show" value="" aria-label="All" checked><span>All <span class="counter">{{index $p.Counts "all"}}</span></span></label><label><input type="radio" name="show" value="waiting" aria-label="Waiting for you"><span>Waiting for you <span class="counter">{{index $p.Counts "waiting"}}</span></span></label><label><input type="radio" name="show" value="moving" aria-label="Moving"><span>Moving <span class="counter">{{index $p.Counts "moving"}}</span></span></label><label><input type="radio" name="show" value="done" aria-label="Done"><span>Done <span class="counter">{{index $p.Counts "done"}}</span></span></label></div></fieldset>
+<div class="search js" hidden>{{template "icon" "search"}}<input id="find" type="search" aria-label="Find a migration" placeholder="Find a migration" autocomplete="off"></div></div>
+<ul class="list" id="migrations" data-live>{{range $p.Migrations}}{{template "row" .}}{{end}}</ul>
+<p class="empty" id="nothing" hidden>No migration matches. Choose All or change the search.</p></section>
+{{else if not $p.CanCreate}}<div class="box empty"><h2>No migrations yet</h2><p>An operator of this project can create one.</p></div>{{else}}<div class="box empty"><h2>No migrations yet</h2><p>Fill in the form above to create the first one.</p></div>{{end}}</div>
+<div class="side single"><section aria-labelledby="h-about"><h2 id="h-about">This project</h2>
+<dl><div><dt>Your role</dt><dd>{{$p.Role}}</dd></div><div><dt>People</dt><dd>{{$p.People}}</dd></div></dl></section>
+<section aria-labelledby="h-latest"><h2 id="h-latest">Latest activity</h2><div id="latest" data-live>{{template "feed" $p.Activity}}</div>
+<a class="more-link" href="/p/{{$p.Project.ID}}/activity">All activity{{template "icon" "right"}}</a></section></div></div>
+{{template "foot" .}}{{end}}

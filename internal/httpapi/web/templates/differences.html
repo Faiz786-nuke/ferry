@@ -1,0 +1,21 @@
+{{define "differences"}}{{template "head" .}}{{$v := .Data}}{{$m := .Shell.Migration}}
+<div id="verdict" data-live><section class="verdict {{$v.Tone}}" aria-label="Summary">{{template "mark" $v.Tone}}<div><h2>{{$v.Title}}</h2><p>{{$v.Detail}}</p></div></section></div>
+<div class="layout">
+<div class="main" id="answers" data-live>
+{{range $i, $r := $v.Routes}}<section class="box" aria-labelledby="h-route-{{$i}}"><div class="head"><h2 id="h-route-{{$i}}"><span class="method">{{.Method}}</span> <code>{{.Path}}</code></h2><span class="small">{{if .Mismatched}}{{num .Mismatched}} of {{num .Compared}} differ{{else}}{{num .Compared}} compared, all match{{end}}</span></div>
+{{if .Kinds}}<div class="scroll" tabindex="0" role="region" aria-label="Differences of {{.Method}} {{.Path}}"><table class="kinds"><thead><tr><th scope="col">What differs</th><th scope="col">Answers</th><td class="bar-cell"></td><th scope="col">First seen</th><th scope="col">Last seen</th></tr></thead><tbody>
+{{range .Kinds}}<tr><th scope="row"><code>{{.Kind}}</code>{{with .Field}}<span class="small">If it changes by itself, add <code>"{{.}}"</code> to form_fields.</span>{{end}}</th><td>{{num .Answers}}<span class="small">{{printf "%.0f" .Share}}% of the {{num $r.Mismatched}}</span></td>
+<td class="bar-cell"><svg class="bars" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="track" width="100" height="6"/><rect class="wrong" width="{{.Share}}" height="6"/></svg></td>
+<td><time datetime="{{iso .FirstAt}}">{{when .FirstAt}} UTC</time></td><td><time datetime="{{iso .LastAt}}">{{when .LastAt}} UTC</time></td></tr>{{end}}</tbody></table></div>
+{{else}}<p class="body matching">{{template "mark" "good"}}<span>The new service gives the same answers as the old one.</span></p>{{end}}
+{{if or .Ignored .Form}}<p class="small body rules">{{with .Ignored}}Not compared: <code>{{join . ", "}}</code>. {{end}}{{with .Form}}Only the format is compared: <code>{{join . ", "}}</code>.{{end}}</p>{{end}}</section>
+{{else}}<section class="box empty"><h2>Nothing to show yet</h2><p>Each route appears here with its first compared answer.</p></section>{{end}}
+</div>
+<div class="side">
+<section aria-labelledby="h-how"><h2 id="h-how">How answers are compared</h2>
+<ul class="points"><li>Users get the old service's answer. Ferry asks the new service the same thing afterwards.</li><li>If the answers differ, Ferry asks both again, up to twice. Only a difference that stays is counted.</li><li>{{$m.Spec.Shadow.SamplePercent}}% of the reads are compared.</li></ul></section>
+<section aria-labelledby="h-fix"><h2 id="h-fix">Fixing a difference</h2>
+<ul class="points"><li>Correct the new service, deploy it, then choose <strong>Restart this step</strong>. That clears this page.</li><li>For an example, search the log of <code>ferry-proxy</code> for <code>responses differ</code>. It has the request ID.</li><li>Ferry never keeps the values, because they can be personal data. A <code>*</code> stands for a list position or such a key.</li></ul></section>
+{{with $v.D.NotCompared}}<section aria-labelledby="h-not"><h2 id="h-not">Not compared</h2><p class="small">These change something, so Ferry never sends them twice.</p><ul class="checks">{{range .}}<li><code>{{.}}</code></li>{{end}}</ul></section>{{end}}
+</div></div>
+{{template "foot" .}}{{end}}

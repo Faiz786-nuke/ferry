@@ -1,0 +1,33 @@
+rule_files: [alerts.yaml]
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - { series: 'ferry_proxy_request_seconds_count{code="200"}', values: "0+97x40" }
+      - { series: 'ferry_proxy_request_seconds_count{code="502"}', values: "0+3x40" }
+      - { series: 'ferry_worker_last_loop_timestamp_seconds', values: "0x40" }
+      - { series: 'ferry_migration_phase{migration="m",phase="rolling_back"}', values: "1x40" }
+      - { series: 'ferry_row_differences{migration="m"}', values: "2x40" }
+      - { series: 'ferry_replication_lag_bytes{migration="m"}', values: "209715200x40" }
+      - { series: 'ferry_proxy_breaker_open', values: "1x40" }
+    alert_rule_test:
+      - { eval_time: 8m, alertname: FerryUserErrors, exp_alerts: [{ exp_labels: { severity: critical }, exp_annotations: { summary: "More than 1% of user requests fail", runbook: "docs/runbooks/operations.md#errors" } }] }
+      - { eval_time: 8m, alertname: FerryWorkerStuck, exp_alerts: [{ exp_labels: { severity: critical }, exp_annotations: { summary: "No worker is looking after migrations, so automatic rollback is off", runbook: "docs/runbooks/operations.md#worker" } }] }
+      - { eval_time: 8m, alertname: FerryRollingBackTooLong, exp_alerts: [{ exp_labels: { severity: critical, migration: m }, exp_annotations: { summary: "A database rollback isn't finishing", runbook: "docs/runbooks/operations.md#rollback" } }] }
+      - { eval_time: 8m, alertname: FerryRowsDiffer, exp_alerts: [{ exp_labels: { severity: warning, migration: m }, exp_annotations: { summary: "The last row check found differences", runbook: "docs/runbooks/operations.md#replication" } }] }
+      - { eval_time: 8m, alertname: FerryReplicationLag, exp_alerts: [{ exp_labels: { severity: warning, migration: m }, exp_annotations: { summary: "The databases are more than 100 MB apart", runbook: "docs/runbooks/operations.md#replication" } }] }
+      - { eval_time: 8m, alertname: FerryBreakerOpen, exp_alerts: [{ exp_labels: { severity: warning }, exp_annotations: { summary: "A proxy stopped using the new service", runbook: "docs/runbooks/operations.md#errors" } }] }
+      - { eval_time: 8m, alertname: FerryProxyDown, exp_alerts: [{ exp_labels: { severity: critical, component: ferry-proxy }, exp_annotations: { summary: "No proxy is running while a migration is active", runbook: "docs/runbooks/operations.md#proxies" } }] }
+  - interval: 15s
+    input_series:
+      - { series: 'ferry_build_info{component="ferry-proxy"}', values: "1x40" }
+      - { series: 'ferry_migration_phase{migration="m",phase="canary"}', values: "1x40" }
+      - { series: 'ferry_proxy_request_seconds_count{code="200"}', values: "0+1000x40" }
+      - { series: 'ferry_proxy_request_seconds_count{code="502"}', values: "0+1x40" }
+      - { series: 'ferry_worker_last_loop_timestamp_seconds', values: "0+15x40" }
+      - { series: 'ferry_row_differences{migration="m"}', values: "0x40" }
+    alert_rule_test:
+      - { eval_time: 8m, alertname: FerryUserErrors, exp_alerts: [] }
+      - { eval_time: 8m, alertname: FerryWorkerStuck, exp_alerts: [] }
+      - { eval_time: 8m, alertname: FerryProxyDown, exp_alerts: [] }
+      - { eval_time: 8m, alertname: FerryRowsDiffer, exp_alerts: [] }

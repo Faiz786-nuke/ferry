@@ -1,0 +1,66 @@
+{{- if .Values.networkPolicy }}
+# The worker serves nobody. Metrics ports stay open for the monitoring system.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-ferry }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/name: ferry, app.kubernetes.io/instance: {{ .Release.Name }} } }
+  policyTypes: [Ingress]
+  ingress: [{ ports: [{ port: 9090 }] }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-ferry-http }
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: ferry, app.kubernetes.io/instance: {{ .Release.Name }} }
+    matchExpressions: [{ key: app.kubernetes.io/component, operator: In, values: [control, proxy] }]
+  policyTypes: [Ingress]
+  ingress: [{ ports: [{ port: 8080 }] }]
+{{- end }}
+{{- if .Values.monitoring.serviceMonitor }}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata: { name: {{ .Release.Name }}-ferry }
+spec:
+  selector: { matchLabels: { app.kubernetes.io/name: ferry, app.kubernetes.io/instance: {{ .Release.Name }} } }
+  podMetricsEndpoints: [{ port: admin }]
+{{- end }}
+{{- if .Values.monitoring.rules }}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata: { name: {{ .Release.Name }}-ferry }
+spec:
+{{ .Files.Get "alerts.yaml" | indent 2 }}
+{{- end }}
+{{- with .Values.backup }}{{ if .enabled }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: {{ $.Release.Name }}-backup }
+spec:
+  schedule: {{ .schedule | quote }}
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata: { labels: {{ include "ferry.labels" (dict "root" $ "component" "backup") }} }
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext: { runAsNonRoot: true, runAsUser: 70, fsGroup: 70, seccompProfile: { type: RuntimeDefault } }
+          containers:
+            - name: backup
+              image: {{ .image }}
+              args: [backup]
+              securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+              env:
+                - { name: FERRY_DATABASE_URL, valueFrom: { secretKeyRef: { name: {{ $.Values.controlSecret }}, key: FERRY_DATABASE_URL } } }
+                - { name: AGE_RECIPIENT, value: {{ required "backup.recipient is required" .recipient | quote }} }
+                - { name: KEEP_DAYS, value: {{ .keepDays | quote }} }
+              volumeMounts: [{ name: backups, mountPath: /backups }]
+          volumes: [{ name: backups, persistentVolumeClaim: { claimName: {{ required "backup.claim is required" .claim }} } }]
+{{- end }}{{ end }}

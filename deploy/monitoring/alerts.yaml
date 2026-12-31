@@ -1,0 +1,36 @@
+groups:
+  - name: ferry
+    rules:
+      - alert: FerryProxyDown
+        expr: absent(ferry_build_info{component="ferry-proxy"}) and on() count(ferry_migration_phase{phase!~"draft|finalised|rolled_back"} == 1) > 0
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "No proxy is running while a migration is active", runbook: docs/runbooks/operations.md#proxies }
+      - alert: FerryUserErrors
+        expr: sum(rate(ferry_proxy_request_seconds_count{code=~"5.."}[2m])) / sum(rate(ferry_proxy_request_seconds_count[2m])) > 0.01
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "More than 1% of user requests fail", runbook: docs/runbooks/operations.md#errors }
+      - alert: FerryBreakerOpen
+        expr: max(ferry_proxy_breaker_open) == 1
+        labels: { severity: warning }
+        annotations: { summary: "A proxy stopped using the new service", runbook: docs/runbooks/operations.md#errors }
+      - alert: FerryWorkerStuck
+        expr: time() - max(ferry_worker_last_loop_timestamp_seconds) > 60
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "No worker is looking after migrations, so automatic rollback is off", runbook: docs/runbooks/operations.md#worker }
+      - alert: FerryReplicationLag
+        expr: max by (migration) (ferry_replication_lag_bytes) > 100 * 1024 * 1024
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "The databases are more than 100 MB apart", runbook: docs/runbooks/operations.md#replication }
+      - alert: FerryRowsDiffer
+        expr: max by (migration) (ferry_row_differences) > 0
+        labels: { severity: warning }
+        annotations: { summary: "The last row check found differences", runbook: docs/runbooks/operations.md#replication }
+      - alert: FerryRollingBackTooLong
+        expr: max by (migration) (ferry_migration_phase{phase="rolling_back"}) == 1
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "A database rollback isn't finishing", runbook: docs/runbooks/operations.md#rollback }

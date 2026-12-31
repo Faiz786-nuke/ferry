@@ -1,0 +1,6 @@
+testdata
+*_test.go
+*.md
+migration.json
+.git
+.env*

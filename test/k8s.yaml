@@ -1,0 +1,151 @@
+# Databases and sample services for test/kind.sh. Test passwords only.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: pg-old }
+spec:
+  selector: { matchLabels: { app: pg-old } }
+  template:
+    metadata: { labels: { app: pg-old } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: main
+          imagePullPolicy: IfNotPresent
+          image: postgres:17-alpine
+          args: ["postgres", "-c", "wal_level=logical", "-c", "max_replication_slots=20", "-c", "max_wal_senders=20"]
+          env: [{ name: POSTGRES_PASSWORD, value: test-only }]
+          readinessProbe: { exec: { command: [pg_isready, -U, postgres, -h, 127.0.0.1] }, periodSeconds: 1 }
+          volumeMounts: [{ name: schema, mountPath: /docker-entrypoint-initdb.d }]
+      volumes: [{ name: schema, configMap: { name: schema } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: pg-old }
+spec: { selector: { app: pg-old }, ports: [{ port: 5432 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: pg-new }
+spec:
+  selector: { matchLabels: { app: pg-new } }
+  template:
+    metadata: { labels: { app: pg-new } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: main
+          imagePullPolicy: IfNotPresent
+          image: postgres:17-alpine
+          args: ["postgres", "-c", "wal_level=logical", "-c", "max_replication_slots=20", "-c", "max_wal_senders=20"]
+          env: [{ name: POSTGRES_PASSWORD, value: test-only }]
+          readinessProbe: { exec: { command: [pg_isready, -U, postgres, -h, 127.0.0.1] }, periodSeconds: 1 }
+          volumeMounts: [{ name: schema, mountPath: /docker-entrypoint-initdb.d }]
+      volumes: [{ name: schema, configMap: { name: schema } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: pg-new }
+spec: { selector: { app: pg-new }, ports: [{ port: 5432 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: pg-control }
+spec:
+  selector: { matchLabels: { app: pg-control } }
+  template:
+    metadata: { labels: { app: pg-control } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: main
+          imagePullPolicy: IfNotPresent
+          image: postgres:17-alpine
+          args: ["postgres", "-c", "wal_level=logical", "-c", "max_replication_slots=20", "-c", "max_wal_senders=20"]
+          env: [{ name: POSTGRES_PASSWORD, value: test-only }]
+          readinessProbe: { exec: { command: [pg_isready, -U, postgres, -h, 127.0.0.1] }, periodSeconds: 1 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: pg-control }
+spec: { selector: { app: pg-control }, ports: [{ port: 5432 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: orders-node }
+spec:
+  selector: { matchLabels: { app: orders-node } }
+  template:
+    metadata: { labels: { app: orders-node } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: main
+          imagePullPolicy: IfNotPresent
+          image: ferry-examples:demo
+          command: ["node", "server.js"]
+          env: [{ name: PORT, value: "3000" }, { name: DATABASE_URL, value: "postgres://postgres:test-only@pg-old/postgres?sslmode=disable" }]
+          readinessProbe: { httpGet: { path: /healthz, port: 3000 }, periodSeconds: 1 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: orders-node }
+spec: { selector: { app: orders-node }, ports: [{ port: 3000 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: orders-go }
+spec:
+  selector: { matchLabels: { app: orders-go } }
+  template:
+    metadata: { labels: { app: orders-go } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: main
+          imagePullPolicy: IfNotPresent
+          image: ferry-examples:demo
+          command: ["orders-go"]
+          env: [{ name: PORT, value: "8080" }, { name: DATABASE_URL, value: "postgres://postgres:test-only@pg-old/postgres?sslmode=disable" }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8080 }, periodSeconds: 1 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: orders-go }
+spec: { selector: { app: orders-go }, ports: [{ port: 8080 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: orders-go-new-db }
+spec:
+  selector: { matchLabels: { app: orders-go-new-db } }
+  template:
+    metadata: { labels: { app: orders-go-new-db } }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: main
+          imagePullPolicy: IfNotPresent
+          image: ferry-examples:demo
+          command: ["orders-go"]
+          env: [{ name: PORT, value: "8080" }, { name: DATABASE_URL, value: "postgres://postgres:test-only@pg-new/postgres?sslmode=disable" }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8080 }, periodSeconds: 1 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: orders-go-new-db }
+spec: { selector: { app: orders-go-new-db }, ports: [{ port: 8080 }] }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: backups }
+spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: 1Gi } } }
+---
+# Lets the test reach Ferry's API from outside the cluster.
+apiVersion: v1
+kind: Service
+metadata: { name: control-outside }
+spec:
+  type: NodePort
+  selector: { app.kubernetes.io/name: ferry, app.kubernetes.io/component: control }
+  ports: [{ port: 80, targetPort: 8080, nodePort: 30080 }]

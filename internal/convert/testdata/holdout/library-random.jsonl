@@ -1,0 +1,448 @@
+{"method": "GET", "path": "/healthx"}
+{"method": "HEAD", "path": "/health"}
+{"method": "GET", "path": "/health/", "header": {"Accept": "text/*;q=0.5, application/json;q=0.4"}}
+{"method": "GET", "path": "/api/health", "header": {"Accept": "text/html"}}
+{"method": "GET", "path": "/"}
+{"method": "GET", "path": "/nope?x=1&x=1"}
+{"method": "POST", "path": "/nope", "json": {"a": 1}}
+{"method": "GET", "path": "/HEALTH?x=51"}
+{"method": "POST", "path": "/health/", "json": "paid"}
+{"method": "DELETE", "path": "/API/BOOKS"}
+{"method": "GET", "path": "/api/booksx"}
+{"method": "GET", "path": "/api/books/"}
+{"method": "GET", "path": "/api/books/1"}
+{"method": "HEAD", "path": "/API/BOOKS/1"}
+{"method": "GET", "path": "/api/books/2"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "author": "New Author", "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {}, "json": {"isbn": 2, "title": "Zebra \ud83d\ude00", "author": "Bram Sample", "price": 9.99, "copies": 3, "published": "2020-02-29", "topics": ["travel", "a b"]}}
+{"method": "POST", "path": "/api/books?x=true", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000102", "title": "T", "author": "New Author", "price": 0, "copies": 0, "topics": []}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000103", "title": "apple", "author": "New Author", "price": "\u0130", "published": "2021-05-06T23:30:00+05:00"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": 0}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000105", "title": "T", "author": "New Author", "price": 1, "published": null, "copies": null, "topics": null}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "123", "title": "T", "author": "New Author", "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": true, "title": "T", "author": "New Author", "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Accept": "text/html"}, "json": {"isbn": "978000000010x", "title": "T", "author": "New Author", "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "", "author": "New Author", "price": null}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": 2, "author": "New Author", "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "author": "New Author", "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": null, "author": " a ", "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": "", "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy", "price": {}}}
+{"method": "POST", "path": "/api/book%73", "header": {"x-member": "gold@library.example"}, "json": {"isbn": ["9780000000100"], "title": "T", "author": "\ud83d\ude00", "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": "New Author", "price": 1, "copies": -1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": "New Author", "price": 1, "copies": 101}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": "New Author", "price": 1, "copies": 1.5, "prices": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": [], "price": 1, "copies": "2"}}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": 1e+21, "author": "New Author", "price": "5"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": {"a": 1}, "author": ["New Author"], "price": 1.234}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": "New Author", "price": "\u0130"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": {"a": 1}, "title": "T", "author": "New Author", "price": 9999.01}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": -1, "author": "New Author", "price": null}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": -1}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": "New Author", "price": 1, "published": "2020-13-01"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": ["New Author"], "price": 1, "published": "2021-02-29"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": ["T"], "author": "New Author", "price": 1, "published": "yesterday"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": "New Author", "price": 1, "published": "2020"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": true, "title": "T", "author": "New Author", "price": 1, "published": 5}}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": "New Author", "price": 1, "published": "20200101"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": "\u0130", "price": 1, "published": "", "prices": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": 100}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "10", "title": "T", "author": "New Author", "price": 1, "topics": ["a", "a", "a", "a", "a"]}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "null", "title": "T", "author": "New Author", "price": 1, "topics": [1]}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": 12.345}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Accept": "text/html"}, "json": {"isbn": "9780000000100", "title": "T", "author": "New Author", "price": 1, "topics": [null]}}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": "New Author", "price": 1, "topics": {}}}
+{"method": "GET", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000100", "title": "T", "author": "New Author", "price": 1, "extra": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "1", "title": "", "author": "New Author", "extra": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000001", "title": "T", "author": "New Author", "price": " a "}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000200", "author": "New Author", "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "new", "title": "T", "author": "New Author", "price": 1e-07}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000202", "title": "T", "author": "New Author", "price": 0.1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000203", "title": "T", "author": "New Author", "price": 1, "published": "2020-W10"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000204", "title": "T", "author": "New Author", "price": 1, "published": "20200-03"}}
+{"method": "POST", "path": "/api/books?x=[]", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000205", "title": "T", "author": "New Author", "price": 1, "copies": 2.0}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9780000000206", "title": "T", "author": "New Author", "price": 1000.0}}
+{"method": "POST", "path": "/api/books/", "header": {"x-member": "gold@library.example"}, "json": false}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": 1000001}
+{"method": "POST", "path": "/API/BOOKS/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{bad"}
+{"method": "POST", "path": "/api/books%2F", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": ""}
+{"method": "POST", "path": "/API/BOOKS?x=-1", "header": {"x-member": "gold@library.example"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "\"x\""}
+{"method": "POST", "path": "/API/BOOKSx", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "null"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/x-www-form-urlencoded"}, "text": "isbn=1&title=x&topics[]=a"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "text/plain"}, "text": "hi"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"a\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"title\":\"x\",\"__proto__\":{\"y\":1}}"}
+{"method": "POST", "path": "/api/books", "json": {"isbn": "9780000000300", "author": "New Author", "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "nobody@x"}, "json": {"isbn": "9780000000300", "title": "T", "author": ["New Author"], "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": ""}, "json": {"isbn": "9780000000300", "title": "a@b.co", "author": "New Author", "price": 1}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "GOLD@Library.Example"}, "json": {"isbn": "9780000000300", "title": "T", "author": "New Author"}}
+{"method": "POST", "path": "/api/books", "header": {}, "json": "desk"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "basic@library.example", "Accept": "application/xml"}, "json": {}}
+{"method": "POST", "path": "/API/BOOKS", "json": ["a"]}
+{"method": "GET", "path": "/api/books/{{16.body.data.id}}/"}
+{"method": "GET", "path": "/api/books/{{17.body.data.id}}x", "header": {"Accept": "application/json"}}
+{"method": "GET", "path": "/api/books/{{18.body.data.id}}"}
+{"method": "GET", "path": "/api/books/{{19.body.data.id}}", "header": {"Accept": "application/xml"}}
+{"method": "GET", "path": "/api/books/{{20.body.data.id}}0"}
+{"method": "GET", "path": "/api/books/{{21.body.data.id}}"}
+{"method": "GET", "path": "/api/books/0"}
+{"method": "GET", "path": "/api/books/-1?x=2"}
+{"method": "GET", "path": "/api/books/999?X=1"}
+{"method": "GET", "path": "/api/books/abc"}
+{"method": "PATCH", "path": "/api/books/1.5"}
+{"method": "GET", "path": "/api/books/1.0"}
+{"method": "GET", "path": "/api/books/10"}
+{"method": "GET", "path": "/api/books/2147483648"}
+{"method": "GET", "path": "/API/BOOKS/%31"}
+{"method": "GET", "path": "/api/books/+1/", "header": {"Accept": "application/json"}}
+{"method": "GET", "path": "/a%70i/b%6Fo%6Bs/1e0"}
+{"method": "GET", "path": "/API/BOOKS/99999999999999999999"}
+{"method": "PATCH", "path": "/api/books/-0"}
+{"method": "GET", "path": "/ap%69/books/0x1?x=1"}
+{"method": "GET", "path": "/api/books/1/x/"}
+{"method": "GET", "path": "/api/books"}
+{"method": "GET", "path": "/api/books?search=FERRY&search=1.5"}
+{"method": "GET", "path": "/api/books?search=Bram"}
+{"method": "GET", "path": "/api/books?search=bram"}
+{"method": "GET", "path": "/api/books?search=51"}
+{"method": "GET", "path": "/api/books?search=1"}
+{"method": "GET", "path": "/api/books?search="}
+{"method": "GET", "path": "/api/books?topic[1]=travel"}
+{"method": "GET", "path": "/api/books?topic=Travel"}
+{"method": "GET", "path": "/api/books?topic="}
+{"method": "GET", "path": "/api/books?page=1"}
+{"method": "GET", "path": "/api/books?page=%25"}
+{"method": "GET", "path": "/api/books?page=%F0%9F%98%80"}
+{"method": "HEAD", "path": "/api/books?page=0"}
+{"method": "GET", "path": "/api/books?%70a%67%65=x"}
+{"method": "GET", "path": "/api/books?page=1.5&page=1e2"}
+{"method": "GET", "path": "/api/books?page=0"}
+{"method": "GET", "path": "/api/books"}
+{"method": "GET", "path": "/api/books?sort=%3Cb%3E"}
+{"method": "GET", "path": "/api/books?s%6f%72%74=title"}
+{"method": "GET", "path": "/api/books?SORT=id"}
+{"method": "GET", "path": "/api/books?sort=&sort=[]"}
+{"method": "GET", "path": "/api/books?free[a]=true"}
+{"method": "GET", "path": "/api/books?free=1", "header": {"Accept": "*/*"}}
+{"method": "GET", "path": "/api/books?free"}
+{"method": "GET", "path": "/api/books?free"}
+{"method": "GET", "path": "/api/books?FREE="}
+{"method": "GET", "path": "/api/books?free=%C3%A9&topic[0]=travel"}
+{"method": "GET", "path": "/api/books?search[]=a&sort=price&page=1"}
+{"method": "GET", "path": "/api/books?foo=1"}
+{"method": "GET", "path": "/api/books?search&search=b"}
+{"method": "GET", "path": "/api/books?search[a]=price"}
+{"method": "GET", "path": "/api/books?page=1&page=2"}
+{"method": "OPTIONS", "path": "/api/books?topic[][]=travel"}
+{"method": "GET", "path": "/api/books?sort=price&page=%2520"}
+{"method": "GET", "path": "/api/books?search=2&search=0"}
+{"method": "GET", "path": "/api/books?page=true"}
+{"method": "GET", "path": "/api/books?page=%202&page=abc"}
+{"method": "GET", "path": "/api/books?page=9007199254740993", "header": {"Accept": "image/webp, */*;q=0.1"}}
+{"method": "GET", "path": "/api/books?page=%3Cb%3E"}
+{"method": "GET", "path": "/api/books?page=1%2C2"}
+{"method": "GET", "path": "/api/books"}
+{"method": "GET", "path": "/api/books?sort=title&sort=price"}
+{"method": "GET", "path": "/api/books?page=price"}
+{"method": "PATCH", "path": "/api/books/{{16.body.data.id}}", "header": {"x-member": "gold@library.example"}, "json": {"title": [], "copies": [5], "price": 2.5}}
+{"method": "PATCH", "path": "/api/books/{{16.body.data.id}}", "header": {"x-member": "gold@library.example"}, "json": {"price": 3.5}}
+{"method": "PATCH", "path": "/api/books/{{16.body.data.id}}", "header": {"x-member": "gold@library.example", "Accept": "text/*;q=0.5, application/json;q=0.4"}, "json": "a@b.co"}
+{"method": "PATCH", "path": "/api/books/{{16.body.data.id}}", "header": {"x-member": "gold@library.example"}, "json": {"title": null}}
+{"method": "PATCH", "path": "/api/books/{{16.body.data.id}}", "header": {"x-member": "gold@library.example"}, "json": {"copies": [null]}}
+{"method": "PATCH", "path": "/api/books/{{16.body.data.id}}", "header": {"x-member": "gold@library.example"}, "json": {"isbn": -1}}
+{"method": "PUT", "path": "/api/books/{{16.body.data.id}}", "header": {"x-member": "gold@library.example"}, "json": {"title": ""}}
+{"method": "PATCH", "path": "/api/books/{{16.body.data.id}}x", "header": {"x-member": "gold@library.example"}, "json": {"copies": "5"}}
+{"method": "PATCH", "path": "/api/books/{{16.body.data.id}}", "header": {"x-member": "gold@library.example"}, "json": {"price": " a "}}
+{"method": "PATCH", "path": "/api/books/{{16.body.data.id}}", "header": {"x-member": "basic@library.example"}, "json": {"title": "x"}}
+{"method": "PATCH", "path": "/api/books/1", "json": {"title": "x0"}}
+{"method": "PATCH", "path": "/api/books/999", "header": {"x-member": "gold@library.example"}, "json": {"title": "x"}}
+{"method": "PATCH", "path": "/api/books/abc", "header": {"x-member": "gold@library.example", "Content-Type": "application/x-www-form-urlencoded"}, "json": {"title": ""}}
+{"method": "PATCH", "path": "/api/books/abc", "json": {"a": 1}}
+{"method": "PATCH", "path": "/api/books/{{16.body.data.id}}", "header": {"x-member": "gold@library.example"}, "json": {"copies": "null"}}
+{"method": "PATCH", "path": "/api/books/1", "header": {"x-member": "gold@library.example"}, "json": 1e+21}
+{"method": "PATCH", "path": "/api/books/1/", "header": {"x-member": "gold@library.example"}}
+{"method": "PATCH", "path": "/api/books/10000000000000000000/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{"}
+{"method": "GET", "path": "/api/loans"}
+{"method": "GET", "path": "/api/loans/", "header": {"x-member": "basic@library.example"}}
+{"method": "GET", "path": "/api/loans/", "header": {"x-member": "gold@library.example"}}
+{"method": "PATCH", "path": "/api/loans", "header": {"x-member": "basic@library.example"}}
+{"method": "POST", "path": "/api/loa%6Es", "header": {"x-member": "basic@library.example"}, "json": {"bookId": 2}}
+{"method": "POST", "path": "/api/loans/", "header": {"x-member": "gold@library.example", "Accept": "application/json"}, "json": {"bookId": 2}}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "basic@library.example", "Content-Type": "text/plain"}, "json": {"bookId": 1}}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example"}, "json": {"bookId": 1}}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example", "Accept": "application/xml"}, "json": {"bookId": 1}}
+{"method": "GET", "path": "/api/books/5?x"}
+{"method": "GET", "path": "/api/books/2/"}
+{"method": "GET", "path": "/api/books?fre%65=true"}
+{"method": "GET", "path": "/api/books?sort=price", "header": {}}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example", "Content-Type": "text/plain"}, "json": {}}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example"}, "json": {"bookId": "1"}}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example"}, "json": {"bookId": null}}
+{"method": "POST", "path": "/api/loans/", "header": {"x-member": "gold@library.example"}, "json": {"bookId": [1, "b"]}}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example"}, "json": {"bookId": 999}}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example"}, "json": {"bookId": 0}}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example"}, "json": null}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example"}, "json": {"bookId": "1.50"}}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example"}, "json": {"bookId": 1, "x": [2]}}
+{"method": "PATCH", "path": "/api/loans", "header": {"x-member": "gold@library.example"}, "json": {"bookId": [{"{0}": 1}]}}
+{"method": "POST", "path": "/api/%6Co%61ns", "header": {"x-member": "gold@library.example"}, "json": -1}
+{"method": "POST", "path": "/api/loans", "json": {"bookId": 1e+21}}
+{"method": "POST", "path": "/api/loans/", "header": {"x-member": "gold@library.example", "Content-Type": "text/plain"}, "text": "x"}
+{"method": "POST", "path": "/api/loans?x=1%2C2", "header": {"x-member": "gold@library.example", "Accept": "application/xml"}}
+{"method": "POST", "path": "/API/L%6FANS", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "["}
+{"method": "GET", "path": "/API/LOANS", "header": {"x-member": "gold@library.example"}}
+{"method": "GET", "path": "/api/loans?x[a]=1", "header": {}}
+{"method": "DELETE", "path": "/api/books/2", "header": {"x-member": "gold@library.example"}}
+{"method": "DELETE", "path": "/api/books/1%2F", "header": {"x-member": "gold@library.example"}}
+{"method": "POST", "path": "/api/loans/{{172.body.data.id}}/returnx", "header": {"x-member": "gold@library.example"}}
+{"method": "POST", "path": "/api/loans/{{172.body.data.id}}/return", "header": {"x-member": "basic@library.example"}}
+{"method": "POST", "path": "/api/loans/{{172.body.data.id}}/return", "header": {"x-member": "basic@library.example"}}
+{"method": "POST", "path": "/api/loans/{{175.body.data.id}}/return?x=price", "header": {"x-member": "gold@library.example"}, "json": {"a": 1}}
+{"method": "POST", "path": "/api/loans/{{172.body.data.id}}/return0"}
+{"method": "POST", "path": "/api/loans/abc/return", "header": {"x-member": "basic@library.example", "Accept": "application/json"}}
+{"method": "POST", "path": "/api/loans/999/return?x=51&x=00", "header": {"x-member": "basic@library.example"}}
+{"method": "POST", "path": "/api/loans/1/return", "header": {"x-member": "basic@library.example", "Content-Type": "application/json", "Accept": "image/webp, */*;q=0.1"}, "text": "{"}
+{"method": "POST", "path": "/api/loans/99999999999/returnx", "header": {"x-member": "basic@library.example"}}
+{"method": "GET", "path": "/api/loans/1/return", "header": {"x-member": "basic@library.example", "Accept": "application/json"}}
+{"method": "GET", "path": "/api/loans", "header": {"x-member": "basic@library.example"}}
+{"method": "GET", "path": "/api/loans", "header": {}}
+{"method": "DELETE", "path": "/api/books/10000000000000000000", "header": {"x-member": "basic@library.example"}}
+{"method": "DELETE", "path": "/api/books/2/"}
+{"method": "DELETE", "path": "/api/books/2", "header": {"x-member": "gold@library.example"}}
+{"method": "DELETE", "path": "/api/books/10000000000000000000", "header": {"x-member": "gold@library.example"}}
+{"method": "GET", "path": "/api/books/2//"}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example"}, "json": {"bookId": 2}}
+{"method": "PATCH", "path": "/api/books/2", "header": {"x-member": "gold@library.example", "Content-Type": "application/json; charset=utf-8"}, "json": {"title": "gone"}}
+{"method": "DELETE", "path": "/api/books/abc/", "header": {"x-member": "gold@library.example"}}
+{"method": "DELETE", "path": "/api/books/{{20.body.data.id}}xx", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"a\":1}"}
+{"method": "GET", "path": "/api/books"}
+{"method": "GET", "path": "/api/books?PAGE=51"}
+{"method": "PUT", "path": "/api/books/1", "header": {"x-member": "gold@library.example"}, "json": {}}
+{"method": "OPTIONS", "path": "/api/books/"}
+{"method": "GET", "path": "/api"}
+{"method": "GET", "path": "//api/books"}
+{"method": "GET", "path": "/API//BOOKS"}
+{"method": "OPTIONS", "path": "/api/books/1", "header": {"Origin": "http://x", "Accept": "text/html"}}
+{"method": "GET", "path": "/%6E%6Fpe<b>", "header": {"Accept": "text/html"}}
+{"method": "GET", "path": "/API/BOOKS/1/"}
+{"method": "POST", "path": "/api/books?x=abc", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000000", "title": "T", "author": "New Author", "price": 1, "published": "2020-001"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000001", "title": 12.345, "author": "New Author", "price": 1, "published": "2020-012"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000002", "title": "T", "author": "New Author", "price": 1, "published": "2020-031"}}
+{"method": "POST", "path": "/api/books/", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000003", "title": "T", "author": "New Author", "price": 1, "published": "2020-366"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000004", "title": "T", "author": "New Author", "price": 1.51, "published": "2021-366"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000005", "title": 8.5, "author": "New Author", "price": 1, "published": "2020123"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000006", "title": "T", "author": "New Author", "price": 1, "published": "2020-W10-1"}}
+{"method": "POST", "path": "/api/books/", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000007", "title": "T", "author": "New Author", "price": 1, "published": "20200229"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": ["9781000000008"], "title": "T", "author": [], "price": 1, "published": "2020-03 10:20"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000009", "title": "T", "author": "New Author", "price": [1], "published": "2020-03-01 10:20"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9\\781000000010", "title": "T", "author": "New Author", "price": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "published": "2020-03-01T24:00"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": ["a"]}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000012", "title": "T", "author": "New Author", "price": 1, "published": "2020-03-01T10:20+05:30"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000013", "title": "T", "author": "New Author", "price": 0, "published": "2020-03-01T10:20:61"}}
+{"method": "POST", "path": "/api/books", "header": {}, "json": {"isbn": "9781000000014", "title": "T", "author": "New Author", "price": 1, "published": "-2020"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000015", "title": "T", "author": "New Author", "price": "null", "published": "-2020-03"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000016", "title": "T", "author": "New Author", "price": 1, "published": "-2020-02-29"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"title": "T", "author": "New Author", "price": 1, "published": "+2020-02-29"}}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000018", "title": "T", "author": "New Author", "price": 1, "published": "20'2003"}}
+{"method": "POST", "path": "/api/books?X=1", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000019", "title": "T", "author": "New Author", "price": 1, "published": "0099-03-01"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": "0"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Accept": "text/html"}, "json": {"isbn": "9781000000021", "title": "T", "author": "New Author", "price": 1, "published": "0000"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000022", "title": "T", "author": "New Author", "price": 1, "published": "2020-012 1"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000023", "title": "T", "author": "New Author", "price": 1, "published": "2020-03\t10"}}
+{"method": "POST", "path": "/api/books?x=1", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000024", "title": "T", "author": "New Author", "price": 1, "published": " 2020-01-01", "isbn ": "9781000000024"}}
+{"method": "HEAD", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": "2.005"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000026", "title": "a", "author": "New Author", "price": 1, "published": "10000-01-01"}}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "json": {"isbn": ["9781000000027"], "title": "T", "author": "New Author", "price": 1, "published": "2020-03-01T"}}
+{"method": "POST", "path": "/api/booksx", "header": {"x-member": "gold@library.example"}, "json": {"isbn": "9781000000028", "title": "T", "author": "New Author", "price": 1, "published": "2020-03-01T10,5"}}
+{"method": "POST", "path": "/api/books?x=-1", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9782000000001\", \"title\": \"a\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0f\", \"author\": \"New Author\", \"price\": 1}"}
+{"method": "POST", "path": "/api/books?x=%5B%5D", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9780000000100\", \"title\": \"\ufe0f\", \"author\": \"New Author\", \"price\": 1}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9782000000002\", \"title\": \"T\", \"author\": \"\u00e9\ud83d\ude00\", \"price\": 1}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "text": "{\"isbn\": \"9780000000100\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1e400}"}
+{"method": "PATCH", "path": "/api/books/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9780000000100\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 0.125}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9780000000100\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1.5e-07}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9782000000003\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 9998.99}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json", "Accept": "image/webp, */*;q=0.1"}, "text": "{\"isbn\": \"9782000000004\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1, \"topics\": [], \"published\": null}"}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9780000000100\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1, \"topics\": null}"}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9780000000100\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1, \"topics\": [\"a\", null]}"}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9780000000100\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1, \"topics\": [[\"a\"]]}"}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9780000000100\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1, \"topics\": 5}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9780000000100\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1, \"copies\": true}"}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": null, \"title\": \"T\", \"author\": \"New Author\", \"price\": 1}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": [\"9780000000100\"], \"title\": \"T\", \"author\": \"New Author\", \"price\": 1}"}
+{"method": "PATCH", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9780000000100\", \"title\": [\"x\"], \"author\": \"New Author\", \"price\": 1}"}
+{"method": "POST", "path": "/api/books/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9780000000100\", \"title\": {\"a\": 1}, \"author\": \"New Author\", \"price\": 1}"}
+{"method": "POST", "path": "/api/books/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9782000000005\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1, \"toString\": 1}"}
+{"method": "POST", "path": "/api/books/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9782000000006\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1, \"constructor\": {\"a\": 1}}"}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9782000000007\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1, \"prototype\": 1}"}
+{"method": "POST", "path": "/api/books/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9782000000008\", \"title\": \"T\", \"author\": \"nul\\u0000x\", \"price\": 1}"}
+{"method": "POST", "path": "/api/books/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"9780000000100\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1, \"\": 1}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"978000000010\\n\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"isbn\": \"\u0663\u0663\u0663\u0663\u0663\u0663\u0663\u0663\u0663\u0663\u0663\u0663\u0663\", \"title\": \"T\", \"author\": \"New Author\", \"price\": 1}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/x-www-form-urlencoded"}, "text": "isbn=9783000000001&title=x&author=New+Author&price=1"}
+{"method": "POST", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example", "Content-Type": "application/x-www-form-urlencoded"}, "text": "isbn=9783000000001&topics[]=a&topics[]=b&topics[2]=c&title[a]=b"}
+{"method": "HEAD", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/x-www-form-urlencoded"}, "text": "a0=1&a1=1&a2=1&a3=1&a4=1&a5=1&a6=1&a7=1&a8=1&a9=1&a10=1&a11=1&a12=1&a13=1&a14=1&a15=1&a16=1&a17=1&a18=1&a19=1&a20=1&a21=1&a22=1&a23=1&a24=1&a25=1&a26=1&a27=1&a28=1&a29=1&a30=1&a31=1&a32=1&a33=1&a34=1&a35=1&a36=1&a37=1&a38=1&a39=1&a40=1&a41=1&a42=1&a43=1&a44=1&a45=1&a46=1&a47=1&a48=1&a49=1&a50=1&a51=1&a52=1&a53=1&a54=1&a55=1&a56=1&a57=1&a58=1&a59=1&a60=1&a61=1&a62=1&a63=1&a64=1&a65=1&a66=1&a67=1&a68=1&a69=1&a70=1&a71=1&a72=1&a73=1&a74=1&a75=1&a76=1&a77=1&a78=1&a79=1&a80=1&a81=1&a82=1&a83=1&a84=1&a85=1&a86=1&a87=1&a88=1&a89=1&a90=1&a91=1&a92=1&a93=1&a94=1&a95=1&a96=1&a97=1&a98=1&a99=1&a100=1&a101=1&a102=1&a103=1&a104=1&a105=1&a106=1&a107=1&a108=1&a109=1&a110=1&a111=1&a112=1&a113=1&a114=1&a115=1&a116=1&a117=1&a118=1&a119=1&a120=1&a121=1&a122=1&a123=1&a124=1&a125=1&a126=1&a127=1&a128=1&a129=1&a130=1&a131=1&a132=1&a133=1&a134=1&a135=1&a136=1&a137=1&a138=1&a139=1&a140=1&a141=1&a142=1&a143=1&a144=1&a145=1&a146=1&a147=1&a148=1&a149=1&a150=1&a151=1&a152=1&a153=1&a154=1&a155=1&a156=1&a157=1&a158=1&a159=1&a160=1&a161=1&a162=1&a163=1&a164=1&a165=1&a166=1&a167=1&a168=1&a169=1&a170=1&a171=1&a172=1&a173=1&a174=1&a175=1&a176=1&a177=1&a178=1&a179=1&a180=1&a181=1&a182=1&a183=1&a184=1&a185=1&a186=1&a187=1&a188=1&a189=1&a190=1&a191=1&a192=1&a193=1&a194=1&a195=1&a196=1&a197=1&a198=1&a199=1&a200=1&a201=1&a202=1&a203=1&a204=1&a205=1&a206=1&a207=1&a208=1&a209=1&a210=1&a211=1&a212=1&a213=1&a214=1&a215=1&a216=1&a217=1&a218=1&a219=1&a220=1&a221=1&a222=1&a223=1&a224=1&a225=1&a226=1&a227=1&a228=1&a229=1&a230=1&a231=1&a232=1&a233=1&a234=1&a235=1&a236=1&a237=1&a238=1&a239=1&a240=1&a241=1&a242=1&a243=1&a244=1&a245=1&a246=1&a247=1&a248=1&a249=1&a250=1&a251=1&a252=1&a253=1&a254=1&a255=1&a256=1&a257=1&a258=1&a259=1&a260=1&a261=1&a262=1&a263=1&a264=1&a265=1&a266=1&a267=1&a268=1&a269=1&a270=1&a271=1&a272=1&a273=1&a274=1&a275=1&a276=1&a277=1&a278=1&a279=1&a280=1&a281=1&a282=1&a283=1&a284=1&a285=1&a286=1&a287=1&a288=1&a289=1&a290=1&a291=1&a292=1&a293=1&a294=1&a295=1&a296=1&a297=1&a298=1&a299=1&a300=1&a301=1&a302=1&a303=1&a304=1&a305=1&a306=1&a307=1&a308=1&a309=1&a310=1&a311=1&a312=1&a313=1&a314=1&a315=1&a316=1&a317=1&a318=1&a319=1&a320=1&a321=1&a322=1&a323=1&a324=1&a325=1&a326=1&a327=1&a328=1&a329=1&a330=1&a331=1&a332=1&a333=1&a334=1&a335=1&a336=1&a337=1&a338=1&a339=1&a340=1&a341=1&a342=1&a343=1&a344=1&a345=1&a346=1&a347=1&a348=1&a349=1&a350=1&a351=1&a352=1&a353=1&a354=1&a355=1&a356=1&a357=1&a358=1&a359=1&a360=1&a361=1&a362=1&a363=1&a364=1&a365=1&a366=1&a367=1&a368=1&a369=1&a370=1&a371=1&a372=1&a373=1&a374=1&a375=1&a376=1&a377=1&a378=1&a379=1&a380=1&a381=1&a382=1&a383=1&a384=1&a385=1&a386=1&a387=1&a388=1&a389=1&a390=1&a391=1&a392=1&a393=1&a394=1&a395=1&a396=1&a397=1&a398=1&a399=1&a400=1&a401=1&a402=1&a403=1&a404=1&a405=1&a406=1&a407=1&a408=1&a409=1&a410=1&a411=1&a412=1&a413=1&a414=1&a415=1&a416=1&a417=1&a418=1&a419=1&a420=1&a421=1&a422=1&a423=1&a424=1&a425=1&a426=1&a427=1&a428=1&a429=1&a430=1&a431=1&a432=1&a433=1&a434=1&a435=1&a436=1&a437=1&a438=1&a439=1&a440=1&a441=1&a442=1&a443=1&a444=1&a445=1&a446=1&a447=1&a448=1&a449=1&a450=1&a451=1&a452=1&a453=1&a454=1&a455=1&a456=1&a457=1&a458=1&a459=1&a460=1&a461=1&a462=1&a463=1&a464=1&a465=1&a466=1&a467=1&a468=1&a469=1&a470=1&a471=1&a472=1&a473=1&a474=1&a475=1&a476=1&a477=1&a478=1&a479=1&a480=1&a481=1&a482=1&a483=1&a484=1&a485=1&a486=1&a487=1&a488=1&a489=1&a490=1&a491=1&a492=1&a493=1&a494=1&a495=1&a496=1&a497=1&a498=1&a499=1&a500=1&a501=1&a502=1&a503=1&a504=1&a505=1&a506=1&a507=1&a508=1&a509=1&a510=1&a511=1&a512=1&a513=1&a514=1&a515=1&a516=1&a517=1&a518=1&a519=1&a520=1&a521=1&a522=1&a523=1&a524=1&a525=1&a526=1&a527=1&a528=1&a529=1&a530=1&a531=1&a532=1&a533=1&a534=1&a535=1&a536=1&a537=1&a538=1&a539=1&a540=1&a541=1&a542=1&a543=1&a544=1&a545=1&a546=1&a547=1&a548=1&a549=1&a550=1&a551=1&a552=1&a553=1&a554=1&a555=1&a556=1&a557=1&a558=1&a559=1&a560=1&a561=1&a562=1&a563=1&a564=1&a565=1&a566=1&a567=1&a568=1&a569=1&a570=1&a571=1&a572=1&a573=1&a574=1&a575=1&a576=1&a577=1&a578=1&a579=1&a580=1&a581=1&a582=1&a583=1&a584=1&a585=1&a586=1&a587=1&a588=1&a589=1&a590=1&a591=1&a592=1&a593=1&a594=1&a595=1&a596=1&a597=1&a598=1&a599=1&a600=1&a601=1&a602=1&a603=1&a604=1&a605=1&a606=1&a607=1&a608=1&a609=1&a610=1&a611=1&a612=1&a613=1&a614=1&a615=1&a616=1&a617=1&a618=1&a619=1&a620=1&a621=1&a622=1&a623=1&a624=1&a625=1&a626=1&a627=1&a628=1&a629=1&a630=1&a631=1&a632=1&a633=1&a634=1&a635=1&a636=1&a637=1&a638=1&a639=1&a640=1&a641=1&a642=1&a643=1&a644=1&a645=1&a646=1&a647=1&a648=1&a649=1&a650=1&a651=1&a652=1&a653=1&a654=1&a655=1&a656=1&a657=1&a658=1&a659=1&a660=1&a661=1&a662=1&a663=1&a664=1&a665=1&a666=1&a667=1&a668=1&a669=1&a670=1&a671=1&a672=1&a673=1&a674=1&a675=1&a676=1&a677=1&a678=1&a679=1&a680=1&a681=1&a682=1&a683=1&a684=1&a685=1&a686=1&a687=1&a688=1&a689=1&a690=1&a691=1&a692=1&a693=1&a694=1&a695=1&a696=1&a697=1&a698=1&a699=1&a700=1&a701=1&a702=1&a703=1&a704=1&a705=1&a706=1&a707=1&a708=1&a709=1&a710=1&a711=1&a712=1&a713=1&a714=1&a715=1&a716=1&a717=1&a718=1&a719=1&a720=1&a721=1&a722=1&a723=1&a724=1&a725=1&a726=1&a727=1&a728=1&a729=1&a730=1&a731=1&a732=1&a733=1&a734=1&a735=1&a736=1&a737=1&a738=1&a739=1&a740=1&a741=1&a742=1&a743=1&a744=1&a745=1&a746=1&a747=1&a748=1&a749=1&a750=1&a751=1&a752=1&a753=1&a754=1&a755=1&a756=1&a757=1&a758=1&a759=1&a760=1&a761=1&a762=1&a763=1&a764=1&a765=1&a766=1&a767=1&a768=1&a769=1&a770=1&a771=1&a772=1&a773=1&a774=1&a775=1&a776=1&a777=1&a778=1&a779=1&a780=1&a781=1&a782=1&a783=1&a784=1&a785=1&a786=1&a787=1&a788=1&a789=1&a790=1&a791=1&a792=1&a793=1&a794=1&a795=1&a796=1&a797=1&a798=1&a799=1&a800=1&a801=1&a802=1&a803=1&a804=1&a805=1&a806=1&a807=1&a808=1&a809=1&a810=1&a811=1&a812=1&a813=1&a814=1&a815=1&a816=1&a817=1&a818=1&a819=1&a820=1&a821=1&a822=1&a823=1&a824=1&a825=1&a826=1&a827=1&a828=1&a829=1&a830=1&a831=1&a832=1&a833=1&a834=1&a835=1&a836=1&a837=1&a838=1&a839=1&a840=1&a841=1&a842=1&a843=1&a844=1&a845=1&a846=1&a847=1&a848=1&a849=1&a850=1&a851=1&a852=1&a853=1&a854=1&a855=1&a856=1&a857=1&a858=1&a859=1&a860=1&a861=1&a862=1&a863=1&a864=1&a865=1&a866=1&a867=1&a868=1&a869=1&a870=1&a871=1&a872=1&a873=1&a874=1&a875=1&a876=1&a877=1&a878=1&a879=1&a880=1&a881=1&a882=1&a883=1&a884=1&a885=1&a886=1&a887=1&a888=1&a889=1&a890=1&a891=1&a892=1&a893=1&a894=1&a895=1&a896=1&a897=1&a898=1&a899=1&a900=1&a901=1&a902=1&a903=1&a904=1&a905=1&a906=1&a907=1&a908=1&a909=1&a910=1&a911=1&a912=1&a913=1&a914=1&a915=1&a916=1&a917=1&a918=1&a919=1&a920=1&a921=1&a922=1&a923=1&a924=1&a925=1&a926=1&a927=1&a928=1&a929=1&a930=1&a931=1&a932=1&a933=1&a934=1&a935=1&a936=1&a937=1&a938=1&a939=1&a940=1&a941=1&a942=1&a943=1&a944=1&a945=1&a946=1&a947=1&a948=1&a949=1&a950=1&a951=1&a952=1&a953=1&a954=1&a955=1&a956=1&a957=1&a958=1&a959=1&a960=1&a961=1&a962=1&a963=1&a964=1&a965=1&a966=1&a967=1&a968=1&a969=1&a970=1&a971=1&a972=1&a973=1&a974=1&a975=1&a976=1&a977=1&a978=1&a979=1&a980=1&a981=1&a982=1&a983=1&a984=1&a985=1&a986=1&a987=1&a988=1&a989=1&a990=1&a991=1&a992=1&a993=1&a994=1&a995=1&a996=1&a997=1&a998=1&a999=1&a1000=1"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/x-www-form-urlencoded"}, "text": ""}
+{"method": "POST", "path": "/api/books%2F", "header": {"x-member": "gold@library.example", "Content-Type": "application/x-www-form-urlencoded"}, "text": "a[b][c]=1&=2&b"}
+{"method": "POST", "path": "/api/books//", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "  "}
+{"method": "POST", "path": "/api/books", "header": {"Content-Type": "application/json"}, "text": "  5"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "true"}
+{"method": "POST", "path": "/api/books/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json", "Accept": "text/*;q=0.5, application/json;q=0.4"}, "text": "-"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json", "Accept": "image/webp, */*;q=0.1"}, "text": "[1,]"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example"}, "text": "{\"a\":1,}"}
+{"method": "POST", "path": "/API/BOOKS?x=1&x=%F0%9F%98%80", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"a\" 1}"}
+{"method": "POST", "path": "/A%70%69/BOOKS", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "abcdefghijklmnopqrstuvwxyz"}
+{"method": "OPTIONS", "path": "/API/BOOKS", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "\u00e9\ud83d\ude00 text"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json; charset=latin1"}, "text": "{}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json; charset=UTF-16"}, "text": "{}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/jsonx"}, "text": "{}"}
+{"method": "POST", "path": "/API/BOOKS/", "header": {"x-member": "gold@library.example", "Content-Type": "APPLICATION/JSON; charset=UTF-8"}, "text": "{}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/vnd.api+json"}, "text": "{}"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "nonsense"}, "text": "{}"}
+{"method": "POST", "path": "/api/books/", "header": {"x-member": "gold@library.example", "Content-Type": "application/x-www-form-urlencoded; charset=utf-16"}, "text": "x=1"}
+{"method": "POST", "path": "/api/books", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "\ufeff{}"}
+{"method": "POST", "path": "/api/books", "header": {"Content-Encoding": "br2", "x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{}"}
+{"method": "POST", "path": "/api/books/", "header": {"Content-Encoding": "gzip", "x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{}"}
+{"method": "POST", "path": "/api/books/", "header": {"Content-Encoding": "identity", "x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{}"}
+{"method": "POST", "path": "/NOPE/", "header": {"Content-Type": "application/json"}, "text": "{"}
+{"method": "POST", "path": "/api/nope?x=%F0%9F%98%80", "header": {"Content-Type": "application/json"}, "text": "{"}
+{"method": "GET", "path": "/nope", "header": {"Content-Type": "application/json"}, "text": "{"}
+{"method": "GET", "path": "/api/books/10x", "header": {"Content-Type": "application/json"}, "text": "{"}
+{"method": "DELETE", "path": "/health", "header": {"Content-Type": "application/json"}, "text": "{"}
+{"method": "POST", "path": "/api", "header": {"Content-Type": "application/json"}, "text": "5"}
+{"method": "POST", "path": "/health?x=1", "header": {"Content-Type": "application/json"}, "text": "{}"}
+{"method": "GET", "path": "/apiary//"}
+{"method": "GET", "path": "/API", "header": {"Accept": "application/json"}}
+{"method": "GET", "path": "/api/"}
+{"method": "GET", "path": "/API/nope?x=1&y"}
+{"method": "GET", "path": "/api/%62ooks/%ff/"}
+{"method": "GET", "path": "/api/%62ooks"}
+{"method": "PATCH", "path": "/healthy"}
+{"method": "GET", "path": "/health////"}
+{"method": "GET", "path": "/health/x"}
+{"method": "GET", "path": "/api/books/1//"}
+{"method": "GET", "path": "/%61pi/books"}
+{"method": "GET", "path": "/NOPE/%C3%A9?a=%20"}
+{"method": "GET", "path": "/NOPE/A'B&C;D=1"}
+{"method": "GET", "path": "/api/health?a='<b>'"}
+{"method": "GET", "path": "/Health?x"}
+{"method": "GET", "path": "/health?x=1&x=%F0%9F%98%80"}
+{"method": "OPTIONS", "path": "/nope"}
+{"method": "OPTIONS", "path": "/api?x=%C3%A9"}
+{"method": "HEAD", "path": "/nope."}
+{"method": "HEAD", "path": "/api/nope/"}
+{"method": "PATCH", "path": "/."}
+{"method": "GET", "path": "/api/books/%ff", "header": {}}
+{"method": "PATCH", "path": "/api/books/%ff", "json": {}}
+{"method": "DELETE", "path": "/api/books/%ff/", "header": {"x-member": "gold@library.example"}}
+{"method": "GET", "path": "/api/books/2147483647"}
+{"method": "GET", "path": "/api/books/-2147483649"}
+{"method": "GET", "path": "/api/books/4294967296//"}
+{"method": "GET", "path": "/api/books/9007199254740993"}
+{"method": "GET", "path": "/API/BOOKS/1E16"}
+{"method": "GET", "path": "/api/books/9223372036854775807//"}
+{"method": "GET", "path": "/api/books/9223372036854775808/"}
+{"method": "GET", "path": "/api/books/1e19"}
+{"method": "GET", "path": "/api/books/1e21/1"}
+{"method": "GET", "path": "/api/books/Infinity"}
+{"method": "GET", "path": "/api/boo%6Bs/%20"}
+{"method": "GET", "path": "/API/BOOKS/%201"}
+{"method": "GET", "path": "/api/books/1%20"}
+{"method": "GET", "path": "/api/books/0b1"}
+{"method": "GET", "path": "/api/books/0o1/"}
+{"method": "GET", "path": "/api/books/0x/"}
+{"method": "GET", "path": "/api/books/1_0?x=1&x=51"}
+{"method": "GET", "path": "/api/books/-/"}
+{"method": "GET", "path": "/API/BOOKS/1E-1"}
+{"method": "GET", "path": "/api/books/10e-1"}
+{"method": "GET", "path": "/%61%70%69/b%6Fok%73/.5"}
+{"method": "GET", "path": "/api/bo%6F%6Bs/3."}
+{"method": "GET", "path": "/api/books/%0A1//", "header": {"Accept": "text/*;q=0.5, application/json;q=0.4"}}
+{"method": "GET", "path": "/api/books/NaN"}
+{"method": "GET", "path": "/API/BOOKS/-1.0"}
+{"method": "GET", "path": "/api/books/--1"}
+{"method": "PATCH", "path": "/api/books/2147483648", "header": {"x-member": "gold@library.example"}, "json": {"title": ""}}
+{"method": "PATCH", "path": "/api/books/2147483648", "header": {"x-member": "gold@library.example"}, "json": {"copies": [null]}}
+{"method": "PATCH", "path": "/api/books/2147483648", "header": {"x-member": "gold@library.example", "Content-Type": "application/json; charset=utf-8"}, "json": {}}
+{"method": "DELETE", "path": "/api/books/2147483648?x=51", "header": {}}
+{"method": "DELETE", "path": "/api/books/21474836489999", "header": {"x-member": "gold@library.example"}}
+{"method": "POST", "path": "/api/loans/2147483648/return", "header": {"x-member": "basic@library.example"}}
+{"method": "PATCH", "path": "/api/books/1e19", "header": {"x-member": "gold@library.example"}, "json": {}}
+{"method": "PATCH", "path": "/api/books/1e19?x[]=1", "header": {"x-member": "gold@library.example"}, "json": {"copies": null, "copiess": null}}
+{"method": "PATCH", "path": "/api/books/1e19", "header": {"x-member": "gold@library.example"}, "json": "\u0130"}
+{"method": "DELETE", "path": "/api/books/1e19", "header": {"x-member": "basic@library.example"}}
+{"method": "DELETE", "path": "/api/books/1e199999.", "header": {"x-member": "gold@library.example"}}
+{"method": "POST", "path": "/api/loans/0e10/return", "header": {"x-member": "basic@library.example"}}
+{"method": "PATCH", "path": "/api/books/Infinity", "header": {"x-member": "gold@library.example"}, "json": {"title": ""}}
+{"method": "PATCH", "path": "/api/books/Infinity", "header": {"x-member": "gold@library.example"}, "json": {"copies": null}}
+{"method": "PATCH", "path": "/api/books/Infinity", "header": {"x-member": "gold@library.example"}, "json": "new"}
+{"method": "DELETE", "path": "/ap%69/book%73/Infinit%79", "header": {"x-member": "basic@library.example"}}
+{"method": "GET", "path": "/api/books/Infinity9999", "header": {"x-member": "gold@library.example"}}
+{"method": "POST", "path": "/api/loans/Infinity/return", "header": {}}
+{"method": "PATCH", "path": "/api/books/1e0", "header": {"x-member": "gold@library.example"}, "json": {"title": 99}}
+{"method": "PATCH", "path": "/api/boo%6Bs/1e0", "header": {"x-member": "gold@library.example", "Content-Type": "APPLICATION/JSON"}, "json": {"copies": null}}
+{"method": "PATCH", "path": "/API/BOOKS/1E0", "header": {"x-member": "gold@library.example"}, "json": {}}
+{"method": "DELETE", "path": "/api/books/1e0?x=&x=50", "header": {"x-member": "basic@library.example"}}
+{"method": "DELETE", "path": "/api/books/1e09999", "header": {"x-member": "gold@library.example"}}
+{"method": "POST", "path": "/API/LOANS/100000000000000000E2/RETURN", "header": {"x-member": "basic@library.example"}}
+{"method": "POST", "path": "/api/loans/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"bookId\":9007199254740993}"}
+{"method": "POST", "path": "/api/loans//", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"bookId\":1e10}"}
+{"method": "POST", "path": "/api/loans/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"bookId\":1e19}"}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"bookId\":1e400}"}
+{"method": "POST", "path": "/api/loans//", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"bookId\":-1e19}"}
+{"method": "POST", "path": "/api/loans", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"bookId\":-2147483649}"}
+{"method": "POST", "path": "/api/loans/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"bookId\":1.0}"}
+{"method": "POST", "path": "/api/loans/", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"bookId\":1e0}"}
+{"method": "POST", "path": "/API/LOANS", "header": {"x-member": "gold@library.example", "Content-Type": "application/json"}, "text": "{\"bookId\":true}"}
+{"method": "GET", "path": "/api/books?page=00"}
+{"method": "GET", "path": "/api/books?page[a]=price"}
+{"method": "GET", "path": "/api/books?PAGE=abc"}
+{"method": "GET", "path": "/api/books"}
+{"method": "GET", "path": "/api/books?PAGE=-Infinity"}
+{"method": "GET", "path": "/api/books?page=%201%20&page=-1"}
+{"method": "PATCH", "path": "/api/books?page=1&page=1"}
+{"method": "DELETE", "path": "/api/books?page[]=1"}
+{"method": "GET", "path": "/api/books?free=yes&free=true&free=%2520"}
+{"method": "GET", "path": "/api/books?free=1&pa%67%65=2"}
+{"method": "GET", "path": "/api/books?search"}
+{"method": "GET", "path": "/api/books?search"}
+{"method": "GET", "path": "/api/books?%73ear%63h=%F0%9F%98%80"}
+{"method": "GET", "path": "/api/books?search=%ff"}
+{"method": "GET", "path": "/api/books"}
+{"method": "GET", "path": "/api/books?search=2"}
+{"method": "GET", "path": "/api/books"}
+{"method": "GET", "path": "/api/books?topic[a]=a%20b&topic=a&topic=%3Cb%3E"}
+{"method": "GET", "path": "/api/books?sort=TITLE"}
+{"method": "GET", "path": "/api/books?SORT=title&page=2&search=t"}
+{"method": "GET", "path": "/api/books?__PROTO__=1"}
+{"method": "GET", "path": "/api/books?x[a]=1"}
+{"method": "GET", "path": "/api/books?toString=[]"}
+{"method": "GET", "path": "/api/books?prototype=1"}
+{"method": "GET", "path": "/api/books?=1"}
+{"method": "GET", "path": "/api/books?a[1]=1%2C2"}
+{"method": "GET", "path": "/api/books?x=1&x=abc"}
+{"method": "GET", "path": "/api/books?%zz=abc"}
+{"method": "PATCH", "path": "/api/books?search=%zz"}
+{"method": "GET", "path": "/api/books?sort=title&&free=0"}
+{"method": "GET", "path": "/api/books?length[0]=1"}
+{"method": "GET", "path": "/api/books?%70age=0b11"}
+{"method": "GET", "path": "/api/books?pa%67e=.1e1"}
+{"method": "GET", "path": "/API/BOOKS?search=x&foo=1&bar=2&page=0"}
+{"method": "PATCH", "path": "/api/books/1", "header": {"x-member": "gold@library.example"}, "json": {"title": "nul\u0000"}}
+{"method": "PATCH", "path": "/api/books/1", "header": {"x-member": "gold@library.example"}, "json": 1e+21}
+{"method": "PATCH", "path": "/api/books/1", "header": {"x-member": "gold@library.example", "Content-Type": "application/x-www-form-urlencoded"}, "text": "title=Form"}
+{"method": "PATCH", "path": "/API/BOOKS/1", "header": {"x-member": "gold@library.example", "Content-Type": "text/plain"}, "text": "title=x"}
+{"method": "PATCH", "path": "/api/books/1", "header": {"x-member": "gold@library.example"}, "json": {"copies": [null], "title": "\u0130"}}
+{"method": "PATCH", "path": "/api/books/1", "header": {"x-member": "gold@library.example"}, "json": {"price": 1000001}}
+{"method": "PATCH", "path": "/api/books/1", "header": {"x-member": "gold@library.example"}, "json": {"published": 3.5}}
+{"method": "PATCH", "path": "/api/books/1", "header": {"x-member": "gold@library.example"}, "json": {"price": 0.07, "copies": 100, "prices": 0.07}}
+{"method": "GET", "path": "/API/BOOKS/1"}
+{"method": "GET", "path": "/api/loans", "header": {"x-member": "gold@library.example"}}
+{"method": "GET", "path": "/API/LOANS/", "header": {"x-member": "basic@library.example"}}
+{"method": "GET", "path": "/api/loans?x=1&x=%3Cb%3E", "header": {"x-member": "nobody"}}
+{"method": "GET", "path": "/api/loans", "header": {"x-member": " gold@library.example "}}
+{"method": "GET", "path": "/api/loans?x=%C3%A9", "header": {"x-member": "gold@library.example"}}
+{"method": "POST", "path": "/api/loans/1/return/", "header": {"x-member": "gold@library.example"}}
+{"method": "POST", "path": "/api/loans//return/", "header": {"x-member": "gold@library.example"}}

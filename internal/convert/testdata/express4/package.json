@@ -1,0 +1,10 @@
+{
+  "name": "x",
+  "private": true,
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "scripts": {
+    "start": "node app.js"
+  }
+}

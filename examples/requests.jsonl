@@ -1,0 +1,31 @@
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "eyJjdXN0b21lciI6ICJhZGEiLCAiaXRlbSI6ICJsYW1wIiwgInF1YW50aXR5IjogMiwgInByaWNlIjogIjE5Ljk5In0="}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "eyJjdXN0b21lciI6ICJhZGEiLCAiaXRlbSI6ICJkZXNrIFx1MDBlOSBcdTZmMjJcdTViNTciLCAicXVhbnRpdHkiOiAyLCAicHJpY2UiOiAiMC4xMCJ9"}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json", "Idempotency-Key": "k1"}, "body": "eyJjdXN0b21lciI6ICJhZGEiLCAiaXRlbSI6ICJjaGFpciIsICJxdWFudGl0eSI6IDIsICJwcmljZSI6ICIxOS45OSJ9"}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json", "Idempotency-Key": "k1"}, "body": "eyJjdXN0b21lciI6ICJhZGEiLCAiaXRlbSI6ICJjaGFpciIsICJxdWFudGl0eSI6IDIsICJwcmljZSI6ICIxOS45OSJ9"}
+{"method": "GET", "path": "/orders/1", "header": {"Content-Type": "application/json"}}
+{"method": "GET", "path": "/orders/999999", "header": {"Content-Type": "application/json"}}
+{"method": "GET", "path": "/orders/abc", "header": {"Content-Type": "application/json"}}
+{"method": "GET", "path": "/orders?customer=ada", "header": {"Content-Type": "application/json"}}
+{"method": "GET", "path": "/orders?customer=nobody", "header": {"Content-Type": "application/json"}}
+{"method": "GET", "path": "/orders", "header": {"Content-Type": "application/json"}}
+{"method": "PATCH", "path": "/orders/1", "header": {"Content-Type": "application/json"}, "body": "eyJzdGF0dXMiOiAicGFpZCJ9"}
+{"method": "PATCH", "path": "/orders/1", "header": {"Content-Type": "application/json"}, "body": "eyJzdGF0dXMiOiAibG9zdCJ9"}
+{"method": "PATCH", "path": "/orders/999999", "header": {"Content-Type": "application/json"}, "body": "eyJzdGF0dXMiOiAicGFpZCJ9"}
+{"method": "PATCH", "path": "/orders/1", "header": {"Content-Type": "application/json"}, "body": "e29vcHM="}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "eyJjdXN0b21lciI6ICJhZGEiLCAiaXRlbSI6ICJsYW1wIiwgInF1YW50aXR5IjogMCwgInByaWNlIjogIjE5Ljk5In0="}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "eyJjdXN0b21lciI6ICJhZGEiLCAiaXRlbSI6ICJsYW1wIiwgInF1YW50aXR5IjogLTEsICJwcmljZSI6ICIxOS45OSJ9"}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "eyJjdXN0b21lciI6ICJhZGEiLCAiaXRlbSI6ICJsYW1wIiwgInF1YW50aXR5IjogIjIiLCAicHJpY2UiOiAiMTkuOTkifQ=="}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "eyJjdXN0b21lciI6ICJhZGEiLCAiaXRlbSI6ICJsYW1wIiwgInF1YW50aXR5IjogMS41LCAicHJpY2UiOiAiMTkuOTkifQ=="}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "eyJjdXN0b21lciI6ICJhZGEiLCAiaXRlbSI6ICJsYW1wIiwgInF1YW50aXR5IjogMiwgInByaWNlIjogIjEuOTk5In0="}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "eyJjdXN0b21lciI6ICJhZGEiLCAiaXRlbSI6ICJsYW1wIiwgInF1YW50aXR5IjogMiwgInByaWNlIjogNX0="}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "eyJjdXN0b21lciI6ICIiLCAiaXRlbSI6ICJsYW1wIiwgInF1YW50aXR5IjogMiwgInByaWNlIjogIjE5Ljk5In0="}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "eyJjdXN0b21lciI6ICJhZGEiLCAiaXRlbSI6ICJ4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHgiLCAicXVhbnRpdHkiOiAyLCAicHJpY2UiOiAiMTkuOTkifQ=="}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "e30="}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "e29vcHM="}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": ""}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "bnVsbA=="}
+{"method": "POST", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "W10="}
+{"method": "GET", "path": "/orders/1", "header": {"Content-Type": "application/json"}}
+{"method": "DELETE", "path": "/orders/1", "header": {"Content-Type": "application/json"}}
+{"method": "GET", "path": "/nope", "header": {"Content-Type": "application/json"}}
+{"method": "PUT", "path": "/orders", "header": {"Content-Type": "application/json"}, "body": "eyJjdXN0b21lciI6ICJhZGEiLCAiaXRlbSI6ICJsYW1wIiwgInF1YW50aXR5IjogMiwgInByaWNlIjogIjE5Ljk5In0="}

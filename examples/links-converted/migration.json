@@ -1,0 +1,87 @@
+{
+  "legacy": {
+    "url": "http://old-service:3000"
+  },
+  "candidate": {
+    "url": "http://new-service:3000"
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/links/{id}",
+      "read_only": true,
+      "compare_headers": [
+        "Content-Type"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/links/{id}",
+      "read_only": false,
+      "compare_headers": [
+        "Content-Type"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "read_only": true,
+      "compare_headers": [
+        "Content-Type"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/links",
+      "read_only": true,
+      "compare_headers": [
+        "Content-Type"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/links",
+      "read_only": false,
+      "compare_headers": [
+        "Content-Type",
+        "Location"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/go/{code}",
+      "read_only": false,
+      "compare_headers": [
+        "Content-Type",
+        "Location"
+      ]
+    }
+  ],
+  "sticky": {},
+  "shadow": {
+    "sample_percent": 100,
+    "min_compared": 1000,
+    "max_mismatch_ratio": 0,
+    "min_duration": "10m0s"
+  },
+  "canary": {
+    "steps": [
+      1,
+      5,
+      25,
+      50,
+      100
+    ],
+    "step_min_time": "10m0s",
+    "step_min_requests": 100
+  },
+  "health": {
+    "window": "1m0s",
+    "min_requests": 20,
+    "max_error_ratio": 0.01,
+    "max_latency_ratio": 2,
+    "latency_floor": "50ms"
+  },
+  "observe": "24h0m0s",
+  "min_proxies": 1
+}

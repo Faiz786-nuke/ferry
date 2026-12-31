@@ -1,0 +1,38 @@
+{
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/orders",
+      "form_fields": [
+        "created_at",
+        "updated_at"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/orders/{id}",
+      "read_only": true,
+      "form_fields": [
+        "created_at",
+        "updated_at"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/orders/{id}",
+      "form_fields": [
+        "created_at",
+        "updated_at"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "read_only": true,
+      "form_fields": [
+        "orders.*.created_at",
+        "orders.*.updated_at"
+      ]
+    }
+  ]
+}

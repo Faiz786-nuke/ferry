@@ -1,0 +1,8 @@
+{
+  "name": "traps-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample for ferry convert: small routes that are easy to get wrong in another language.",
+  "scripts": { "start": "node app.js" },
+  "dependencies": { "express": "^4.21.0", "pg": "^8.16.0" }
+}

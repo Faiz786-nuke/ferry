@@ -1,0 +1,384 @@
+{"method": "GET", "path": "/accounts/001"}
+{"method": "GET", "path": "/accounts/1?x=2"}
+{"method": "GET", "path": "/accounts/2/"}
+{"method": "GET", "path": "/accounts/1//"}
+{"method": "GET", "path": "/accounts/-1"}
+{"method": "GET", "path": "/accounts/1.5"}
+{"method": "GET", "path": "/accounts/%31"}
+{"method": "GET", "path": "/accounts/9223372036854775807"}
+{"method": "GET", "path": "/accounts/9223372036854775808"}
+{"method": "GET", "path": "/accounts/0"}
+{"method": "PATCH", "path": "/accounts/2", "json": {"name": ["a", "b"]}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"name": {"a": [1, "x"]}}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"name": true}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"name": 1.5}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"name": 1e+21}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"name": false, "nick": "q"}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"name": ["a", null, [1, 2], {"k": "v"}, true, "q\"\\"]}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"name": []}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"nick": ["x"]}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"nick": {}}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"nick": false}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"nick": "\ud83d\ude00"}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"nick": "a\u0000b"}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"nick": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"name": "<b>&"}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"name": -0.0}}
+{"method": "PATCH", "path": "/accounts/2", "json": {"nick": "n", "extra": 1}}
+{"method": "GET", "path": "/accounts/2"}
+{"method": "PATCH", "path": "/ACCOUNTS/2/", "json": {"nick": "case"}}
+{"method": "PATCH", "path": "/accounts/2", "text": "{\"nick\":\"a\",\"nick\":null}", "header": {"Content-Type": "application/json"}}
+{"method": "PATCH", "path": "/accounts/2", "text": "{\"nick\":\"\\ud83d\"}", "header": {"Content-Type": "application/json"}}
+{"method": "PATCH", "path": "/accounts/9007199254740993", "text": "name=a&name=b", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "PATCH", "path": "/accounts/9007199254740993", "text": "name[x]=1", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "PATCH", "path": "/accounts/9007199254740993", "text": "name[]=q", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "PATCH", "path": "/accounts/9007199254740993", "text": "nick=", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "PATCH", "path": "/accounts/9007199254740993", "text": "nick", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "PATCH", "path": "/accounts/9007199254740993", "text": "nick[]=1", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "PATCH", "path": "/accounts/9007199254740993", "text": "name=%F0%9F%98%80+x", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "PATCH", "path": "/accounts/9007199254740993", "text": "NAME=z", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "PATCH", "path": "/accounts/9007199254740993", "text": "name=0", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "PATCH", "path": "/accounts/9007199254740993", "text": "name=%zz", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "PATCH", "path": "/accounts/9007199254740993", "text": "name=yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "PATCH", "path": "/accounts/2", "text": "name=x", "header": {"Content-Type": "application/x-www-form-urlencoded; charset=latin1"}}
+{"method": "PATCH", "path": "/accounts/2", "text": "{\"name\":\"plain\"}", "header": {"Content-Type": "text/plain"}}
+{"method": "PATCH", "path": "/accounts/2", "text": "null", "header": {"Content-Type": "application/json"}}
+{"method": "PATCH", "path": "/accounts/2", "text": "\"x\"", "header": {"Content-Type": "application/json"}}
+{"method": "PATCH", "path": "/accounts/2", "text": "", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abc def", "max": 7}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abc def", "max": 6}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": true}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": false}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": [3]}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": []}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": {}}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": ""}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": " 4 "}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": "0x3"}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": "1e0"}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": -10}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": -0.5}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": 0.5}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": 1}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": 5.999}}
+{"method": "POST", "path": "/shorten", "json": {"text": "\u200b x"}}
+{"method": "POST", "path": "/shorten", "json": {"text": "\u180e\u0085\u001fx"}}
+{"method": "POST", "path": "/shorten", "json": {"text": "e\u0301e\u0301e\u0301e\u0301e\u0301e\u0301"}}
+{"method": "POST", "path": "/shorten", "json": {"text": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66 family", "max": 6}}
+{"method": "POST", "path": "/shorten", "json": {"text": "\\\"/\b\f\u0001\u007f"}}
+{"method": "POST", "path": "/shorten", "json": {"text": null}}
+{"method": "POST", "path": "/shorten", "json": {"text": ["a"]}}
+{"method": "POST", "path": "/shorten", "json": {"text": "a", "max": "3 4"}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": "3_0"}}
+{"method": "POST", "path": "/shorten", "json": {"text": "abcdef", "max": "-Infinity"}}
+{"method": "POST", "path": "/shorten", "text": "{\"text\":\"\\ud83d\\ud83d\\ude00\\ude00\"}", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/shorten", "text": "{\"text\":\"\\u0041\\n\\/\"}", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/shorten", "text": "{\"text\":\"abcdef\",\"max\":1e999}", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/shorten", "text": "{\"text\":\"abcdef\",\"max\":-1e999}", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/shorten", "text": "{\"text\":\"a\",\"text\":\"b\"}", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/shorten", "text": "{\"te\\u0078t\":\"abc\"}", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/shorten", "text": "text=hello+w%C3%B6rld+again&max=7", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "POST", "path": "/shorten", "text": "text[]=a", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "POST", "path": "/shorten", "text": "text=abcdef&max[]=3", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "POST", "path": "/password", "json": {"password": "Abc 1 xyz"}}
+{"method": "POST", "path": "/password", "json": {"password": "A1abbcde"}}
+{"method": "POST", "path": "/password", "json": {"password": "aaA1bcde"}}
+{"method": "POST", "path": "/password", "json": {"password": "aAaAaA11"}}
+{"method": "POST", "path": "/password", "json": {"password": "111aB222"}}
+{"method": "POST", "path": "/password", "json": {"password": "AB12cd\u2028x"}}
+{"method": "POST", "path": "/password", "json": {"password": "AB12cd\r1"}}
+{"method": "POST", "path": "/password", "json": {"password": "AB12cd\u0085x"}}
+{"method": "POST", "path": "/password", "json": {"password": "\u0661Abcdefg"}}
+{"method": "POST", "path": "/password", "json": {"password": "Abcdefg\u0661"}}
+{"method": "POST", "path": "/password", "json": {"password": "Ab1\u0301\u0301xyz"}}
+{"method": "POST", "path": "/password", "json": {"password": "Ab1\u0301\u0301\u0301xyz"}}
+{"method": "POST", "path": "/password", "json": {"password": "A1bcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\n"}}
+{"method": "POST", "path": "/password", "json": {"password": "Ab1cdef\u00e9"}}
+{"method": "POST", "path": "/password", "json": {"password": true}}
+{"method": "POST", "path": "/password", "json": {"password": false}}
+{"method": "POST", "path": "/password", "json": {"password": -1.5}}
+{"method": "POST", "path": "/password", "json": {"password": ["Abc", "defg1"]}}
+{"method": "POST", "path": "/password", "json": {"password": [["Abcdefg1"]]}}
+{"method": "POST", "path": "/password", "json": {"password": {"a": 1}}}
+{"method": "POST", "path": "/password", "json": {"password": ["Abcdefg1", null]}}
+{"method": "POST", "path": "/password", "json": {"password": "undefinedA1"}}
+{"method": "POST", "path": "/password", "text": "{\"password\":\"Ab1\\ud83d\\ud83e\\ud83f\\ud83dx\"}", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/password", "text": "password=Abcdefg1", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "POST", "path": "/password", "text": "password=Abc+efg1", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "POST", "path": "/password", "text": "[\"Abcdefg1\"]", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/password", "text": "Abcdefg1"}
+{"method": "GET", "path": "/search?a[]=1&a[]=2&a[5]=x"}
+{"method": "GET", "path": "/search?a[2]=c&a[0]=a&a[1]=b"}
+{"method": "GET", "path": "/search?a[0]=x&a[b]=y"}
+{"method": "GET", "path": "/search?a[b]=y&a[]=x"}
+{"method": "GET", "path": "/search?a[b]=y&a=x"}
+{"method": "GET", "path": "/search?a=x&a[b]=y"}
+{"method": "GET", "path": "/search?a[b]=1&a[b]=2"}
+{"method": "GET", "path": "/search?a[b][]=1&a[b][]=2"}
+{"method": "GET", "path": "/search?a[][b]=1&a[][c]=2"}
+{"method": "GET", "path": "/search?a[0][b]=1&a[0][c]=2"}
+{"method": "GET", "path": "/search?a[a[b]]=1"}
+{"method": "GET", "path": "/search?a[b=1"}
+{"method": "GET", "path": "/search?a]=1"}
+{"method": "GET", "path": "/search?a[=1"}
+{"method": "GET", "path": "/search?[a]=1"}
+{"method": "GET", "path": "/search?[]=1"}
+{"method": "GET", "path": "/search?a[b]c=1"}
+{"method": "GET", "path": "/search?a[1000]=x"}
+{"method": "GET", "path": "/search?a[999]=x"}
+{"method": "GET", "path": "/search?a[1001]=x"}
+{"method": "GET", "path": "/search?a[-1]=x"}
+{"method": "GET", "path": "/search?a[01]=x"}
+{"method": "GET", "path": "/search?a[1.5]=x"}
+{"method": "GET", "path": "/search?a%5B%5D=1"}
+{"method": "GET", "path": "/search?a%5bb%5D=1"}
+{"method": "GET", "path": "/search?a=1;a=2"}
+{"method": "GET", "path": "/search?a==1"}
+{"method": "GET", "path": "/search?=1"}
+{"method": "GET", "path": "/search?&a=1&&"}
+{"method": "GET", "path": "/search?a[b][c][d][e][f][g]=1"}
+{"method": "GET", "path": "/search?a[b][c][d][e][f][g][h]=1"}
+{"method": "GET", "path": "/search?a[__proto__]=1"}
+{"method": "GET", "path": "/search?a[constructor]=1"}
+{"method": "GET", "path": "/search?toString=1&hasOwnProperty=2"}
+{"method": "GET", "path": "/search?f[toString]=1"}
+{"method": "GET", "path": "/search?f[min]=1&f=2"}
+{"method": "GET", "path": "/search?f=2&f[min]=1"}
+{"method": "GET", "path": "/search?f[min][]=5"}
+{"method": "GET", "path": "/search?f[min][]=5&f[min][]=6"}
+{"method": "GET", "path": "/search?f[min][x]=5"}
+{"method": "GET", "path": "/search?f[]=3"}
+{"method": "GET", "path": "/search?f[min]=1_000"}
+{"method": "GET", "path": "/search?f[min]=.5"}
+{"method": "GET", "path": "/search?f[min]=5."}
+{"method": "GET", "path": "/search?f[min]=%2B5"}
+{"method": "GET", "path": "/search?f[min]=-0"}
+{"method": "GET", "path": "/search?f[min]=0b101"}
+{"method": "GET", "path": "/search?f[min]=0B1"}
+{"method": "GET", "path": "/search?f[min]=0o17"}
+{"method": "GET", "path": "/search?f[min]=-0x1"}
+{"method": "GET", "path": "/search?f[min]=1e400"}
+{"method": "GET", "path": "/search?f[min]=1e"}
+{"method": "GET", "path": "/search?f[min]=%C2%A07"}
+{"method": "GET", "path": "/search?f[min]=9007199254740993"}
+{"method": "GET", "path": "/search?f[min]=0.1e-6"}
+{"method": "GET", "path": "/search?a=%E4"}
+{"method": "GET", "path": "/search?a=%C3%A4&A=2"}
+{"method": "GET", "path": "/search?%61=1"}
+{"method": "GET", "path": "/search?a[]=&a[]="}
+{"method": "GET", "path": "/search?a=1,2&a=3"}
+{"method": "GET", "path": "/search?a[b.c]=1"}
+{"method": "GET", "path": "/search?a[>=]=1"}
+{"method": "GET", "path": "/search?a=x]=y"}
+{"method": "GET", "path": "/search?%F0%9F%98%80=1&%EF%BF%BD=2&z=3"}
+{"method": "GET", "path": "/search?10=a&9=b"}
+{"method": "GET", "path": "/search?a[]=0&a[]=1&a[]=2&a[]=3&a[]=4&a[]=5&a[]=6&a[]=7&a[]=8&a[]=9&a[]=10&a[]=11&a[]=12&a[]=13&a[]=14&a[]=15&a[]=16&a[]=17&a[]=18&a[]=19&a[]=20&a[]=21&a[]=22&a[]=23&a[]=24&a[]=25&a[]=26&a[]=27&a[]=28&a[]=29&a[]=30&a[]=31&a[]=32&a[]=33&a[]=34&a[]=35&a[]=36&a[]=37&a[]=38&a[]=39&a[]=40&a[]=41&a[]=42&a[]=43&a[]=44&a[]=45&a[]=46&a[]=47&a[]=48&a[]=49&a[]=50&a[]=51&a[]=52&a[]=53&a[]=54&a[]=55&a[]=56&a[]=57&a[]=58&a[]=59&a[]=60&a[]=61&a[]=62&a[]=63&a[]=64&a[]=65&a[]=66&a[]=67&a[]=68&a[]=69&a[]=70&a[]=71&a[]=72&a[]=73&a[]=74&a[]=75&a[]=76&a[]=77&a[]=78&a[]=79&a[]=80&a[]=81&a[]=82&a[]=83&a[]=84&a[]=85&a[]=86&a[]=87&a[]=88&a[]=89&a[]=90&a[]=91&a[]=92&a[]=93&a[]=94&a[]=95&a[]=96&a[]=97&a[]=98&a[]=99&a[]=100&a[]=101&a[]=102&a[]=103&a[]=104&a[]=105&a[]=106&a[]=107&a[]=108&a[]=109&a[]=110&a[]=111&a[]=112&a[]=113&a[]=114&a[]=115&a[]=116&a[]=117&a[]=118&a[]=119"}
+{"method": "GET", "path": "/search?k0=1&k1=1&k2=1&k3=1&k4=1&k5=1&k6=1&k7=1&k8=1&k9=1&k10=1&k11=1&k12=1&k13=1&k14=1&k15=1&k16=1&k17=1&k18=1&k19=1&k20=1&k21=1&k22=1&k23=1&k24=1&k25=1&k26=1&k27=1&k28=1&k29=1&k30=1&k31=1&k32=1&k33=1&k34=1&k35=1&k36=1&k37=1&k38=1&k39=1&k40=1&k41=1&k42=1&k43=1&k44=1&k45=1&k46=1&k47=1&k48=1&k49=1&k50=1&k51=1&k52=1&k53=1&k54=1&k55=1&k56=1&k57=1&k58=1&k59=1&k60=1&k61=1&k62=1&k63=1&k64=1&k65=1&k66=1&k67=1&k68=1&k69=1&k70=1&k71=1&k72=1&k73=1&k74=1&k75=1&k76=1&k77=1&k78=1&k79=1&k80=1&k81=1&k82=1&k83=1&k84=1&k85=1&k86=1&k87=1&k88=1&k89=1&k90=1&k91=1&k92=1&k93=1&k94=1&k95=1&k96=1&k97=1&k98=1&k99=1&k100=1&k101=1&k102=1&k103=1&k104=1&k105=1&k106=1&k107=1&k108=1&k109=1&k110=1&k111=1&k112=1&k113=1&k114=1&k115=1&k116=1&k117=1&k118=1&k119=1&k120=1&k121=1&k122=1&k123=1&k124=1&k125=1&k126=1&k127=1&k128=1&k129=1&k130=1&k131=1&k132=1&k133=1&k134=1&k135=1&k136=1&k137=1&k138=1&k139=1&k140=1&k141=1&k142=1&k143=1&k144=1&k145=1&k146=1&k147=1&k148=1&k149=1&k150=1&k151=1&k152=1&k153=1&k154=1&k155=1&k156=1&k157=1&k158=1&k159=1&k160=1&k161=1&k162=1&k163=1&k164=1&k165=1&k166=1&k167=1&k168=1&k169=1&k170=1&k171=1&k172=1&k173=1&k174=1&k175=1&k176=1&k177=1&k178=1&k179=1&k180=1&k181=1&k182=1&k183=1&k184=1&k185=1&k186=1&k187=1&k188=1&k189=1&k190=1&k191=1&k192=1&k193=1&k194=1&k195=1&k196=1&k197=1&k198=1&k199=1&k200=1&k201=1&k202=1&k203=1&k204=1&k205=1&k206=1&k207=1&k208=1&k209=1&k210=1&k211=1&k212=1&k213=1&k214=1&k215=1&k216=1&k217=1&k218=1&k219=1&k220=1&k221=1&k222=1&k223=1&k224=1&k225=1&k226=1&k227=1&k228=1&k229=1&k230=1&k231=1&k232=1&k233=1&k234=1&k235=1&k236=1&k237=1&k238=1&k239=1&k240=1&k241=1&k242=1&k243=1&k244=1&k245=1&k246=1&k247=1&k248=1&k249=1&k250=1&k251=1&k252=1&k253=1&k254=1&k255=1&k256=1&k257=1&k258=1&k259=1&k260=1&k261=1&k262=1&k263=1&k264=1&k265=1&k266=1&k267=1&k268=1&k269=1&k270=1&k271=1&k272=1&k273=1&k274=1&k275=1&k276=1&k277=1&k278=1&k279=1&k280=1&k281=1&k282=1&k283=1&k284=1&k285=1&k286=1&k287=1&k288=1&k289=1&k290=1&k291=1&k292=1&k293=1&k294=1&k295=1&k296=1&k297=1&k298=1&k299=1&k300=1&k301=1&k302=1&k303=1&k304=1&k305=1&k306=1&k307=1&k308=1&k309=1&k310=1&k311=1&k312=1&k313=1&k314=1&k315=1&k316=1&k317=1&k318=1&k319=1&k320=1&k321=1&k322=1&k323=1&k324=1&k325=1&k326=1&k327=1&k328=1&k329=1&k330=1&k331=1&k332=1&k333=1&k334=1&k335=1&k336=1&k337=1&k338=1&k339=1&k340=1&k341=1&k342=1&k343=1&k344=1&k345=1&k346=1&k347=1&k348=1&k349=1&k350=1&k351=1&k352=1&k353=1&k354=1&k355=1&k356=1&k357=1&k358=1&k359=1&k360=1&k361=1&k362=1&k363=1&k364=1&k365=1&k366=1&k367=1&k368=1&k369=1&k370=1&k371=1&k372=1&k373=1&k374=1&k375=1&k376=1&k377=1&k378=1&k379=1&k380=1&k381=1&k382=1&k383=1&k384=1&k385=1&k386=1&k387=1&k388=1&k389=1&k390=1&k391=1&k392=1&k393=1&k394=1&k395=1&k396=1&k397=1&k398=1&k399=1&k400=1&k401=1&k402=1&k403=1&k404=1&k405=1&k406=1&k407=1&k408=1&k409=1&k410=1&k411=1&k412=1&k413=1&k414=1&k415=1&k416=1&k417=1&k418=1&k419=1&k420=1&k421=1&k422=1&k423=1&k424=1&k425=1&k426=1&k427=1&k428=1&k429=1&k430=1&k431=1&k432=1&k433=1&k434=1&k435=1&k436=1&k437=1&k438=1&k439=1&k440=1&k441=1&k442=1&k443=1&k444=1&k445=1&k446=1&k447=1&k448=1&k449=1&k450=1&k451=1&k452=1&k453=1&k454=1&k455=1&k456=1&k457=1&k458=1&k459=1&k460=1&k461=1&k462=1&k463=1&k464=1&k465=1&k466=1&k467=1&k468=1&k469=1&k470=1&k471=1&k472=1&k473=1&k474=1&k475=1&k476=1&k477=1&k478=1&k479=1&k480=1&k481=1&k482=1&k483=1&k484=1&k485=1&k486=1&k487=1&k488=1&k489=1&k490=1&k491=1&k492=1&k493=1&k494=1&k495=1&k496=1&k497=1&k498=1&k499=1&k500=1&k501=1&k502=1&k503=1&k504=1&k505=1&k506=1&k507=1&k508=1&k509=1&k510=1&k511=1&k512=1&k513=1&k514=1&k515=1&k516=1&k517=1&k518=1&k519=1&k520=1&k521=1&k522=1&k523=1&k524=1&k525=1&k526=1&k527=1&k528=1&k529=1&k530=1&k531=1&k532=1&k533=1&k534=1&k535=1&k536=1&k537=1&k538=1&k539=1&k540=1&k541=1&k542=1&k543=1&k544=1&k545=1&k546=1&k547=1&k548=1&k549=1&k550=1&k551=1&k552=1&k553=1&k554=1&k555=1&k556=1&k557=1&k558=1&k559=1&k560=1&k561=1&k562=1&k563=1&k564=1&k565=1&k566=1&k567=1&k568=1&k569=1&k570=1&k571=1&k572=1&k573=1&k574=1&k575=1&k576=1&k577=1&k578=1&k579=1&k580=1&k581=1&k582=1&k583=1&k584=1&k585=1&k586=1&k587=1&k588=1&k589=1&k590=1&k591=1&k592=1&k593=1&k594=1&k595=1&k596=1&k597=1&k598=1&k599=1&k600=1&k601=1&k602=1&k603=1&k604=1&k605=1&k606=1&k607=1&k608=1&k609=1&k610=1&k611=1&k612=1&k613=1&k614=1&k615=1&k616=1&k617=1&k618=1&k619=1&k620=1&k621=1&k622=1&k623=1&k624=1&k625=1&k626=1&k627=1&k628=1&k629=1&k630=1&k631=1&k632=1&k633=1&k634=1&k635=1&k636=1&k637=1&k638=1&k639=1&k640=1&k641=1&k642=1&k643=1&k644=1&k645=1&k646=1&k647=1&k648=1&k649=1&k650=1&k651=1&k652=1&k653=1&k654=1&k655=1&k656=1&k657=1&k658=1&k659=1&k660=1&k661=1&k662=1&k663=1&k664=1&k665=1&k666=1&k667=1&k668=1&k669=1&k670=1&k671=1&k672=1&k673=1&k674=1&k675=1&k676=1&k677=1&k678=1&k679=1&k680=1&k681=1&k682=1&k683=1&k684=1&k685=1&k686=1&k687=1&k688=1&k689=1&k690=1&k691=1&k692=1&k693=1&k694=1&k695=1&k696=1&k697=1&k698=1&k699=1&k700=1&k701=1&k702=1&k703=1&k704=1&k705=1&k706=1&k707=1&k708=1&k709=1&k710=1&k711=1&k712=1&k713=1&k714=1&k715=1&k716=1&k717=1&k718=1&k719=1&k720=1&k721=1&k722=1&k723=1&k724=1&k725=1&k726=1&k727=1&k728=1&k729=1&k730=1&k731=1&k732=1&k733=1&k734=1&k735=1&k736=1&k737=1&k738=1&k739=1&k740=1&k741=1&k742=1&k743=1&k744=1&k745=1&k746=1&k747=1&k748=1&k749=1&k750=1&k751=1&k752=1&k753=1&k754=1&k755=1&k756=1&k757=1&k758=1&k759=1&k760=1&k761=1&k762=1&k763=1&k764=1&k765=1&k766=1&k767=1&k768=1&k769=1&k770=1&k771=1&k772=1&k773=1&k774=1&k775=1&k776=1&k777=1&k778=1&k779=1&k780=1&k781=1&k782=1&k783=1&k784=1&k785=1&k786=1&k787=1&k788=1&k789=1&k790=1&k791=1&k792=1&k793=1&k794=1&k795=1&k796=1&k797=1&k798=1&k799=1&k800=1&k801=1&k802=1&k803=1&k804=1&k805=1&k806=1&k807=1&k808=1&k809=1&k810=1&k811=1&k812=1&k813=1&k814=1&k815=1&k816=1&k817=1&k818=1&k819=1&k820=1&k821=1&k822=1&k823=1&k824=1&k825=1&k826=1&k827=1&k828=1&k829=1&k830=1&k831=1&k832=1&k833=1&k834=1&k835=1&k836=1&k837=1&k838=1&k839=1&k840=1&k841=1&k842=1&k843=1&k844=1&k845=1&k846=1&k847=1&k848=1&k849=1&k850=1&k851=1&k852=1&k853=1&k854=1&k855=1&k856=1&k857=1&k858=1&k859=1&k860=1&k861=1&k862=1&k863=1&k864=1&k865=1&k866=1&k867=1&k868=1&k869=1&k870=1&k871=1&k872=1&k873=1&k874=1&k875=1&k876=1&k877=1&k878=1&k879=1&k880=1&k881=1&k882=1&k883=1&k884=1&k885=1&k886=1&k887=1&k888=1&k889=1&k890=1&k891=1&k892=1&k893=1&k894=1&k895=1&k896=1&k897=1&k898=1&k899=1&k900=1&k901=1&k902=1&k903=1&k904=1&k905=1&k906=1&k907=1&k908=1&k909=1&k910=1&k911=1&k912=1&k913=1&k914=1&k915=1&k916=1&k917=1&k918=1&k919=1&k920=1&k921=1&k922=1&k923=1&k924=1&k925=1&k926=1&k927=1&k928=1&k929=1&k930=1&k931=1&k932=1&k933=1&k934=1&k935=1&k936=1&k937=1&k938=1&k939=1&k940=1&k941=1&k942=1&k943=1&k944=1&k945=1&k946=1&k947=1&k948=1&k949=1&k950=1&k951=1&k952=1&k953=1&k954=1&k955=1&k956=1&k957=1&k958=1&k959=1&k960=1&k961=1&k962=1&k963=1&k964=1&k965=1&k966=1&k967=1&k968=1&k969=1&k970=1&k971=1&k972=1&k973=1&k974=1&k975=1&k976=1&k977=1&k978=1&k979=1&k980=1&k981=1&k982=1&k983=1&k984=1&k985=1&k986=1&k987=1&k988=1&k989=1&k990=1&k991=1&k992=1&k993=1&k994=1&k995=1&k996=1&k997=1&k998=1&k999=1&k1000=1&k1001=1&k1002=1&k1003=1&k1004=1"}
+{"method": "POST", "path": "/price", "json": {"price": "5", "discount": 10}}
+{"method": "POST", "path": "/price", "json": {"price": "5", "codes": 1}}
+{"method": "POST", "path": "/price", "json": {"price": "x", "codes": 1}}
+{"method": "POST", "path": "/price", "json": {"discount": 5}}
+{"method": "POST", "path": "/price", "json": {}}
+{"method": "POST", "path": "/price", "json": {"price": null}}
+{"method": "POST", "path": "/price", "json": {"price": null, "discount": 5}}
+{"method": "POST", "path": "/price", "json": {"price": true}}
+{"method": "POST", "path": "/price", "json": {"price": [5]}}
+{"method": "POST", "path": "/price", "json": {"price": [5], "codes": true}}
+{"method": "POST", "path": "/price", "json": {"price": 0.125}}
+{"method": "POST", "path": "/price", "json": {"price": 0.375}}
+{"method": "POST", "path": "/price", "json": {"price": -0.125}}
+{"method": "POST", "path": "/price", "json": {"price": 1.255}}
+{"method": "POST", "path": "/price", "json": {"price": 10.235}}
+{"method": "POST", "path": "/price", "json": {"price": 1e-09}}
+{"method": "POST", "path": "/price", "json": {"price": -0.001}}
+{"method": "POST", "path": "/price", "json": {"price": 0.1, "discount": -10}}
+{"method": "POST", "path": "/price", "json": {"price": 50, "discount": "abc"}}
+{"method": "POST", "path": "/price", "json": {"price": 50, "discount": [10]}}
+{"method": "POST", "path": "/price", "json": {"price": 50, "discount": {}}}
+{"method": "POST", "path": "/price", "json": {"price": 50, "discount": 150}}
+{"method": "POST", "path": "/price", "json": {"price": 3, "discount": 33.333333, "codes": "x"}}
+{"method": "POST", "path": "/price", "json": {"price": 1.1, "discount": 70, "codes": 0}}
+{"method": "POST", "path": "/price", "json": {"price": 999999999999.995}}
+{"method": "POST", "path": "/price", "json": {"price": 123456789012345680000}}
+{"method": "POST", "path": "/price", "json": {"price": 1e-07}}
+{"method": "POST", "path": "/price", "json": {"price": 5e-324}}
+{"method": "POST", "path": "/price", "json": {"price": 4.35, "discount": 7.77}}
+{"method": "POST", "path": "/price", "json": {"price": 0, "codes": true}}
+{"method": "POST", "path": "/price", "json": {"price": 100, "discount": 1e-10}}
+{"method": "POST", "path": "/price", "json": {"price": 367.0, "discount": "59", "codes": []}}
+{"method": "POST", "path": "/price", "json": {"price": 271.9, "discount": 33.3, "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 368.37, "discount": "56", "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 335.921, "discount": 0, "codes": null}}
+{"method": "POST", "path": "/price", "json": {"price": 178.88, "discount": 93.0, "codes": null}}
+{"method": "POST", "path": "/price", "json": {"price": 179.0, "discount": 0, "codes": []}}
+{"method": "POST", "path": "/price", "json": {"price": 311.4, "discount": 89.0, "codes": null}}
+{"method": "POST", "path": "/price", "json": {"price": 67.221, "discount": "56", "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 219.5, "discount": 72.0, "codes": null}}
+{"method": "POST", "path": "/price", "json": {"price": 489.38, "discount": 60.63, "codes": "A"}}
+{"method": "POST", "path": "/price", "json": {"price": 243.46, "discount": "53", "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 399.34, "discount": 63.68, "codes": []}}
+{"method": "POST", "path": "/price", "json": {"price": 122.861, "discount": "30", "codes": "A"}}
+{"method": "POST", "path": "/price", "json": {"price": 4.0, "discount": 79.11, "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 109.0, "discount": "93", "codes": "A"}}
+{"method": "POST", "path": "/price", "json": {"price": 477.0, "discount": 0, "codes": []}}
+{"method": "POST", "path": "/price", "json": {"price": 51.3, "discount": 0, "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 261.6, "discount": "56", "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 285.22, "discount": 0, "codes": null}}
+{"method": "POST", "path": "/price", "json": {"price": 34.029, "discount": 0, "codes": []}}
+{"method": "POST", "path": "/price", "json": {"price": 329.71, "discount": 0, "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 156.331, "discount": 58.0, "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 75.2, "discount": 42.7, "codes": "A"}}
+{"method": "POST", "path": "/price", "json": {"price": 210.98, "discount": 7.4, "codes": null}}
+{"method": "POST", "path": "/price", "json": {"price": 160.0, "discount": 0, "codes": []}}
+{"method": "POST", "path": "/price", "json": {"price": 37.0, "discount": 40.0, "codes": null}}
+{"method": "POST", "path": "/price", "json": {"price": 412.1, "discount": 0, "codes": "A"}}
+{"method": "POST", "path": "/price", "json": {"price": 309.527, "discount": "34", "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 357.4, "discount": "84", "codes": null}}
+{"method": "POST", "path": "/price", "json": {"price": 398.57, "discount": 0, "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 35.8, "discount": 87.85, "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 264.2, "discount": "83", "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 138.524, "discount": 0, "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 340.95, "discount": 66.21, "codes": "A"}}
+{"method": "POST", "path": "/price", "json": {"price": 481.01, "discount": 0, "codes": []}}
+{"method": "POST", "path": "/price", "json": {"price": 319.0, "discount": 95.1, "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 94.5, "discount": "1", "codes": "A"}}
+{"method": "POST", "path": "/price", "json": {"price": 213.7, "discount": "16", "codes": "A"}}
+{"method": "POST", "path": "/price", "json": {"price": 123.7, "discount": 0, "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 427.96, "discount": "94", "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 299.65, "discount": 56.4, "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 153.0, "discount": "16", "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 128.0, "discount": "58", "codes": null}}
+{"method": "POST", "path": "/price", "json": {"price": 61.0, "discount": 81.0, "codes": []}}
+{"method": "POST", "path": "/price", "json": {"price": 167.29, "discount": 0, "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 165.0, "discount": 0, "codes": "A"}}
+{"method": "POST", "path": "/price", "json": {"price": 251.552, "discount": 65.2, "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 244.25, "discount": "70", "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 122.9, "discount": 41.39, "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 365.38, "discount": 0, "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 368.4, "discount": 0, "codes": []}}
+{"method": "POST", "path": "/price", "json": {"price": 313.623, "discount": "34", "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 116.06, "discount": "19", "codes": null}}
+{"method": "POST", "path": "/price", "json": {"price": 312.48, "discount": 89.0, "codes": null}}
+{"method": "POST", "path": "/price", "json": {"price": 361.789, "discount": "35", "codes": "A"}}
+{"method": "POST", "path": "/price", "json": {"price": 248.49, "discount": "31", "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 78.77, "discount": 0, "codes": false}}
+{"method": "POST", "path": "/price", "json": {"price": 465.7, "discount": "4", "codes": "A"}}
+{"method": "POST", "path": "/price", "json": {"price": 185.8, "discount": 0, "codes": ""}}
+{"method": "POST", "path": "/price", "json": {"price": 289.43, "discount": 30.73, "codes": null}}
+{"method": "POST", "path": "/price", "text": "{\"price\":1e999}", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/price", "text": "{\"price\":-1e999,\"discount\":5}", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/price", "text": "{\"price\":-0}", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/price", "text": "price=20&discount=10", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "POST", "path": "/price", "text": "price=20", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "GET", "path": "/hello?name[]=a&name[]=b", "header": {}}
+{"method": "GET", "path": "/hello?name[]=", "header": {}}
+{"method": "GET", "path": "/hello?name[a][b]=1", "header": {}}
+{"method": "GET", "path": "/hello?name[toString]=x", "header": {}}
+{"method": "GET", "path": "/hello?name=0", "header": {}}
+{"method": "GET", "path": "/hello?name=a%00b", "header": {}}
+{"method": "GET", "path": "/hello?name=%0A%09", "header": {}}
+{"method": "GET", "path": "/hello?name=%60%2F%5C", "header": {}}
+{"method": "GET", "path": "/hello?NAME=x", "header": {}}
+{"method": "GET", "path": "/hello?name=%ff", "header": {}}
+{"method": "GET", "path": "/hello?name=Zo%C3%AB", "header": {"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,*/*;q=0.8"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "application/json, text/plain, */*"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "application/json;q=0"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "text/html;q=0, */*"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "application/*"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "application/*;q=0.5, text/html;q=0.5"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "APPLICATION/JSON"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "application/json;charset=utf-8"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "application/json;charset=utf-8, text/html;q=0.2"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "json"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": ",,application/json"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "application/json;q=0.5;v=1, text/html;q=0.4"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "text/html;x=\"a,b\", application/json;q=0.1"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "*/*;q=0.1, application/json;q=0.05"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "text/html;level=1, application/json;q=0.7"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "application/json;q=abc, text/html;q=0.1"}}
+{"method": "GET", "path": "/hello?name=1", "header": {"Accept": "application/json; q = 0.9, text/html; q=0.95"}}
+{"method": "GET", "path": "/hello?name[x][]=1", "header": {"Accept": "application/json"}}
+{"method": "GET", "path": "/hello?name=", "header": {"Accept": "application/json"}}
+{"method": "GET", "path": "/hello?x=1", "header": {"Accept": "application/json"}}
+{"method": "POST", "path": "/votes/Zed"}
+{"method": "POST", "path": "/votes/zed"}
+{"method": "POST", "path": "/votes/constructor"}
+{"method": "POST", "path": "/votes/constructor"}
+{"method": "POST", "path": "/votes/Constructor"}
+{"method": "POST", "path": "/votes/__proto__"}
+{"method": "POST", "path": "/votes/__PROTO__"}
+{"method": "POST", "path": "/votes/toString"}
+{"method": "POST", "path": "/votes/valueof"}
+{"method": "POST", "path": "/votes/%C4%B0"}
+{"method": "POST", "path": "/votes/%CE%A3%CE%91%CE%A3"}
+{"method": "POST", "path": "/votes/%CE%91%CE%A3"}
+{"method": "POST", "path": "/votes/STRA%C3%9FE"}
+{"method": "POST", "path": "/votes/%E1%BA%9E"}
+{"method": "POST", "path": "/votes/00"}
+{"method": "POST", "path": "/votes/0"}
+{"method": "POST", "path": "/votes/-1"}
+{"method": "POST", "path": "/votes/4294967294"}
+{"method": "POST", "path": "/votes/4294967295"}
+{"method": "POST", "path": "/votes/1.0"}
+{"method": "POST", "path": "/votes/%F0%9F%98%80"}
+{"method": "POST", "path": "/votes/%EF%BF%BD"}
+{"method": "POST", "path": "/votes/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"method": "POST", "path": "/votes/a%00"}
+{"method": "POST", "path": "/votes/a%2Fb"}
+{"method": "POST", "path": "/votes/+"}
+{"method": "POST", "path": "/votes/%20"}
+{"method": "POST", "path": "/votes/a;b"}
+{"method": "POST", "path": "/votes/A&B"}
+{"method": "POST", "path": "/votes/%25"}
+{"method": "GET", "path": "/votes"}
+{"method": "GET", "path": "/votes?x=1"}
+{"method": "POST", "path": "/votes/zed/"}
+{"method": "POST", "path": "/votes/zed//"}
+{"method": "POST", "path": "/votes/a/b"}
+{"method": "POST", "path": "/votes/zed", "text": "{bad", "header": {"Content-Type": "application/json"}}
+{"method": "GET", "path": "/votes"}
+{"method": "GET", "path": "/go?to=x", "header": {"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,*/*;q=0.8"}}
+{"method": "GET", "path": "/go", "header": {"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,*/*;q=0.8"}}
+{"method": "GET", "path": "/go?to=%3Cb%3E%26%27", "header": {"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,*/*;q=0.8"}}
+{"method": "GET", "path": "/go?to=x", "header": {"Accept": "application/json"}}
+{"method": "GET", "path": "/go?to=x", "header": {"Accept": "text/html"}}
+{"method": "GET", "path": "/go?to=x", "header": {"Accept": "*/*"}}
+{"method": "GET", "path": "/go?to=x", "header": {"Accept": "text/plain;q=0.1, text/html;q=0.2"}}
+{"method": "GET", "path": "/go?to[]=a&to[]=b", "header": {}}
+{"method": "GET", "path": "/go?to[k]=v", "header": {}}
+{"method": "GET", "path": "/go?to[toString]=v", "header": {}}
+{"method": "GET", "path": "/go?to=0", "header": {}}
+{"method": "GET", "path": "/go?to=%20", "header": {}}
+{"method": "GET", "path": "/go?to=%0D%0AX%3A1", "header": {}}
+{"method": "GET", "path": "/go?to=%C3%BC%F0%9F%98%80", "header": {}}
+{"method": "GET", "path": "/go?to=%25zz", "header": {}}
+{"method": "GET", "path": "/go?to=a%2Bb+c", "header": {}}
+{"method": "GET", "path": "/go?to=%E4", "header": {}}
+{"method": "GET", "path": "/go?to=x&to=y", "header": {}}
+{"method": "GET", "path": "/go?to=llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll", "header": {}}
+{"method": "GET", "path": "/go?to=%22%2C%3B%5C", "header": {}}
+{"method": "HEAD", "path": "/go?to=x"}
+{"method": "HEAD", "path": "/accounts/1"}
+{"method": "HEAD", "path": "/nope"}
+{"method": "OPTIONS", "path": "/accounts/1"}
+{"method": "OPTIONS", "path": "/shorten"}
+{"method": "PATCH", "path": "/votes"}
+{"method": "GET", "path": "/%3Cscript%3E'%22&x=<a>"}
+{"method": "GET", "path": "/a'b&c;d"}
+{"method": "GET", "path": "//votes"}
+{"method": "GET", "path": "/votes//"}
+{"method": "GET", "path": "/%76otes"}
+{"method": "GET", "path": "/%C3%BC"}
+{"method": "DELETE", "path": "/accounts/1?x"}
+{"method": "GET", "path": "/favicon.ico"}
+{"method": "TRACE", "path": "/votes"}
+{"method": "POST", "path": "/password", "body": "H4sIAAAAAAAC/6tWKkgsLi7PL0pRslJyTEpOSU1LN1SqBQA+cTljFwAAAA==", "header": {"Content-Type": "application/json", "Content-Encoding": "gzip"}}
+{"method": "POST", "path": "/password", "body": "anVuaw==", "header": {"Content-Type": "application/json", "Content-Encoding": "gzip"}}
+{"method": "POST", "path": "/password", "body": "anVuaw==", "header": {"Content-Type": "application/json", "Content-Encoding": "br"}}
+{"method": "POST", "path": "/password", "text": "{\"password\":\"Abcdefg1\"}", "header": {"Content-Type": "application/json; charset=utf-16"}}
+{"method": "POST", "path": "/password", "text": "{\"password\":\"Abcdefg1\"}", "header": {"Content-Type": "application/json; charset=latin1"}}
+{"method": "POST", "path": "/password", "text": "{\"password\":\"Abcdefg1\"}", "header": {"Content-Type": "application/problem+json"}}
+{"method": "POST", "path": "/password", "text": "          ", "header": {"Content-Type": "application/json"}}
+{"method": "POST", "path": "/price", "text": "a0=1&a1=1&a2=1&a3=1&a4=1&a5=1&a6=1&a7=1&a8=1&a9=1&a10=1&a11=1&a12=1&a13=1&a14=1&a15=1&a16=1&a17=1&a18=1&a19=1&a20=1&a21=1&a22=1&a23=1&a24=1&a25=1&a26=1&a27=1&a28=1&a29=1&a30=1&a31=1&a32=1&a33=1&a34=1&a35=1&a36=1&a37=1&a38=1&a39=1&a40=1&a41=1&a42=1&a43=1&a44=1&a45=1&a46=1&a47=1&a48=1&a49=1&a50=1&a51=1&a52=1&a53=1&a54=1&a55=1&a56=1&a57=1&a58=1&a59=1&a60=1&a61=1&a62=1&a63=1&a64=1&a65=1&a66=1&a67=1&a68=1&a69=1&a70=1&a71=1&a72=1&a73=1&a74=1&a75=1&a76=1&a77=1&a78=1&a79=1&a80=1&a81=1&a82=1&a83=1&a84=1&a85=1&a86=1&a87=1&a88=1&a89=1&a90=1&a91=1&a92=1&a93=1&a94=1&a95=1&a96=1&a97=1&a98=1&a99=1&a100=1&a101=1&a102=1&a103=1&a104=1&a105=1&a106=1&a107=1&a108=1&a109=1&a110=1&a111=1&a112=1&a113=1&a114=1&a115=1&a116=1&a117=1&a118=1&a119=1&a120=1&a121=1&a122=1&a123=1&a124=1&a125=1&a126=1&a127=1&a128=1&a129=1&a130=1&a131=1&a132=1&a133=1&a134=1&a135=1&a136=1&a137=1&a138=1&a139=1&a140=1&a141=1&a142=1&a143=1&a144=1&a145=1&a146=1&a147=1&a148=1&a149=1&a150=1&a151=1&a152=1&a153=1&a154=1&a155=1&a156=1&a157=1&a158=1&a159=1&a160=1&a161=1&a162=1&a163=1&a164=1&a165=1&a166=1&a167=1&a168=1&a169=1&a170=1&a171=1&a172=1&a173=1&a174=1&a175=1&a176=1&a177=1&a178=1&a179=1&a180=1&a181=1&a182=1&a183=1&a184=1&a185=1&a186=1&a187=1&a188=1&a189=1&a190=1&a191=1&a192=1&a193=1&a194=1&a195=1&a196=1&a197=1&a198=1&a199=1&a200=1&a201=1&a202=1&a203=1&a204=1&a205=1&a206=1&a207=1&a208=1&a209=1&a210=1&a211=1&a212=1&a213=1&a214=1&a215=1&a216=1&a217=1&a218=1&a219=1&a220=1&a221=1&a222=1&a223=1&a224=1&a225=1&a226=1&a227=1&a228=1&a229=1&a230=1&a231=1&a232=1&a233=1&a234=1&a235=1&a236=1&a237=1&a238=1&a239=1&a240=1&a241=1&a242=1&a243=1&a244=1&a245=1&a246=1&a247=1&a248=1&a249=1&a250=1&a251=1&a252=1&a253=1&a254=1&a255=1&a256=1&a257=1&a258=1&a259=1&a260=1&a261=1&a262=1&a263=1&a264=1&a265=1&a266=1&a267=1&a268=1&a269=1&a270=1&a271=1&a272=1&a273=1&a274=1&a275=1&a276=1&a277=1&a278=1&a279=1&a280=1&a281=1&a282=1&a283=1&a284=1&a285=1&a286=1&a287=1&a288=1&a289=1&a290=1&a291=1&a292=1&a293=1&a294=1&a295=1&a296=1&a297=1&a298=1&a299=1&a300=1&a301=1&a302=1&a303=1&a304=1&a305=1&a306=1&a307=1&a308=1&a309=1&a310=1&a311=1&a312=1&a313=1&a314=1&a315=1&a316=1&a317=1&a318=1&a319=1&a320=1&a321=1&a322=1&a323=1&a324=1&a325=1&a326=1&a327=1&a328=1&a329=1&a330=1&a331=1&a332=1&a333=1&a334=1&a335=1&a336=1&a337=1&a338=1&a339=1&a340=1&a341=1&a342=1&a343=1&a344=1&a345=1&a346=1&a347=1&a348=1&a349=1&a350=1&a351=1&a352=1&a353=1&a354=1&a355=1&a356=1&a357=1&a358=1&a359=1&a360=1&a361=1&a362=1&a363=1&a364=1&a365=1&a366=1&a367=1&a368=1&a369=1&a370=1&a371=1&a372=1&a373=1&a374=1&a375=1&a376=1&a377=1&a378=1&a379=1&a380=1&a381=1&a382=1&a383=1&a384=1&a385=1&a386=1&a387=1&a388=1&a389=1&a390=1&a391=1&a392=1&a393=1&a394=1&a395=1&a396=1&a397=1&a398=1&a399=1&a400=1&a401=1&a402=1&a403=1&a404=1&a405=1&a406=1&a407=1&a408=1&a409=1&a410=1&a411=1&a412=1&a413=1&a414=1&a415=1&a416=1&a417=1&a418=1&a419=1&a420=1&a421=1&a422=1&a423=1&a424=1&a425=1&a426=1&a427=1&a428=1&a429=1&a430=1&a431=1&a432=1&a433=1&a434=1&a435=1&a436=1&a437=1&a438=1&a439=1&a440=1&a441=1&a442=1&a443=1&a444=1&a445=1&a446=1&a447=1&a448=1&a449=1&a450=1&a451=1&a452=1&a453=1&a454=1&a455=1&a456=1&a457=1&a458=1&a459=1&a460=1&a461=1&a462=1&a463=1&a464=1&a465=1&a466=1&a467=1&a468=1&a469=1&a470=1&a471=1&a472=1&a473=1&a474=1&a475=1&a476=1&a477=1&a478=1&a479=1&a480=1&a481=1&a482=1&a483=1&a484=1&a485=1&a486=1&a487=1&a488=1&a489=1&a490=1&a491=1&a492=1&a493=1&a494=1&a495=1&a496=1&a497=1&a498=1&a499=1&a500=1&a501=1&a502=1&a503=1&a504=1&a505=1&a506=1&a507=1&a508=1&a509=1&a510=1&a511=1&a512=1&a513=1&a514=1&a515=1&a516=1&a517=1&a518=1&a519=1&a520=1&a521=1&a522=1&a523=1&a524=1&a525=1&a526=1&a527=1&a528=1&a529=1&a530=1&a531=1&a532=1&a533=1&a534=1&a535=1&a536=1&a537=1&a538=1&a539=1&a540=1&a541=1&a542=1&a543=1&a544=1&a545=1&a546=1&a547=1&a548=1&a549=1&a550=1&a551=1&a552=1&a553=1&a554=1&a555=1&a556=1&a557=1&a558=1&a559=1&a560=1&a561=1&a562=1&a563=1&a564=1&a565=1&a566=1&a567=1&a568=1&a569=1&a570=1&a571=1&a572=1&a573=1&a574=1&a575=1&a576=1&a577=1&a578=1&a579=1&a580=1&a581=1&a582=1&a583=1&a584=1&a585=1&a586=1&a587=1&a588=1&a589=1&a590=1&a591=1&a592=1&a593=1&a594=1&a595=1&a596=1&a597=1&a598=1&a599=1&a600=1&a601=1&a602=1&a603=1&a604=1&a605=1&a606=1&a607=1&a608=1&a609=1&a610=1&a611=1&a612=1&a613=1&a614=1&a615=1&a616=1&a617=1&a618=1&a619=1&a620=1&a621=1&a622=1&a623=1&a624=1&a625=1&a626=1&a627=1&a628=1&a629=1&a630=1&a631=1&a632=1&a633=1&a634=1&a635=1&a636=1&a637=1&a638=1&a639=1&a640=1&a641=1&a642=1&a643=1&a644=1&a645=1&a646=1&a647=1&a648=1&a649=1&a650=1&a651=1&a652=1&a653=1&a654=1&a655=1&a656=1&a657=1&a658=1&a659=1&a660=1&a661=1&a662=1&a663=1&a664=1&a665=1&a666=1&a667=1&a668=1&a669=1&a670=1&a671=1&a672=1&a673=1&a674=1&a675=1&a676=1&a677=1&a678=1&a679=1&a680=1&a681=1&a682=1&a683=1&a684=1&a685=1&a686=1&a687=1&a688=1&a689=1&a690=1&a691=1&a692=1&a693=1&a694=1&a695=1&a696=1&a697=1&a698=1&a699=1&a700=1&a701=1&a702=1&a703=1&a704=1&a705=1&a706=1&a707=1&a708=1&a709=1&a710=1&a711=1&a712=1&a713=1&a714=1&a715=1&a716=1&a717=1&a718=1&a719=1&a720=1&a721=1&a722=1&a723=1&a724=1&a725=1&a726=1&a727=1&a728=1&a729=1&a730=1&a731=1&a732=1&a733=1&a734=1&a735=1&a736=1&a737=1&a738=1&a739=1&a740=1&a741=1&a742=1&a743=1&a744=1&a745=1&a746=1&a747=1&a748=1&a749=1&a750=1&a751=1&a752=1&a753=1&a754=1&a755=1&a756=1&a757=1&a758=1&a759=1&a760=1&a761=1&a762=1&a763=1&a764=1&a765=1&a766=1&a767=1&a768=1&a769=1&a770=1&a771=1&a772=1&a773=1&a774=1&a775=1&a776=1&a777=1&a778=1&a779=1&a780=1&a781=1&a782=1&a783=1&a784=1&a785=1&a786=1&a787=1&a788=1&a789=1&a790=1&a791=1&a792=1&a793=1&a794=1&a795=1&a796=1&a797=1&a798=1&a799=1&a800=1&a801=1&a802=1&a803=1&a804=1&a805=1&a806=1&a807=1&a808=1&a809=1&a810=1&a811=1&a812=1&a813=1&a814=1&a815=1&a816=1&a817=1&a818=1&a819=1&a820=1&a821=1&a822=1&a823=1&a824=1&a825=1&a826=1&a827=1&a828=1&a829=1&a830=1&a831=1&a832=1&a833=1&a834=1&a835=1&a836=1&a837=1&a838=1&a839=1&a840=1&a841=1&a842=1&a843=1&a844=1&a845=1&a846=1&a847=1&a848=1&a849=1&a850=1&a851=1&a852=1&a853=1&a854=1&a855=1&a856=1&a857=1&a858=1&a859=1&a860=1&a861=1&a862=1&a863=1&a864=1&a865=1&a866=1&a867=1&a868=1&a869=1&a870=1&a871=1&a872=1&a873=1&a874=1&a875=1&a876=1&a877=1&a878=1&a879=1&a880=1&a881=1&a882=1&a883=1&a884=1&a885=1&a886=1&a887=1&a888=1&a889=1&a890=1&a891=1&a892=1&a893=1&a894=1&a895=1&a896=1&a897=1&a898=1&a899=1&a900=1&a901=1&a902=1&a903=1&a904=1&a905=1&a906=1&a907=1&a908=1&a909=1&a910=1&a911=1&a912=1&a913=1&a914=1&a915=1&a916=1&a917=1&a918=1&a919=1&a920=1&a921=1&a922=1&a923=1&a924=1&a925=1&a926=1&a927=1&a928=1&a929=1&a930=1&a931=1&a932=1&a933=1&a934=1&a935=1&a936=1&a937=1&a938=1&a939=1&a940=1&a941=1&a942=1&a943=1&a944=1&a945=1&a946=1&a947=1&a948=1&a949=1&a950=1&a951=1&a952=1&a953=1&a954=1&a955=1&a956=1&a957=1&a958=1&a959=1&a960=1&a961=1&a962=1&a963=1&a964=1&a965=1&a966=1&a967=1&a968=1&a969=1&a970=1&a971=1&a972=1&a973=1&a974=1&a975=1&a976=1&a977=1&a978=1&a979=1&a980=1&a981=1&a982=1&a983=1&a984=1&a985=1&a986=1&a987=1&a988=1&a989=1&a990=1&a991=1&a992=1&a993=1&a994=1&a995=1&a996=1&a997=1&a998=1&a999=1&a1000=1", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "POST", "path": "/price", "text": "a[b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b]=1", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "POST", "path": "/price", "text": "price[a][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b][b]=1", "header": {"Content-Type": "application/x-www-form-urlencoded"}}

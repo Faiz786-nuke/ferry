@@ -1,0 +1,47 @@
+{{define "bars"}}<svg class="bars" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="old" width="{{.BeforeW}}" height="4"/><rect class="new" y="6" width="{{.AfterW}}" height="4"/></svg>{{end}}
+
+{{define "performance"}}{{template "head" .}}{{$v := .Data}}{{$m := $v.Migration}}
+<div id="report" data-live>
+<section class="verdict {{$v.Tone}}" aria-label="Summary">{{template "mark" $v.Tone}}<div><h2>{{$v.Title}}</h2><p>{{$v.Detail}}</p>
+{{with $v.P.Notes}}<ul>{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}</div>
+{{if $v.P.Before.Requests}}<a class="button" href="?format=md" download>{{template "icon" "save"}}Download report</a>{{end}}</section>
+
+{{if or $v.P.Before.Requests $v.P.After.Requests}}
+<div class="halves">
+<section class="box" aria-labelledby="h-figures"><div class="head"><h2 id="h-figures">Response time</h2></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table of response times"><table class="compare"><thead><tr><th scope="col">Measure</th><th scope="col"><i class="key old"></i>Old service, before</th><th scope="col"><i class="key new"></i>{{$v.NewName}}</th><th scope="col">Change</th><td class="bar-cell"></td></tr></thead><tbody>
+{{range $v.Figures}}<tr><th scope="row">{{.Name}}{{with .Help}}<span class="small">{{.}}</span>{{end}}</th><td>{{.Before}}</td><td>{{.After}}</td><td>{{template "change" .}}</td><td class="bar-cell">{{if or .BeforeW .AfterW}}{{template "bars" .}}{{end}}</td></tr>
+{{end}}<tr><th scope="row">Requests measured</th><td>{{num $v.P.Before.Requests}}<span class="small">{{index $v.Rates 0}}</span></td><td>{{num $v.P.After.Requests}}{{if ne $v.P.Stage "during"}}<span class="small">{{index $v.Rates 1}}</span>{{end}}</td><td></td><td class="bar-cell"></td></tr>
+</tbody></table></div></section>
+
+<section class="box" aria-labelledby="h-spread"><div class="head"><h2 id="h-spread">How the times are spread</h2><p class="legend"><span><i class="key old"></i>Old</span><span><i class="key new"></i>New</span></p></div>
+{{if $v.Spread}}<figure class="plot-box"><svg role="img" aria-label="How many requests took how long, on each service. The table has the numbers.">
+{{range $v.Times}}<line class="grid" x1="{{.At}}%" x2="{{.At}}%" y1="0" y2="100%"/>{{end}}
+<svg viewBox="0 0 1000 100" preserveAspectRatio="none" width="100%" height="100%"><path class="area old" d="{{$v.OldArea}}"/><path class="area new" d="{{$v.NewArea}}"/></svg></svg>
+<svg class="axis" aria-hidden="true">{{range $v.Times}}<text x="{{.At}}%" y="14" text-anchor="middle">{{.Text}}</text>{{end}}</svg>
+<figcaption>Further left is faster. A narrow hill means that requests take equally long.</figcaption></figure>
+{{else}}<p class="empty">The picture appears after 100 requests.</p>{{end}}
+{{if $v.P.SwitchMS}}<dl class="body"><div><dt>Database switch, while requests waited</dt><dd>{{num $v.P.SwitchMS}} ms</dd></div></dl>{{end}}</section>
+</div>
+
+{{if $v.Over}}<section class="box" aria-labelledby="h-over"><div class="head"><h2 id="h-over">During the whole move <span class="small">95% of requests are faster than this</span></h2><p class="legend"><span><i class="key old"></i>Old service</span><span><i class="key new"></i>New service</span></p></div>
+<figure class="plot-box over"><svg role="img" aria-label="Response time during the whole move. The table above has the figures before and after it.">
+{{range $i, $b := $v.Bands}}{{if $i}}<line class="stage" x1="{{$b.X}}%" x2="{{$b.X}}%" y1="0" y2="100%"/>{{end}}{{end}}
+{{range $v.Levels}}<line class="grid" x1="0" x2="100%" y1="{{.At}}%" y2="{{.At}}%"/>{{end}}
+<svg viewBox="0 0 1000 100" preserveAspectRatio="none" width="100%" height="100%" overflow="visible"><path class="line old" d="{{$v.OldLine}}"/><path class="line new" d="{{$v.NewLine}}"/></svg>
+{{range $v.Levels}}<svg y="{{.At}}%" overflow="visible"><text x="100%" y="14" text-anchor="end" dx="-6">{{.Text}}</text></svg>{{end}}
+{{range $v.Bands}}{{if .Name}}<svg x="{{.X}}%" overflow="visible"><text class="name" x="8" y="14">{{.Name}}</text></svg>{{end}}{{end}}
+{{range $v.Hits}}<rect class="hit" x="{{.X}}%" width="{{.Width}}%" height="100%"><title>{{.Title}}</title></rect>{{end}}</svg>
+<figcaption><span>{{when $v.Start}} UTC</span><span>{{when $v.End}} UTC</span></figcaption></figure></section>{{end}}
+
+{{if $v.Routes}}<section class="box" aria-labelledby="h-routes"><div class="head"><h2 id="h-routes">Routes <span class="small">95% of requests are faster than this</span></h2><span class="counter">{{len $v.Routes}}</span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table of routes"><table class="compare"><thead><tr><th scope="col">Route</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th><th class="count" scope="col">Requests before</th><th class="count" scope="col">Requests after</th><td class="bar-cell"></td></tr></thead><tbody>
+{{range $v.Routes}}<tr><th scope="row">{{if .Method}}<span class="method">{{.Method}}</span> <code>{{.Path}}</code>{{else}}Other requests{{end}}</th><td>{{.Before}}</td><td>{{.After}}</td><td>{{template "change" .}}</td><td class="count">{{num .BeforeN}}</td><td class="count">{{num .AfterN}}</td><td class="bar-cell">{{if or .BeforeW .AfterW}}{{template "bars" .}}{{end}}</td></tr>
+{{end}}</tbody></table></div></section>{{end}}
+<p class="small method-note">{{$v.Method}}</p>
+{{else}}<section class="box" aria-labelledby="h-stages"><div class="head"><h2 id="h-stages">What Ferry will measure</h2></div>
+<ul class="speeds plain"><li><h3>Before</h3><p>The old service answers everyone. This is what the new one is compared with.</p></li>
+<li><h3>While moving</h3><p>Both services answer real users, side by side and under the same load.</p></li>
+<li><h3>After</h3><p>The new service answers everyone, with its own database if that moves too.</p></li></ul></section>
+{{end}}</div>
+{{template "foot" .}}{{end}}

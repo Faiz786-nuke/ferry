@@ -1,0 +1,47 @@
+{{- if .Values.proxy.enabled }}
+{{- $c := dict "root" . "component" "proxy" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: {{ .Release.Name }}-proxy, labels: {{ include "ferry.labels" $c }} }
+spec:
+  replicas: {{ .Values.proxy.replicas }}
+  strategy: { rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: {{ include "ferry.labels" $c }} }
+  template:
+    metadata: { labels: {{ include "ferry.labels" $c }} }
+    spec:
+      {{- include "ferry.pod" $c | nindent 6 }}
+      terminationGracePeriodSeconds: 45
+      containers:
+        - name: proxy
+          {{- include "ferry.container" $c | nindent 10 }}
+          command: [ferry-proxy]
+          ports: [{ name: http, containerPort: 8080 }, { name: admin, containerPort: 9090 }]
+          {{- include "ferry.probes" . | nindent 10 }}
+          # Lets the load balancer stop sending requests before the proxy stops.
+          lifecycle: { preStop: { sleep: { seconds: 8 } } }
+          resources: {{- toYaml .Values.proxy.resources | nindent 12 }}
+          volumeMounts: [{ name: cache, mountPath: /cache }]
+          env:
+            - { name: FERRY_CONTROL_URL, value: "http://{{ .Release.Name }}-control" }
+            - { name: FERRY_PROJECT_ID, value: {{ required "proxy.projectID is required" .Values.proxy.projectID | quote }} }
+            - { name: FERRY_MIGRATION_ID, value: {{ required "proxy.migrationID is required" .Values.proxy.migrationID | quote }} }
+            - { name: FERRY_TOKEN, valueFrom: { secretKeyRef: { name: {{ .Values.proxy.tokenSecret }}, key: FERRY_TOKEN } } }
+            - { name: FERRY_TRUSTED_PROXIES, value: {{ .Values.proxy.trustedProxies | quote }} }
+            - { name: FERRY_CACHE_FILE, value: /cache/config.json }
+            {{- include "ferry.tracing" . | nindent 12 }}
+      volumes: [{ name: cache, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: {{ .Release.Name }}-proxy, labels: {{ include "ferry.labels" $c }} }
+spec:
+  type: {{ .Values.proxy.service.type }}
+  selector: {{ include "ferry.labels" $c }}
+  ports: [{ name: http, port: {{ .Values.proxy.service.port }}, targetPort: http }]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: {{ .Release.Name }}-proxy }
+spec: { maxUnavailable: 1, selector: { matchLabels: {{ include "ferry.labels" $c }} } }
+{{- end }}

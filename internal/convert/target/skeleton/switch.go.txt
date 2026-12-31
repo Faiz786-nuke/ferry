@@ -1,0 +1,58 @@
+// Package ferryswitch turns on one deliberate mistake at a time.
+package ferryswitch
+
+import (
+	"encoding/json"
+	"net/http"
+	"os"
+	"strconv"
+	"sync"
+)
+
+var (
+	active, _ = strconv.Atoi(os.Getenv("FERRY_CHANGE"))
+	mu        sync.Mutex
+	seen      = map[int]bool{}
+	count     = os.Getenv("FERRY_CHANGE") == "0"
+)
+
+func On(n int) bool {
+	if count {
+		mu.Lock()
+		seen[n] = true
+		mu.Unlock()
+	}
+	return n == active
+}
+
+func Int(n, v int) int {
+	if On(n) {
+		return v + 1
+	}
+	return v
+}
+
+func Text(n int, v string) string {
+	if On(n) {
+		return v + "~"
+	}
+	return v
+}
+
+// Handler answers which changes were reached since the last question.
+func Handler(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/__ferry/reached" {
+			next.ServeHTTP(w, r)
+			return
+		}
+		mu.Lock()
+		defer mu.Unlock()
+		l := []int{}
+		for n := range seen {
+			l = append(l, n)
+		}
+		clear(seen)
+		_ = json.NewEncoder(w).Encode(l)
+	})
+}

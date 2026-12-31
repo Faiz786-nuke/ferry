@@ -1,0 +1,11 @@
+# Demo sign-in only. Both passwords are "password".
+issuer: http://dex.localhost:5556/dex
+storage: { type: memory }
+web: { http: 0.0.0.0:5556 }
+oauth2: { skipApprovalScreen: true }
+staticClients:
+  - { id: ferry, name: Ferry demo, secret: demo-only, redirectURIs: ["http://localhost:8081/auth/callback"] }
+enablePasswordDB: true
+staticPasswords:
+  - { email: alex@example.com, username: alex, userID: "1", hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W" }
+  - { email: robin@example.com, username: robin, userID: "2", hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W" }

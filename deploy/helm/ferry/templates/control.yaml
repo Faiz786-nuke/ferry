@@ -1,0 +1,76 @@
+{{- $c := dict "root" . "component" "control" }}
+{{- $db := dict "name" "FERRY_DATABASE_URL" "valueFrom" (dict "secretKeyRef" (dict "name" .Values.controlSecret "key" "FERRY_DATABASE_URL")) }}
+# Runs before every install and upgrade. Changes are backward compatible, so the
+# running version keeps working with the new schema.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-migrate
+  labels: {{ include "ferry.labels" (dict "root" . "component" "migrate") }}
+  annotations: { helm.sh/hook: "pre-install,pre-upgrade", helm.sh/hook-delete-policy: "before-hook-creation,hook-succeeded" }
+spec:
+  backoffLimit: 5
+  template:
+    metadata: { labels: {{ include "ferry.labels" (dict "root" . "component" "migrate") }} }
+    spec:
+      {{- include "ferry.pod" (dict "root" . "component" "migrate") | nindent 6 }}
+      restartPolicy: OnFailure
+      containers:
+        - name: migrate
+          {{- include "ferry.container" $c | nindent 10 }}
+          command: [ferry-control, migrate]
+          env: [{{ toJson $db }}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: {{ .Release.Name }}-control, labels: {{ include "ferry.labels" $c }} }
+spec:
+  replicas: {{ .Values.control.replicas }}
+  strategy: { rollingUpdate: { maxUnavailable: 0 } }
+  selector: { matchLabels: {{ include "ferry.labels" $c }} }
+  template:
+    metadata: { labels: {{ include "ferry.labels" $c }} }
+    spec:
+      {{- include "ferry.pod" $c | nindent 6 }}
+      terminationGracePeriodSeconds: 40
+      containers:
+        - name: control
+          {{- include "ferry.container" $c | nindent 10 }}
+          command: [ferry-control]
+          ports: [{ name: http, containerPort: 8080 }, { name: admin, containerPort: 9090 }]
+          {{- include "ferry.probes" . | nindent 10 }}
+          lifecycle: { preStop: { sleep: { seconds: 5 } } }
+          resources: {{- toYaml .Values.control.resources | nindent 12 }}
+          env:
+            - {{ toJson $db }}
+            - { name: FERRY_BASE_URL, value: {{ required "control.baseURL is required" .Values.control.baseURL | quote }} }
+            - { name: FERRY_UPSTREAM_ALLOW, value: {{ required "control.upstreamAllow is required" .Values.control.upstreamAllow | quote }} }
+            - { name: FERRY_TRUSTED_PROXIES, value: {{ .Values.control.trustedProxies | quote }} }
+            {{- if .Values.control.oidc.issuer }}
+            - { name: FERRY_OIDC_ISSUER, value: {{ .Values.control.oidc.issuer | quote }} }
+            - { name: FERRY_OIDC_CLIENT_ID, value: {{ .Values.control.oidc.clientID | quote }} }
+            - { name: FERRY_OIDC_CLIENT_SECRET, valueFrom: { secretKeyRef: { name: {{ .Values.controlSecret }}, key: FERRY_OIDC_CLIENT_SECRET } } }
+            {{- end }}
+            {{- include "ferry.tracing" . | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: {{ .Release.Name }}-control, labels: {{ include "ferry.labels" $c }} }
+spec:
+  selector: {{ include "ferry.labels" $c }}
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: {{ .Release.Name }}-control }
+spec: { maxUnavailable: 1, selector: { matchLabels: {{ include "ferry.labels" $c }} } }
+{{- with .Values.control.ingress }}{{ if .enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: {{ $.Release.Name }}-control, annotations: {{ toJson .annotations }} }
+spec:
+  ingressClassName: {{ .className }}
+  tls: [{ hosts: [{{ .host }}], secretName: {{ required "control.ingress.tlsSecret is required" .tlsSecret }} }]
+  rules: [{ host: {{ .host }}, http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: {{ $.Release.Name }}-control, port: { name: http } } } }] } }]
+{{- end }}{{ end }}

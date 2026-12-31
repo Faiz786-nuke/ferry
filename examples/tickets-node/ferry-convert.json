@@ -1,0 +1,5 @@
+{
+  "build": "build",
+  "start": ["node", "dist/server.js"],
+  "schema": ["drizzle", "seed.sql"]
+}

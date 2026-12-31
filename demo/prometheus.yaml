@@ -1,0 +1,5 @@
+global: { scrape_interval: 5s }
+rule_files: [alerts.yaml]
+scrape_configs:
+  - job_name: ferry
+    static_configs: [{ targets: ["control:9090", "worker:9090", "proxy:9090"] }]

@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Level {
+  basic
+  gold
+}
+
+model Author {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  books Book[]
+}
+
+model Book {
+  id        Int       @id @default(autoincrement())
+  isbn      String    @unique @db.VarChar(13)
+  title     String
+  authorId  Int
+  author    Author    @relation(fields: [authorId], references: [id])
+  copies    Int       @default(1)
+  price     Decimal   @db.Decimal(8, 2)
+  published DateTime? @db.Date
+  topics    String[]
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  loans     Loan[]
+}
+
+model Member {
+  id    String @id @default(uuid())
+  email String @unique
+  level Level  @default(basic)
+  loans Loan[]
+}
+
+model Loan {
+  id         Int       @id @default(autoincrement())
+  bookId     Int
+  book       Book      @relation(fields: [bookId], references: [id])
+  memberId   String
+  member     Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  takenAt    DateTime  @default(now())
+  returnedAt DateTime?
+
+  @@index([memberId])
+}

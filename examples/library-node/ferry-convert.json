@@ -1,0 +1,5 @@
+{
+  "build": "build",
+  "start": ["node", "dist/main.js"],
+  "schema": ["prisma/migrations", "seed.sql"]
+}

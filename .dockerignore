@@ -1,0 +1,8 @@
+*
+!go.mod
+!go.sum
+!cmd
+!internal
+!examples
+**/node_modules
+examples/*-rust

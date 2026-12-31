@@ -1,0 +1,10 @@
+version: 2
+# The limit of 0 stops update suggestions, because each would run every check, and a private repository
+# has few free minutes. Security updates still come. Remove the limits when the repository is public.
+updates:
+  - { package-ecosystem: gomod, directory: /, schedule: { interval: weekly }, open-pull-requests-limit: 0, groups: { go: { patterns: ["*"], update-types: [minor, patch] } } }
+  - { package-ecosystem: npm, directories: [/examples/orders-node, /examples/shop-node, /examples/traps-node, /examples/links-node, /examples/tickets-node, /examples/library-node, /test/ui], schedule: { interval: weekly }, open-pull-requests-limit: 0 }
+  # The samples use the same files: copy them there after an update, see TestRustSamples.
+  - { package-ecosystem: cargo, directories: [/internal/convert/target/rust/skeleton, /internal/convert/target/rust/mutate], schedule: { interval: weekly }, open-pull-requests-limit: 0 }
+  - { package-ecosystem: docker, directories: [/, /examples, /examples/orders-rust, /deploy/backup], schedule: { interval: weekly }, open-pull-requests-limit: 0 }
+  - { package-ecosystem: github-actions, directory: /, schedule: { interval: weekly }, open-pull-requests-limit: 0, groups: { actions: { patterns: ["*"] } } }

@@ -1,0 +1,8 @@
+{
+  "name": "orders-node",
+  "private": true,
+  "description": "Sample old service for Ferry",
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "pg": "^8.13.0" }
+}

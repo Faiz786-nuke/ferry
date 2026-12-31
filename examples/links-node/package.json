@@ -1,0 +1,9 @@
+{
+  "name": "links-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample for ferry convert: short links with tags, on Fastify 4 and Knex.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "fastify": "^4.29.0", "knex": "^3.1.0", "pg": "^8.16.0" }
+}

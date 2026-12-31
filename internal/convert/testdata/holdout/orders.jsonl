@@ -1,0 +1,154 @@
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 1, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 7, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2147483647, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2147483648, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 1e+300, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 0, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": -3, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 1.0000001, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": true, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": null, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": [2], "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": "2", "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": "0.00"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": "00000000.01"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": "9999999999.99"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": "12345678901.00"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": "1.234"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": "1,50"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": "+1.50"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": " 1.50"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": "1.50\n"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": "\u0661.\u0665\u0660"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": null}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": 1.5}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": {"a": 1}}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": ["3.10"]}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": [["3.10"]]}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": ["3.10", ""]}}
+{"method": "POST", "path": "/orders", "json": {"customer": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "\u0000", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "\u0000", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "a\u0000b", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "a\u0000b", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": " ", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": " ", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "\u200b", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "\u200b", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "e\u0301", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "e\u0301", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "<script>", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "<script>", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": 0, "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": 0, "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": false, "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": false, "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": {}, "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": {}, "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "text": "{\"customer\":\"zoe\",\"customer\":\"yan\",\"item\":\"i\",\"quantity\":1,\"price\":\"1.00\"}"}
+{"method": "POST", "path": "/orders", "text": "{\"customer\":\"\\u007aoe\",\"item\":\"i\",\"quantity\":1.0,\"price\":\"1.00\"}"}
+{"method": "POST", "path": "/orders", "text": "{\"customer\":\"zoe\",\"item\":\"i\",\"quantity\":10e-1,\"price\":\"1.00\"}"}
+{"method": "POST", "path": "/orders", "text": "{\"customer\":\"zoe\",\"item\":\"i\",\"quantity\":1,\"price\":\"1.00\"} "}
+{"method": "POST", "path": "/orders", "text": "{\"customer\":\"zoe\",\"item\":\"i\",\"quantity\":1,\"price\":\"1.00\"}x"}
+{"method": "POST", "path": "/orders", "text": "\ufeff{\"customer\":\"zoe\",\"item\":\"i\",\"quantity\":1,\"price\":\"1.00\"}"}
+{"method": "POST", "path": "/orders", "text": "{\"customer\":\"zoe\",\"item\":\"i\",\"quantity\":01,\"price\":\"1.00\"}"}
+{"method": "POST", "path": "/orders", "text": "{\"customer\":\"zoe\",\"item\":\"a\tb\",\"quantity\":1,\"price\":\"1.00\"}"}
+{"method": "POST", "path": "/orders", "text": "{\"customer\":\"zoe\",\"item\":\"\\ud83d\",\"quantity\":1,\"price\":\"1.00\"}"}
+{"method": "POST", "path": "/orders", "text": "{\"customer\":\"zoe\",\"item\":\"\\ud83d\\ude00\",\"quantity\":1,\"price\":\"1.00\"}"}
+{"method": "POST", "path": "/orders", "text": "{'customer':'zoe'}"}
+{"method": "POST", "path": "/orders", "text": ""}
+{"method": "POST", "path": "/orders", "text": "[]"}
+{"method": "POST", "path": "/orders", "text": "true"}
+{"method": "POST", "path": "/orders", "text": "NaN"}
+{"method": "POST", "path": "/orders", "text": "{\"__proto__\":{\"customer\":\"zoe\"},\"item\":\"i\",\"quantity\":1,\"price\":\"1.00\"}"}
+{"method": "POST", "path": "/orders", "text": "{\"Customer\":\"zoe\",\"item\":\"i\",\"quantity\":1,\"price\":\"1.00\"}"}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "key", "quantity": 2, "price": "3.10"}, "header": {"Idempotency-Key": "abc"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "key", "quantity": 2, "price": "3.10"}, "header": {"Idempotency-Key": "abc"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "key", "quantity": 2, "price": "3.10"}, "header": {"Idempotency-Key": "ABC"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "key", "quantity": 2, "price": "3.10"}, "header": {"Idempotency-Key": "\u00fc"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "key", "quantity": 2, "price": "3.10"}, "header": {"Idempotency-Key": " spaced "}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "key", "quantity": 2, "price": "3.10"}, "header": {"Idempotency-Key": ""}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "key", "quantity": 2, "price": "3.10"}, "header": {"Idempotency-Key": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}}
+{"method": "POST", "path": "/orders", "json": {"customer": "zoe", "item": "other", "quantity": 2, "price": "3.10"}, "header": {"idempotency-key": "abc"}}
+{"method": "POST", "path": "/orders?x=1", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders/", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/Orders", "json": {"customer": "zoe", "item": "mug", "quantity": 2, "price": "3.10"}}
+{"method": "POST", "path": "/orders", "text": "customer=zoe", "header": {"Content-Type": "application/x-www-form-urlencoded"}}
+{"method": "GET", "path": "/orders?customer=zoe"}
+{"method": "GET", "path": "/orders?customer=ZOE"}
+{"method": "GET", "path": "/orders?customer=zoe&customer=yan"}
+{"method": "GET", "path": "/orders?customer=yan"}
+{"method": "GET", "path": "/orders?customer="}
+{"method": "GET", "path": "/orders?"}
+{"method": "GET", "path": "/orders?Customer=zoe"}
+{"method": "GET", "path": "/orders?customer"}
+{"method": "GET", "path": "/orders?customer=%7Aoe"}
+{"method": "GET", "path": "/orders?customer=zoe%23"}
+{"method": "GET", "path": "/orders?x=1&customer=zoe"}
+{"method": "GET", "path": "/orders?customer=%00"}
+{"method": "GET", "path": "/orders?customer=%E0%A4%A"}
+{"method": "GET", "path": "/orders?customer=%F0%9F%98%80"}
+{"method": "GET", "path": "/orders?customer=zo%65&limit=1"}
+{"method": "GET", "path": "/orders?&&customer=zoe"}
+{"method": "GET", "path": "/orders?customer==zoe"}
+{"method": "GET", "path": "/orders?customer=%ff"}
+{"method": "GET", "path": "/orders/{{1.body.id}}"}
+{"method": "PATCH", "path": "/orders/{{1.body.id}}", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/0{{1.body.id}}"}
+{"method": "PATCH", "path": "/orders/0{{1.body.id}}", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/{{1.body.id}}/"}
+{"method": "PATCH", "path": "/orders/{{1.body.id}}/", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/{{2.body.id}}?a=b"}
+{"method": "PATCH", "path": "/orders/{{2.body.id}}?a=b", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/0"}
+{"method": "PATCH", "path": "/orders/0", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/-1"}
+{"method": "PATCH", "path": "/orders/-1", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/1e3"}
+{"method": "PATCH", "path": "/orders/1e3", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/999999999999999"}
+{"method": "PATCH", "path": "/orders/999999999999999", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/9999999999999999"}
+{"method": "PATCH", "path": "/orders/9999999999999999", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/%31"}
+{"method": "PATCH", "path": "/orders/%31", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/{{1.body.id}}%20"}
+{"method": "PATCH", "path": "/orders/{{1.body.id}}%20", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/{{1.body.id}};a=1"}
+{"method": "PATCH", "path": "/orders/{{1.body.id}};a=1", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/\u0663"}
+{"method": "PATCH", "path": "/orders/\u0663", "json": {"status": "paid"}}
+{"method": "GET", "path": "/orders/null"}
+{"method": "PATCH", "path": "/orders/null", "json": {"status": "paid"}}
+{"method": "PATCH", "path": "/orders/{{3.body.id}}", "json": {"status": "new"}}
+{"method": "PATCH", "path": "/orders/{{3.body.id}}", "json": {"status": "PAID"}}
+{"method": "PATCH", "path": "/orders/{{3.body.id}}", "json": {"status": "shipped", "id": 9}}
+{"method": "PATCH", "path": "/orders/{{3.body.id}}", "json": {"status": null}}
+{"method": "PATCH", "path": "/orders/{{3.body.id}}", "json": {"status": "paid "}}
+{"method": "PATCH", "path": "/orders/{{3.body.id}}", "json": {"status": ["new"]}}
+{"method": "PATCH", "path": "/orders/{{3.body.id}}", "json": {"status": 0}}
+{"method": "PATCH", "path": "/orders/{{3.body.id}}", "json": ["paid"]}
+{"method": "PATCH", "path": "/orders/{{3.body.id}}", "json": "paid"}
+{"method": "PATCH", "path": "/orders/{{3.body.id}}", "json": {"status": "toString"}}
+{"method": "GET", "path": "/orders/{{3.body.id}}"}
+{"method": "PATCH", "path": "/orders/{{3.body.id}}", "text": "{}}"}
+{"method": "PATCH", "path": "/orders/99", "text": "oops"}
+{"method": "PATCH", "path": "/orders", "json": {"status": "paid"}}
+{"method": "DELETE", "path": "/orders/{{1.body.id}}"}
+{"method": "HEAD", "path": "/orders?customer=zoe"}
+{"method": "HEAD", "path": "/healthz"}
+{"method": "OPTIONS", "path": "/orders"}
+{"method": "GET", "path": "/healthz/"}
+{"method": "GET", "path": "/healthz?x"}
+{"method": "GET", "path": "/HEALTHZ"}
+{"method": "GET", "path": "/a/../healthz"}
+{"method": "GET", "path": "/orders/./{{1.body.id}}"}
+{"method": "GET", "path": "/;/healthz"}
+{"method": "PUT", "path": "/healthz"}

@@ -1,0 +1,239 @@
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-1\",\"url\":\"https://h.example/1\",\"weight\":\"12.5\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-2\",\"url\":\"https://h.example/2\",\"weight\":\" 7 \"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-3\",\"url\":\"https://h.example/3\",\"weight\":\"0x1f\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-4\",\"url\":\"https://h.example/4\",\"weight\":true}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-5\",\"url\":\"https://h.example/5\",\"weight\":[3]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-6\",\"url\":\"https://h.example/6\",\"weight\":[\"4\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-7\",\"url\":\"https://h.example/7\",\"weight\":\"\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-8\",\"url\":\"https://h.example/8\",\"weight\":\"abc\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-9\",\"url\":\"https://h.example/9\",\"weight\":999.999}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-10\",\"url\":\"https://h.example/10\",\"weight\":999.994}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-11\",\"url\":\"https://h.example/11\",\"weight\":1e2}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-12\",\"url\":\"https://h.example/12\",\"weight\":1e-9}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-13\",\"url\":\"https://h.example/13\",\"weight\":-0}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-14\",\"url\":\"https://h.example/14\",\"weight\":[]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-15\",\"url\":\"https://h.example/15\",\"weight\":[1,2]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-16\",\"url\":\"https://h.example/16\",\"weight\":{\"a\":1}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-17\",\"url\":\"https://h.example/17\",\"weight\":\"1e2\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-18\",\"url\":\"https://h.example/18\",\"weight\":\"-1\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-19\",\"url\":\"https://h.example/19\",\"weight\":\"1000\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-20\",\"url\":\"https://h.example/20\",\"weight\":false}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-21\",\"url\":\"https://h.example/21\",\"active\":\"true\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-22\",\"url\":\"https://h.example/22\",\"active\":\"TRUE\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-23\",\"url\":\"https://h.example/23\",\"active\":1}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-24\",\"url\":\"https://h.example/24\",\"active\":0}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-25\",\"url\":\"https://h.example/25\",\"active\":2}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-26\",\"url\":\"https://h.example/26\",\"active\":\"1\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-27\",\"url\":\"https://h.example/27\",\"active\":null}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-28\",\"url\":\"https://h.example/28\",\"active\":[\"false\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-29\",\"url\":\"https://h.example/29\",\"active\":\"\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-30\",\"url\":\"https://h.example/30\",\"options\":[]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-31\",\"url\":\"https://h.example/31\",\"options\":null}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-32\",\"url\":\"https://h.example/32\",\"options\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-33\",\"url\":\"https://h.example/33\",\"options\":{\"b\":2,\"a\":1,\"b\":3}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-34\",\"url\":\"https://h.example/34\",\"options\":{\"n\":1.0,\"big\":12345678901234567890,\"e\":1e21,\"s\":1e-7,\"z\":-0}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-35\",\"url\":\"https://h.example/35\",\"options\":{\"k\":\"\\ud83d\"}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-36\",\"url\":\"https://h.example/36\",\"options\":{\"k\":\"\\u0000\"}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-37\",\"url\":\"https://h.example/37\",\"options\":{\"k\":\"\\u2028\\u00e9 😀 \\/\"}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-38\",\"url\":\"https://h.example/38\",\"options\":{\"\":{\"\":[]}}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-39\",\"url\":\"https://h.example/39\",\"options\":{\"10\":1,\"2\":2,\"x\":3}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-40\",\"url\":\"https://h.example/40\",\"options\":{\"d\":[[[[[[1]]]]]]}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-41\",\"url\":\"https://h.example/41\",\"tags\":\"solo\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-42\",\"url\":\"https://h.example/42\",\"tags\":null}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-43\",\"url\":\"https://h.example/43\",\"tags\":[1,\"1\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-44\",\"url\":\"https://h.example/44\",\"tags\":[1,2,3]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-45\",\"url\":\"https://h.example/45\",\"tags\":[true]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-46\",\"url\":\"https://h.example/46\",\"tags\":{}}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-47\",\"url\":\"https://h.example/47\",\"tags\":[[\"x\"]]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-48\",\"url\":\"https://h.example/48\",\"tags\":[]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-49\",\"url\":\"https://h.example/49\",\"tags\":[\"\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-50\",\"url\":\"https://h.example/50\",\"tags\":[\"é\",\"É\",\"e\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-51\",\"url\":\"https://h.example/51\",\"tags\":[\"B\",\"a\",\"_\",\"1\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-52\",\"url\":\"https://h.example/52\",\"tags\":[\"a\",\"b\",\"a\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-53\",\"url\":\"https://h.example/53\",\"tags\":[\"b\",\"a\",\"_\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-54\",\"url\":\"https://h.example/54\",\"tags\":[\"\\u0000\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-55\",\"url\":\"https://h.example/55\",\"tags\":[\"ttttttttttttttttttttttttttttttt\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-56\",\"url\":\"https://h.example/56\",\"tags\":[\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-57\",\"url\":\"https://h.example/57\",\"tags\":5}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-58\",\"url\":\"https://h.example/58\",\"tags\":[null]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-59\",\"url\":\"https://h.example/59\",\"extra\":{\"a\":1},\"more\":[1]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-60\",\"url\":\"https://h.example/60\",\"weight\":1,\"weight\":2}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-61\",\"url\":\"https://h.example/61\",\"id\":77}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-62\",\"url\":\"https://h.example/62\",\"clicks\":5}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"h-63\",\"url\":\"https://h.example/63\",\"Active\":false}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"ok-code\",\"url\":\"\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"new\\nline\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"abc\\n\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":12,\"url\":34}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":true,\"url\":false}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":null,\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":[\"arr\"],\"url\":[\"https://arr.example\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":[\"a\",\"b\"],\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"UPPER\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"cccccccccccccccccccc\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"ccccccccccccccccccccc\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"u500\",\"url\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"u501\",\"url\":\"ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"nul\",\"url\":\"a\\u0000b\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"dup\",\"url\":\"1\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"dup\",\"url\":\"2\",\"tags\":[\"z\"]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"a\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[{\"code\":\"in-list\",\"url\":\"x\"}]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "null"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "true"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "\"text\""}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "12"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"tab\",\"url\":\"\t\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x1\",\"url\":\"a\"} x"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x2\",\"url\":\"a\",}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{'code':1}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x3\" \"url\":1}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x4\",\"url\":\"\\x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x5\",\"url\":\"\\u12g4\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x6\",\"url\":01}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x7\",\"url\":1.}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x8\",\"url\":-}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x9\",\"url\":1e}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x10\",\"url\":tru}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x11\",\"url\":nul}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x12\",\"url\":\"abc"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x13\""}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x14\",\n\n  \"url\":}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"x15\",\"url\":\"é😀\",\"weight\":+1}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "[1 2]"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"a\":[1,2,,3]}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"constructor\":{\"prototype\":{\"a\":1}},\"code\":\"c1\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"constructor\":1,\"code\":\"c2\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"options\":{\"__proto__\":1},\"code\":\"c3\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"\\u005f_proto__\":1,\"code\":\"c4\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"options\":{\"a\":\"__proto__\"},\"code\":\"c5\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "   {\"code\":\"spaces\",\"url\":\"x\"}   "}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "﻿{\"code\":\"bom\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/x-www-form-urlencoded"}, "text": "a=1"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "text/plain"}, "text": "{}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "text/html"}, "text": "{}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json; charset=latin1"}, "text": "{\"code\":\"cs\",\"url\":\"é\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/problem+json"}, "text": "{\"code\":\"pj\",\"url\":\"x\"}"}
+{"method": "POST", "path": "/links"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"big\",\"url\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}"}
+{"method": "POST", "path": "/links", "header": {"Content-Type": "application/json"}, "text": "{\"code\":\"edge\",\"url\":\"x\",\"options\":{\"a\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}}"}
+{"method": "GET", "path": "/links?tag=help&tag=public"}
+{"method": "GET", "path": "/links?tag=Help"}
+{"method": "GET", "path": "/links?tag=solo"}
+{"method": "GET", "path": "/links?tag=%C3%A9"}
+{"method": "GET", "path": "/links?tag=b&search=h.example"}
+{"method": "GET", "path": "/links?limit=5&limit=6"}
+{"method": "GET", "path": "/links?limit=5.0"}
+{"method": "GET", "path": "/links?limit=0x5"}
+{"method": "GET", "path": "/links?limit=+5"}
+{"method": "GET", "path": "/links?limit=%205"}
+{"method": "GET", "path": "/links?limit=5e0"}
+{"method": "GET", "path": "/links?limit="}
+{"method": "GET", "path": "/links?limit=true"}
+{"method": "GET", "path": "/links?limit=51"}
+{"method": "GET", "path": "/links?limit=50"}
+{"method": "GET", "path": "/links?limit=-0"}
+{"method": "GET", "path": "/links?page=2&limit=3"}
+{"method": "GET", "path": "/links?page=1.5"}
+{"method": "GET", "path": "/links?page=99"}
+{"method": "GET", "path": "/links?page=9007199254740993"}
+{"method": "GET", "path": "/links?page=1e21"}
+{"method": "GET", "path": "/links?page=922337203685477580"}
+{"method": "GET", "path": "/links?page=922337203685477581&limit=10"}
+{"method": "GET", "path": "/links?active=1"}
+{"method": "GET", "path": "/links?active=0"}
+{"method": "GET", "path": "/links?active=yes"}
+{"method": "GET", "path": "/links?active="}
+{"method": "GET", "path": "/links?active=false&limit=2"}
+{"method": "GET", "path": "/links?active=true&active=false"}
+{"method": "GET", "path": "/links?search=%27%3B--"}
+{"method": "GET", "path": "/links?search=_%25_"}
+{"method": "GET", "path": "/links?search=%5C"}
+{"method": "GET", "path": "/links?search=%5C%5C"}
+{"method": "GET", "path": "/links?search=HTTPS"}
+{"method": "GET", "path": "/links?search=%F0%9F%98%80"}
+{"method": "GET", "path": "/links?search=a&search=b"}
+{"method": "GET", "path": "/links?search=%00"}
+{"method": "GET", "path": "/links?tag=%00"}
+{"method": "GET", "path": "/links?foo=bar"}
+{"method": "GET", "path": "/links?tag"}
+{"method": "GET", "path": "/links?="}
+{"method": "GET", "path": "/links?&"}
+{"method": "GET", "path": "/links?tag=a%2"}
+{"method": "GET", "path": "/links?TAG=help"}
+{"method": "GET", "path": "/links?limit=10%00"}
+{"method": "GET", "path": "/links?tag=help&limit=1&page=2&active=true&search=example"}
+{"method": "GET", "path": "/links?sort=code"}
+{"method": "GET", "path": "/links?tag[]=help"}
+{"method": "GET", "path": "/links?active=null"}
+{"method": "GET", "path": "/links?page=-1"}
+{"method": "GET", "path": "/links?limit=NaN"}
+{"method": "GET", "path": "/links/3"}
+{"method": "GET", "path": "/links/1.0"}
+{"method": "GET", "path": "/links/1e0"}
+{"method": "GET", "path": "/links/%201"}
+{"method": "GET", "path": "/links/+1"}
+{"method": "GET", "path": "/links/01"}
+{"method": "GET", "path": "/links/2147483647"}
+{"method": "GET", "path": "/links/-1"}
+{"method": "GET", "path": "/links/0"}
+{"method": "GET", "path": "/links/1.5"}
+{"method": "GET", "path": "/links/a"}
+{"method": "GET", "path": "/links/1%00"}
+{"method": "GET", "path": "/links/true"}
+{"method": "GET", "path": "/links/null"}
+{"method": "GET", "path": "/links/1,2"}
+{"method": "GET", "path": "/links/%31"}
+{"method": "GET", "path": "/links/0x1"}
+{"method": "GET", "path": "/links/1e400"}
+{"method": "GET", "path": "/links/"}
+{"method": "GET", "path": "/links/%20"}
+{"method": "GET", "path": "/links/1/"}
+{"method": "GET", "path": "/links/1//"}
+{"method": "GET", "path": "/go/h-1"}
+{"method": "GET", "path": "/go/h-1?x=1"}
+{"method": "GET", "path": "/go/H-1"}
+{"method": "GET", "path": "/go/h%2D1"}
+{"method": "GET", "path": "/go/12"}
+{"method": "GET", "path": "/go/34"}
+{"method": "GET", "path": "/go/dup"}
+{"method": "GET", "path": "/go/big"}
+{"method": "GET", "path": "/go/nul"}
+{"method": "GET", "path": "/go/ok-code"}
+{"method": "GET", "path": "/go/u500"}
+{"method": "GET", "path": "/go/tab"}
+{"method": "GET", "path": "/go/h-21"}
+{"method": "GET", "path": "/go/h-23"}
+{"method": "GET", "path": "/go/bom"}
+{"method": "GET", "path": "/go/c2"}
+{"method": "GET", "path": "/go/%20h-1"}
+{"method": "GET", "path": "/go/h-1%0A"}
+{"method": "GET", "path": "/go/%F0%9F%98%80"}
+{"method": "GET", "path": "/go/h-1/"}
+{"method": "GET", "path": "/go/%25"}
+{"method": "GET", "path": "/go/a+b"}
+{"method": "GET", "path": "/go/'"}
+{"method": "HEAD", "path": "/go/h-2"}
+{"method": "GET", "path": "/links?search=h.example&limit=50"}
+{"method": "DELETE", "path": "/links/3?x"}
+{"method": "DELETE", "path": "/links/3"}
+{"method": "DELETE", "path": "/links/1e0"}
+{"method": "DELETE", "path": "/links/x"}
+{"method": "DELETE", "path": "/links/2", "header": {"Content-Type": "application/json"}, "text": "{}"}
+{"method": "DELETE", "path": "/links/2", "header": {"Content-Type": "application/json"}, "text": ""}
+{"method": "GET", "path": "/go/abc"}
+{"method": "PUT", "path": "/links/4", "json": {}}
+{"method": "PATCH", "path": "/links/4", "header": {"Content-Type": "application/json"}, "text": "{"}
+{"method": "OPTIONS", "path": "/links"}
+{"method": "GET", "path": "/LINKS"}
+{"method": "GET", "path": "/links/4/x"}
+{"method": "GET", "path": "//links"}
+{"method": "GET", "path": "/links//4"}
+{"method": "GET", "path": "/healt%68"}
+{"method": "GET", "path": "/health?x"}
+{"method": "POST", "path": "/health", "header": {"Content-Type": "text/plain"}, "text": "x"}
+{"method": "GET", "path": "/é"}
+{"method": "GET", "path": "/%C3%A9?q=é"}
+{"method": "GET", "path": "/a'b\"c"}

@@ -1,0 +1,23 @@
+{{- $c := dict "root" . "component" "worker" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: {{ .Release.Name }}-worker, labels: {{ include "ferry.labels" $c }} }
+spec:
+  replicas: {{ .Values.worker.replicas }}
+  selector: { matchLabels: {{ include "ferry.labels" $c }} }
+  template:
+    metadata: { labels: {{ include "ferry.labels" $c }} }
+    spec:
+      {{- include "ferry.pod" $c | nindent 6 }}
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: worker
+          {{- include "ferry.container" $c | nindent 10 }}
+          command: [ferry-worker]
+          ports: [{ name: admin, containerPort: 9090 }]
+          {{- include "ferry.probes" . | nindent 10 }}
+          resources: {{- toYaml .Values.worker.resources | nindent 12 }}
+          envFrom: [{ secretRef: { name: {{ .Values.databaseSecret }}, optional: true } }]
+          env:
+            - { name: FERRY_DATABASE_URL, valueFrom: { secretKeyRef: { name: {{ .Values.controlSecret }}, key: FERRY_DATABASE_URL } } }
+            {{- include "ferry.tracing" . | nindent 12 }}

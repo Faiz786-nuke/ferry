@@ -1,0 +1,38 @@
+{{define "decisions"}}{{template "head" .}}{{$v := .Data}}
+{{if $v.Stretches}}<section class="verdict {{$v.Tone}}" aria-label="Summary">{{template "mark" $v.Tone}}<div><h2>{{$v.Verdict}}</h2><p>{{$v.Detail}}</p></div></section>{{end}}
+
+<div class="layout">
+<div class="main">
+<section class="box" aria-labelledby="h-evidence"><div class="head"><h2 id="h-evidence">Evidence against the new service</h2>{{if $v.Stretches}}<p class="legend"><span><i class="key new"></i>Evidence</span><span><i class="key limit"></i>Ferry goes back</span></p>{{end}}</div>
+<p class="small body">Every failed request adds to it, and every good one takes a little away. At the limit, chance can no longer explain the failures. The percentages along the top are the new service's share of the traffic.</p>
+{{if $v.Stretches}}<figure class="plot-box evidence"><svg role="img" aria-label="Evidence over time. The table below has the numbers.">
+{{range $i, $s := $v.Stretches}}{{if $i}}<line class="grid" x1="{{$s.X}}%" x2="{{$s.X}}%" y1="0" y2="100%"/>{{end}}{{if $s.ShowLabel}}<svg x="{{$s.X}}%" overflow="visible"><text x="8" y="14">{{$s.Weight}}%</text></svg>{{end}}{{end}}
+{{if lt $v.Unknown 100.0}}<svg x="{{$v.Unknown}}%" width="100%" height="100%"><rect class="unknown" width="100%" height="100%"/>{{if lt $v.Unknown 70.0}}<text x="12" y="50%">Not known</text>{{end}}</svg>{{end}}
+<svg viewBox="0 0 1000 100" preserveAspectRatio="none" width="100%" height="100%"><path class="limit" d="M0 {{$v.LimitY}}H1000"/><path class="line" d="{{$v.Line}}"/></svg>
+{{range $v.Stretches}}<rect class="hit" x="{{.X}}%" width="{{.Width}}%" height="100%"><title>{{clock .From}} to {{clock .To}} UTC, {{.Weight}}% of the traffic: evidence up to {{share .Highest}}</title></rect>{{end}}
+</svg><figcaption><span>{{clock $v.Start}}</span><span>{{clock $v.End}} UTC</span></figcaption></figure>
+{{else}}<div class="empty"><h2>No decisions yet</h2><p>Ferry records them from the moment the migration starts.</p></div>{{end}}</section>
+
+{{if $v.Stretches}}<section class="box" aria-labelledby="h-steps"><div class="head"><h2 id="h-steps">Step by step</h2></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table of steps"><table><thead><tr><th scope="col">Time</th><th scope="col">Traffic</th><th scope="col">Failed</th><th scope="col">95% faster than</th><th scope="col">Evidence</th><th scope="col">{{if $v.D.Tried}}With these limits{{else}}Decision{{end}}</th></tr></thead><tbody>
+{{range $v.Stretches}}<tr><td><time datetime="{{iso .To}}">{{when .To}}</time><p class="small">after {{num .Checks}} check{{if ne .Checks 1}}s{{end}}</p></td>
+<td>{{.Weight}}%<p class="small">{{phase .Phase}}</p></td>
+{{with .Last.Observation}}<td>{{if .Candidate.Requests}}{{pct .Candidate.ErrorRatio}}{{else}}No data{{end}}{{end}}<p class="small">{{if .Old.Requests}}normal: {{pct .Old.Ratio}}{{else}}normal not known{{end}}</p></td>
+{{with .Last.Observation}}<td>{{ms .Candidate.P95}}<p class="small">old: {{ms .Legacy.P95}}</p></td>{{end}}
+<td>{{share .Highest}}</td>
+<td class="decision"><span class="pill {{.Went}}">{{.Decision}}</span><p class="small">{{.Last.With.Reason}}</p></td></tr>
+{{end}}</tbody></table></div></section>{{end}}
+</div>
+
+<div class="side single"><section aria-labelledby="h-limits"><h2 id="h-limits">Try other limits</h2>
+<p class="small">Ferry judges the recorded numbers again. This doesn't change the migration.</p>
+<form class="limits" method="get">
+{{if $v.Errors}}<div class="note error" role="alert">{{range $v.Errors}}<p>{{.}}.</p>{{end}}</div>{{end}}
+<div class="field"><label for="max-errors">Rise in failures that matters</label><div class="unit"><input id="max-errors" name="max_errors_percent" type="number" inputmode="decimal" min="0.000001" max="100" step="any" required value="{{$v.Percent}}"><span>%</span></div></div>
+<div class="field"><label for="max-slower">Too slow compared with the old service</label><div class="unit"><input id="max-slower" name="max_latency_ratio" type="number" inputmode="decimal" min="1" max="100" step="any" required value="{{$v.Slower}}"><span>times</span></div></div>
+<div class="field"><label for="floor">Always fast enough below</label><div class="unit"><input id="floor" name="latency_floor_ms" type="number" inputmode="decimal" min="0" max="60000" step="any" required value="{{$v.Floor}}"><span>ms</span></div></div>
+<button class="button primary wide">Try these limits</button>
+{{if or $v.D.Tried $v.Errors}}<a class="button wide" href="?">Use the migration's own limits</a>{{end}}
+</form></section></div>
+</div>
+{{template "foot" .}}{{end}}
