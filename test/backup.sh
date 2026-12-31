@@ -2,6 +2,7 @@
 # Restore drill: back up, restore into a new database, and compare every table.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+mkdir -p test/results
 docker build -q -t ferry-backup:test deploy/backup >/dev/null
 work=$(mktemp -d "$PWD/test/results/backup.XXXX"); chmod 777 "$work"
 pg() { docker exec ferry-test-pg-old-1 psql -U postgres -v ON_ERROR_STOP=1 -At "$@"; }

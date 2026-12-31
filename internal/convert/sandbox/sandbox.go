@@ -17,6 +17,7 @@ import (
 	"net/http"
 	"os/exec"
 	"path"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -50,6 +51,7 @@ type Sandbox struct {
 	id, password string
 	appURL, db   string // addresses on this computer
 	admin        *pgxpool.Pool
+	cpus         string // each container may use at most this many processors
 	mu           sync.Mutex
 	n            int
 }
@@ -75,6 +77,9 @@ func Open(ctx context.Context, more ...string) (s *Sandbox, err error) {
 	s = &Sandbox{id: "ferry-convert-" + random(6), password: random(16)}
 	if out, err := docker(ctx, nil, "version", "--format", "{{.Server.Version}}"); err != nil {
 		return nil, fmt.Errorf("docker isn't running: %s", tail(out, 300))
+	}
+	if s.cpus, err = processors(ctx); err != nil {
+		return nil, err
 	}
 	for _, img := range append([]string{NodeImage, PostgresImage, GitleaksImage}, more...) {
 		if _, err := docker(ctx, nil, "image", "inspect", img); err != nil {
@@ -110,14 +115,14 @@ func (s *Sandbox) checkIsolated(ctx context.Context) error {
 
 func (s *Sandbox) startServers(ctx context.Context) error {
 	// PostgreSQL needs its own user and two writable folders; the rest is as strict.
-	a := append([]string{"run", "-d", "--name", s.id + "-db", "--network", s.id, "--network-alias", "db"}, limits(s.id, "1g")...)
+	a := append([]string{"run", "-d", "--name", s.id + "-db", "--network", s.id, "--network-alias", "db"}, s.limits("1g")...)
 	a = append(a, "--user", "70:70", "--tmpfs", "/var/lib/postgresql/data:rw,nosuid,nodev,noexec,uid=70,gid=70,mode=0700,size=2g",
 		"--tmpfs", "/var/run/postgresql:rw,nosuid,nodev,noexec,uid=70,gid=70", "--tmpfs", "/tmp:rw,nosuid,nodev,noexec",
 		"--env", "POSTGRES_PASSWORD="+s.password, PostgresImage, "postgres", "-c", "fsync=off", "-c", "full_page_writes=off", "-c", "max_connections=200")
 	if out, err := docker(ctx, nil, a...); err != nil {
 		return fmt.Errorf("start the database: %s", tail(out, 500))
 	}
-	a = append([]string{"run", "-d", "--name", s.id + "-relay", "--network", "bridge", "-p", "127.0.0.1::8080", "-p", "127.0.0.1::5432"}, limits(s.id, "256m")...)
+	a = append([]string{"run", "-d", "--name", s.id + "-relay", "--network", "bridge", "-p", "127.0.0.1::8080", "-p", "127.0.0.1::5432"}, s.limits("256m")...)
 	a = append(a, "--user", user, NodeImage, "node", "-e", relay, fmt.Sprintf("8080:app:%d", Port), "5432:db:5432")
 	if out, err := docker(ctx, nil, a...); err != nil {
 		return fmt.Errorf("start the relay: %s", tail(out, 500))
@@ -189,10 +194,21 @@ func (s *Sandbox) next(kind string) string {
 	return fmt.Sprintf("%s-%s-%d", s.id, kind, s.n)
 }
 
+// processors is how many a container may use: 4, or all if Docker has fewer,
+// because it refuses to start a container that asks for more than there are.
+func processors(ctx context.Context) (string, error) {
+	out, err := docker(ctx, nil, "info", "--format", "{{.NCPU}}")
+	n, bad := strconv.Atoi(strings.TrimSpace(out))
+	if err != nil || bad != nil || n < 1 {
+		return "", fmt.Errorf("can't tell how many processors Docker has: %s", tail(out, 300))
+	}
+	return strconv.Itoa(min(n, 4)), nil
+}
+
 // limits are the restrictions that every container gets.
-func limits(id, memory string) []string {
-	return []string{"--label", label + "=" + id, "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
-		"--pids-limit", "512", "--memory", memory, "--memory-swap", memory, "--cpus", "4", "--ulimit", "core=0", "--init",
+func (s *Sandbox) limits(memory string) []string {
+	return []string{"--label", label + "=" + s.id, "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+		"--pids-limit", "512", "--memory", memory, "--memory-swap", memory, "--cpus", s.cpus, "--ulimit", "core=0", "--init",
 		"--log-driver", "local", "--log-opt", "max-size=5m", "--log-opt", "max-file=1", "--log-opt", "compress=false", "--pull", "never"}
 }
 
@@ -204,7 +220,7 @@ func (s *Sandbox) args(name string, sp Spec) []string {
 	if !sp.TmpExec {
 		tmp += ",noexec"
 	}
-	a := append([]string{"--name", name, "--user", user, "--tmpfs", tmp, "--env", "HOME=/tmp"}, limits(s.id, sp.Memory)...)
+	a := append([]string{"--name", name, "--user", user, "--tmpfs", tmp, "--env", "HOME=/tmp"}, s.limits(sp.Memory)...)
 	for k, v := range sp.Env {
 		a = append(a, "--env", k+"="+v)
 	}
@@ -364,7 +380,7 @@ func (s *Sandbox) fill(ctx context.Context, volume string, files []File) error {
 		return err
 	}
 	// This container runs nothing but tar on an archive made above.
-	a := append([]string{"run", "--rm", "-i", "--name", s.next("copy"), "--network", "none"}, limits(s.id, "256m")...)
+	a := append([]string{"run", "--rm", "-i", "--name", s.next("copy"), "--network", "none"}, s.limits("256m")...)
 	a = append(a, "--user", "0:0", "--cap-add", "CHOWN", "--cap-add", "DAC_OVERRIDE", "--cap-add", "FOWNER",
 		"--mount", "type=volume,source="+volume+",target=/x", NodeImage, "tar", "-xf", "-", "-C", "/x")
 	if out, err := docker(ctx, &b, a...); err != nil {

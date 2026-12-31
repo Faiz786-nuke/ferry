@@ -3,6 +3,7 @@
 #   test/security.sh images | config | secrets | web
 set -euo pipefail
 cd "$(dirname "$0")/.."
+mkdir -p test/results
 trivy() { docker run --rm -i -v ferry-trivy:/root/.cache "$@"; }
 case "${1:-}" in
 images) # known vulnerabilities that have a fix

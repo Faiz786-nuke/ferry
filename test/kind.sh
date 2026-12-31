@@ -44,8 +44,9 @@ kubectl apply -f - < test/k8s.yaml >/dev/null
 kubectl wait --for=condition=available deploy --all --timeout=120s >/dev/null
 
 step "installing Ferry 0.1.0"
+# Small requests, so that everything also fits on a computer with two processors.
 key=$(docker run --rm --entrypoint age-keygen ferry-backup:0.1.0 2>/dev/null | sed -n 's/^# public key: //p')
-set -- --set control.baseURL=http://localhost:18080 --set control.upstreamAllow='orders-*:*' --set backup.enabled=true --set backup.recipient="$key" --set backup.claim=backups --wait --timeout 150s
+set -- --set control.baseURL=http://localhost:18080 --set control.upstreamAllow='orders-*:*' --set backup.enabled=true --set backup.recipient="$key" --set backup.claim=backups --set control.resources.requests.cpu=25m --set worker.resources.requests.cpu=25m --set proxy.resources.requests.cpu=50m --wait --timeout 150s
 helm install f deploy/helm/ferry "$@" >/dev/null
 admin() { kubectl exec -q deploy/f-control -- ferry-control "$@"; }
 FERRY_PROJECT_ID=$(admin create-project -name test -admin alex@example.com)

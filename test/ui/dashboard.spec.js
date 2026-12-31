@@ -37,6 +37,7 @@ const pages = {
 for (const [name, go] of Object.entries(pages)) {
   for (const scheme of ["light", "dark"]) {
     test(`${name} is accessible in ${scheme}`, async ({ page }) => {
+      test.slow(); // every panel is checked too, which takes a while on a small computer
       await page.emulateMedia({ colorScheme: scheme });
       await go(page);
       const check = async (what) => {
