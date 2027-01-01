@@ -589,3 +589,20 @@ func TestFewRequestsAreKept(t *testing.T) {
 		t.Errorf("%d requests don't fit into a message", most)
 	}
 }
+
+// Only a switch makes a request wait. A busy computer also delays requests, and
+// they must not be blamed on a switch that never ran.
+func TestOnlyASwitchMakesRequestsWait(t *testing.T) {
+	g := &gate{changed: make(chan struct{}, 1)}
+	g.apply(routing.Config{Version: 1})
+	_, held, done, err := g.enter(t.Context())
+	if err != nil || held != 0 {
+		t.Fatalf("held for %s without a switch: %v", held, err)
+	}
+	done()
+	g.apply(routing.Config{Version: 2, Hold: &migration.Hold{ID: "h", Limit: migration.Duration(30 * time.Millisecond)}})
+	if _, held, done, err = g.enter(t.Context()); err != nil || held < 20*time.Millisecond {
+		t.Fatalf("held for %s: %v", held, err)
+	}
+	done()
+}

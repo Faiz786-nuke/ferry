@@ -349,7 +349,7 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			r = r.WithContext(httpx.WithTraceID(r.Context(), id))
 		}
 	}
-	cfg, done, err := p.gate.enter(r.Context())
+	cfg, held, done, err := p.gate.enter(r.Context())
 	if err != nil {
 		return // the user went away while waiting
 	}
@@ -359,8 +359,8 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "The service is starting.", http.StatusServiceUnavailable)
 		return
 	}
-	t := trip{start: start, waited: time.Since(start), route: trail.Unlisted}
-	if t.waited > time.Millisecond {
+	t := trip{start: start, waited: held, route: trail.Unlisted}
+	if t.waited > 0 {
 		p.held.Observe(t.waited.Seconds())
 	}
 	rec := &httpx.Recorder{ResponseWriter: w}

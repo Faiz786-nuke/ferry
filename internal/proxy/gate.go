@@ -32,22 +32,30 @@ func (g *gate) poke() {
 }
 
 // enter waits out a hold, then registers a request. Every request that got a
-// config must call the returned function when it is completely finished.
-func (g *gate) enter(ctx context.Context) (*routing.Config, func(), error) {
+// config must call the returned function when it is completely finished. held is
+// zero unless a switch held the request: a busy computer isn't a switch.
+func (g *gate) enter(ctx context.Context) (cfg *routing.Config, held time.Duration, done func(), err error) {
+	var since time.Time
 	for {
 		g.mu.Lock()
 		if g.waiting == nil {
 			g.inflight++
-			cfg := g.cfg
+			cfg = g.cfg
 			g.mu.Unlock()
-			return cfg, sync.OnceFunc(g.leave), nil
+			if !since.IsZero() {
+				held = time.Since(since)
+			}
+			return cfg, held, sync.OnceFunc(g.leave), nil
 		}
 		wait := g.waiting
 		g.mu.Unlock()
+		if since.IsZero() {
+			since = time.Now()
+		}
 		select {
 		case <-wait:
 		case <-ctx.Done():
-			return nil, nil, ctx.Err()
+			return nil, 0, nil, ctx.Err()
 		}
 	}
 }
