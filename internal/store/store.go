@@ -140,13 +140,13 @@ func audit(ctx context.Context, tx pgx.Tx, project string, mig *string, actor, a
 }
 
 const migCols = `id::text, project_id::text, name, spec, phase, step, version, phase_since, step_version, on_new_data,
-	paused, rollback_asked, requested_by, approved_by, reason, hold, created_at, updated_at, baseline`
+	paused, rollback_asked, requested_by, approved_by, reason, hold, created_at, updated_at, baseline, baseline_p95`
 
 func scanMigration(row pgx.Row) (migration.Migration, error) {
 	var m migration.Migration
 	err := row.Scan(&m.ID, &m.ProjectID, &m.Name, &m.Spec, &m.Phase, &m.Step, &m.Version, &m.PhaseSince, &m.StepVersion,
 		&m.OnNewData, &m.Paused, &m.RollbackAsked, &m.RequestedBy, &m.ApprovedBy, &m.Reason, &m.Hold,
-		&m.CreatedAt, &m.UpdatedAt, &m.Baseline)
+		&m.CreatedAt, &m.UpdatedAt, &m.Baseline, &m.BaselineP95)
 	return m, translate(err)
 }
 
@@ -255,8 +255,8 @@ func (s *Store) Mutate(ctx context.Context, c Change) (m migration.Migration, er
 		restart := m.Phase != before.Phase || m.Step != before.Step || !m.PhaseSince.Equal(before.PhaseSince)
 		m, err = scanMigration(tx.QueryRow(ctx, `UPDATE migrations SET spec=$2, phase=$3, step=$4, version=version+1,
 			phase_since = CASE WHEN $5 THEN now() ELSE phase_since END, step_version = CASE WHEN $5 THEN version+1 ELSE step_version END, on_new_data=$6, paused=$7, rollback_asked=$8,
-			requested_by=$9, approved_by=$10, reason=$11, hold=$12, baseline=$13, updated_at=now() WHERE id=$1 RETURNING `+migCols,
-			c.ID, m.Spec, m.Phase, m.Step, restart, m.OnNewData, m.Paused, m.RollbackAsked, m.RequestedBy, m.ApprovedBy, m.Reason, m.Hold, m.Baseline))
+			requested_by=$9, approved_by=$10, reason=$11, hold=$12, baseline=$13, baseline_p95=$14, updated_at=now() WHERE id=$1 RETURNING `+migCols,
+			c.ID, m.Spec, m.Phase, m.Step, restart, m.OnNewData, m.Paused, m.RollbackAsked, m.RequestedBy, m.ApprovedBy, m.Reason, m.Hold, m.Baseline, int64(m.BaselineP95)))
 		if err != nil {
 			return err
 		}

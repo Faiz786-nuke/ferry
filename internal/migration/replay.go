@@ -10,11 +10,13 @@ type State struct {
 	OnNewData  bool      `json:"on_new_data"`
 	Paused     bool      `json:"paused"`
 	Baseline   Count     `json:"baseline"`
+
+	BaselineP95 time.Duration `json:"baseline_p95_ns,omitempty"`
 }
 
 // State returns what has to be kept to repeat a decision later.
 func (m Migration) State() State {
-	return State{m.Phase, m.Step, m.PhaseSince, m.OnNewData, m.Paused, m.Baseline}
+	return State{m.Phase, m.Step, m.PhaseSince, m.OnNewData, m.Paused, m.Baseline, m.BaselineP95}
 }
 
 // Moment is one time that Ferry applied its rules, with all that it knew. The
@@ -29,7 +31,7 @@ type Moment struct {
 // Migration rebuilds the migration as it was.
 func (o Moment) Migration(spec Spec) Migration {
 	s := o.State
-	return Migration{Spec: spec, Phase: s.Phase, Step: s.Step, PhaseSince: s.PhaseSince, OnNewData: s.OnNewData, Paused: s.Paused, Baseline: s.Baseline}
+	return Migration{Spec: spec, Phase: s.Phase, Step: s.Step, PhaseSince: s.PhaseSince, OnNewData: s.OnNewData, Paused: s.Paused, Baseline: s.Baseline, BaselineP95: s.BaselineP95}
 }
 
 // Outcome is a moment judged again.

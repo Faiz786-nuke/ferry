@@ -84,7 +84,10 @@ type Migration struct {
 	OnNewData bool `json:"on_new_data"`
 	// Baseline is how the old service did in the steps before this one.
 	Baseline Count `json:"baseline"`
-	Paused   bool  `json:"paused"`
+	// BaselineP95 is the slowest p95 that the old service had at the end of a
+	// step. Zero if it never had enough requests.
+	BaselineP95 time.Duration `json:"baseline_p95_ns,omitempty"`
+	Paused      bool          `json:"paused"`
 	// RollbackAsked is set when a rollback must wait for a running cutover.
 	RollbackAsked bool      `json:"rollback_asked"`
 	RequestedBy   string    `json:"requested_by,omitempty"`
@@ -115,6 +118,9 @@ func (m Migration) Weight() int {
 func (m *Migration) Advance(d Decision, o Observation) {
 	m.Phase, m.Step, m.Reason = d.To, d.Step, d.Reason
 	m.Baseline = m.Baseline.Plus(o.StepLegacy)
+	if o.Legacy.Requests >= m.Spec.Health.MinRequests {
+		m.BaselineP95 = max(m.BaselineP95, o.Legacy.P95)
+	}
 }
 
 // Side holds the recent results for one service.
@@ -145,6 +151,10 @@ type Observation struct {
 	// Legacy and Candidate cover the health window.
 	Legacy    Side `json:"legacy"`
 	Candidate Side `json:"candidate"`
+	// SteadyP95 is the lowest p95 of the new service in the last SteadyWindows
+	// health windows. Zero until each of them has enough requests. It is only
+	// measured when the old service has too few requests to compare with.
+	SteadyP95 time.Duration `json:"steady_p95_ns,omitempty"`
 	// Recent splits the last hour of the current step, oldest first.
 	Recent []Slot `json:"recent,omitempty"`
 	// The remaining counters cover the time since the current step began.
@@ -268,6 +278,11 @@ func (m Migration) Evidence(o Observation) (e Evidence) {
 	return e
 }
 
+// SteadyWindows is for how many health windows in a row the new service must be
+// slow before it counts, once nobody uses the old service. Without the old
+// service next to it, a short slowdown could have a cause that both share.
+const SteadyWindows = 3
+
 func unhealthy(m Migration, o Observation) string {
 	if m.Weight() == 0 {
 		return ""
@@ -288,8 +303,17 @@ func unhealthy(m Migration, o Observation) string {
 		}
 		return why
 	}
-	if o.Candidate.Requests >= h.MinRequests && o.Legacy.Requests >= h.MinRequests && o.Legacy.P95 > 0 &&
-		o.Candidate.P95 > h.LatencyFloor.D() && float64(o.Candidate.P95) > float64(o.Legacy.P95)*h.MaxLatencyRatio {
+	slower := func(now, before time.Duration) bool {
+		return before > 0 && now > h.LatencyFloor.D() && float64(now) > float64(before)*h.MaxLatencyRatio
+	}
+	if o.Legacy.Requests < h.MinRequests {
+		if slower(o.SteadyP95, m.BaselineP95) {
+			return fmt.Sprintf("p95 latency stayed at %s or more, which is more than %.1f times the %s that the old service had",
+				o.SteadyP95.Round(time.Millisecond), h.MaxLatencyRatio, m.BaselineP95.Round(time.Millisecond))
+		}
+		return ""
+	}
+	if o.Candidate.Requests >= h.MinRequests && slower(o.Candidate.P95, o.Legacy.P95) {
 		return fmt.Sprintf("p95 latency %s is more than %.1f times the old service's %s",
 			o.Candidate.P95.Round(time.Millisecond), h.MaxLatencyRatio, o.Legacy.P95.Round(time.Millisecond))
 	}
