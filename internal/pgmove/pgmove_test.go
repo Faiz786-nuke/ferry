@@ -150,6 +150,24 @@ func TestCopyVerifyAndCatchCorruption(t *testing.T) {
 	}
 }
 
+func TestAnalyzeAfterTheCopy(t *testing.T) {
+	p := setup(t)
+	p.old.Exec(t, rows)
+	for _, d := range []testpg.DB{p.old, p.new} {
+		d.Exec(t, `CREATE TABLE empty (id int PRIMARY KEY)`)
+	}
+	p.copied(t)
+	const known = `SELECT count(*) FROM pg_stats WHERE schemaname='public' AND tablename='logs'`
+	if p.new.Value(t, known) != "0" {
+		t.Fatal("PostgreSQL does this by itself now, so Ferry needn't")
+	}
+	without, err := p.Analyze(ctx)
+	must(t, err)
+	if len(without) != 0 || p.new.Value(t, known) == "0" {
+		t.Fatalf("no statistics for %q", without)
+	}
+}
+
 func TestVerifyDuringWritesHasNoFalseAlarms(t *testing.T) {
 	p := setup(t)
 	p.old.Exec(t, rows)
@@ -327,4 +345,73 @@ func TestSwitchThereAndBackKeepsEverything(t *testing.T) {
 			t.Error("replication slot left behind, which would fill the disk")
 		}
 	}
+}
+
+// How long a large move takes is mostly these two steps. Run it with
+// go test -run '^$' -bench Move -benchtime 1x ./internal/pgmove
+func BenchmarkMove(b *testing.B) {
+	const n = 1_000_000
+	old, target := testpg.Old.Create(b), testpg.New.Create(b)
+	for _, d := range []testpg.DB{old, target} {
+		d.Exec(b, schema)
+	}
+	old.Exec(b, `INSERT INTO orders (item, n, extra) SELECT repeat('x', 200), i, '{"a": 1}' FROM generate_series(1, $1::int) i`, n)
+	m, err := Open(ctx, Options{Name: old.DSN[strings.LastIndex(old.DSN, "/")+1 : strings.Index(old.DSN, "?")], Source: old.DSN, Target: target.DSN,
+		SourceFromTarget: old.Internal, TargetFromSource: target.Internal, Schemas: []string{"public"}})
+	if err != nil {
+		b.Fatal(err)
+	}
+	b.Cleanup(func() {
+		if err := m.Finish(context.Background(), Source); err != nil {
+			b.Errorf("cleanup: %v", err)
+		}
+		m.Close()
+	})
+	for b.Loop() {
+		start := time.Now()
+		if err := m.StartCopy(ctx); err != nil {
+			b.Fatal(err)
+		}
+		for st := (Status{}); !st.CopyDone; time.Sleep(50 * time.Millisecond) {
+			if st, err = m.Status(ctx, Target); err != nil {
+				b.Fatal(err)
+			}
+		}
+		b.ReportMetric(n/time.Since(start).Seconds(), "copied-rows/s")
+		start = time.Now()
+		res, err := m.Verify(ctx)
+		if err != nil || res.Rows != n || res.Differences != 0 {
+			b.Fatalf("%+v, %v", res, err)
+		}
+		b.ReportMetric(n/time.Since(start).Seconds(), "compared-rows/s")
+	}
+}
+
+// Creating a slot waits for every transaction on its server. If Ferry had one
+// open on the other server meanwhile, two moves in opposite directions could
+// wait for each other for ever, and neither server would notice.
+func TestWaitingForASlotBlocksNobody(t *testing.T) {
+	p := setup(t)
+	c, err := pgxpool.New(ctx, p.old.DSN)
+	must(t, err)
+	defer c.Close()
+	tx, err := c.Begin(ctx)
+	must(t, err)
+	defer func() { _ = tx.Rollback(ctx) }()
+	_, err = tx.Exec(ctx, `SELECT pg_current_xact_id()`) // somebody else's long transaction
+	must(t, err)
+
+	done := make(chan error, 1)
+	go func() { done <- p.StartCopy(ctx) }()
+	for end := time.Now().Add(20 * time.Second); p.old.Value(t, `SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND wait_event='transactionid'`) == "0"; time.Sleep(20 * time.Millisecond) {
+		if time.Now().After(end) {
+			t.Fatal("nothing waits, so this proves nothing")
+		}
+	}
+	if n := p.new.Value(t, `SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND backend_xid IS NOT NULL AND pid<>pg_backend_pid()`); n != "0" {
+		t.Errorf("%s transactions are open on the new server while waiting for the old one", n)
+	}
+	must(t, tx.Commit(ctx))
+	must(t, <-done)
+	p.copied(t)
 }
