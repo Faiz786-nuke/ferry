@@ -107,6 +107,66 @@ func TestDescribe(t *testing.T) {
 	}
 }
 
+// Whoever looks at a requested switch learns who has to act, and only people
+// who can operate the project see the addresses of others.
+func TestApprovalMessage(t *testing.T) {
+	e := setup(t, nil)
+	m := e.migration()
+	change := func(apply func(*migration.Migration)) {
+		t.Helper()
+		if _, err := e.st.Mutate(ctx, store.Change{ID: m.ID, Actor: "t", Action: "t", Apply: func(x *migration.Migration) error { apply(x); return nil }}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	member := func(email string, r auth.Role) {
+		t.Helper()
+		if err := e.st.SetMember(ctx, e.project.ID, email, r, "t"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sees := func(who string, r auth.Role, want string, not ...string) {
+		t.Helper()
+		code, body := e.req("GET", "/p/"+e.project.ID+"/m/"+m.ID, e.token(r, who), "")
+		_, note, ok := strings.Cut(body, `<div id="approval" data-live>`)
+		if note, _, _ = strings.Cut(note, `<div class="crossing">`); code != 200 || !ok {
+			t.Fatal(code, body)
+		}
+		if want == "" && strings.Contains(note, "requested the database switch") || !strings.Contains(note, want) {
+			t.Errorf("%s %s: want %q in %s", r, who, want, note)
+		}
+		for _, n := range not {
+			if strings.Contains(note, n) {
+				t.Errorf("%s %s: %q in %s", r, who, n, note)
+			}
+		}
+	}
+	const boss, robin = "admin@example.com", "robin@example.com"
+	for _, ph := range []migration.Phase{migration.ShadowPhase, migration.CanaryPhase, migration.Replicating, migration.Verifying, migration.Ready} {
+		change(func(x *migration.Migration) { x.Phase = ph })
+	}
+	sees(boss, auth.Admin, "") // nobody has requested it yet
+	change(func(x *migration.Migration) { x.RequestedBy = boss })
+	sees(boss, auth.Admin, "Add someone</a>", boss)
+	sees(boss, auth.Approver, "Ask a project admin", "/people")
+
+	member("olga@example.com", auth.Operator)
+	member(robin, auth.Approver)
+	sees(boss, auth.Admin, "You requested the database switch", "olga@", "Nobody else")
+	sees(boss, auth.Admin, "<li>"+robin+"</li>")
+	sees(robin, auth.Approver, boss+" requested the database switch, and you can approve it", "Someone else")
+	sees("olga@example.com", auth.Operator, "<li>"+robin+"</li>", "you can approve", "<li>"+boss)
+	sees("vic@example.com", auth.Viewer, "An approver or admin has to approve it", robin, "Nobody else")
+
+	for _, n := range []string{"s1", "s2", "s3"} {
+		member(n+"@example.com", auth.Approver)
+	}
+	sees(boss, auth.Admin, "<li>and 1 more</li>", "s3@")
+	change(func(x *migration.Migration) { x.Paused = true })
+	sees(boss, auth.Admin, "")
+	change(func(x *migration.Migration) { x.Paused, x.Phase = false, migration.Cutover })
+	sees(boss, auth.Admin, "")
+}
+
 func TestPeoplePage(t *testing.T) {
 	e := setup(t, nil)
 	path := "/p/" + e.project.ID + "/people"

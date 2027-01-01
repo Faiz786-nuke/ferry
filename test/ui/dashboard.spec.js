@@ -22,6 +22,7 @@ const pages = {
   canary: async (page) => { await signIn(page); await open(page, "orders-to-go"); },
   blocked: async (page) => { await signIn(page); await open(page, "blocked-move"); },
   ready: async (page) => { await signIn(page); await open(page, "ready-move"); },
+  asked: async (page) => { await signIn(page); await open(page, "asked-move"); },
   observing: async (page) => { await signIn(page); await open(page, "moved"); },
   why: async (page) => { await signIn(page); await open(page, "went-back"); await page.getByRole("link", { name: "Decisions", exact: true }).click(); },
   "why-what-if": async (page) => { await pages.why(page); await page.getByLabel("Rise in failures that matters").fill("5"); await page.getByRole("button", { name: "Try these limits" }).click(); },
@@ -305,6 +306,20 @@ test("the overview says what the next step waits for", async ({ page }) => {
   await expect(page.locator("#needs")).toContainText("Time at this share");
   await page.locator(".sidebar").getByRole("link", { name: /^ready-move/ }).click();
   await expect(page.locator("#needs")).toContainText("Someone else approves it");
+});
+
+test("a requested switch says who has to act", async ({ page }) => {
+  await pages.asked(page);
+  const note = page.locator("#approval");
+  await expect(note).toContainText("You requested the database switch. Someone else has to approve it.");
+  await expect(note.getByRole("listitem")).toHaveText(["robin@example.com"]);
+  await expect(page.locator("#actions")).not.toContainText("Approve the database switch");
+  await page.getByRole("link", { name: "Performance", exact: true }).click();
+  await expect(note).toContainText("Someone else has to approve it");
+  await pages.ready(page);
+  await expect(note).toContainText("sam@example.com requested the database switch, and you can approve it.");
+  await pages.canary(page);
+  await expect(note).toBeEmpty();
 });
 
 test("differences are grouped by route and never show a value", async ({ page }) => {
