@@ -124,10 +124,36 @@ type attempt struct {
 	// capture keeps a copy of the body for a comparison.
 	capture *captured
 
+	// leave tells the gate that a switch needn't wait for this request.
+	leave func()
+
 	connected atomic.Bool
 	failed    bool
 	reason    string
 	status    int
+	start     time.Time
+	// answered is how long a stream took to begin. Its length says nothing
+	// about the speed of a service. Zero for everything else.
+	answered time.Duration
+}
+
+// took is the response time that counts for health and performance.
+func (a *attempt) took() time.Duration {
+	if a.answered > 0 {
+		return a.answered
+	}
+	return time.Since(a.start)
+}
+
+// streams reports whether an answer arrives bit by bit with no known end, so
+// that waiting for all of it would keep it from the user.
+func streams(res *http.Response) bool {
+	kind, _, _ := strings.Cut(res.Header.Get("Content-Type"), ";")
+	switch strings.ToLower(strings.TrimSpace(kind)) {
+	case "text/event-stream", "application/x-ndjson", "application/jsonl", "multipart/x-mixed-replace":
+		return true
+	}
+	return strings.EqualFold(res.Header.Get("X-Accel-Buffering"), "no") // what services already tell nginx
 }
 
 type captured struct {
@@ -170,6 +196,16 @@ func (p *Proxy) inspect(res *http.Response) error {
 	if a.mayRetry && res.StatusCode >= 500 {
 		a.reason = "status"
 		return errRetry
+	}
+	if streams(res) {
+		a.answered = max(time.Since(a.start), 1)
+		if a.capture != nil {
+			a.capture.overflow = true // there is no whole answer to compare
+		}
+		if a.leave != nil {
+			a.leave()
+		}
+		return nil
 	}
 	if a.buffer && res.ContentLength <= maxBuffer && res.StatusCode != http.StatusSwitchingProtocols {
 		head, err := io.ReadAll(io.LimitReader(res.Body, maxBuffer+1))
@@ -226,6 +262,7 @@ func (p *Proxy) writeFailure(w http.ResponseWriter, r *http.Request, err error) 
 }
 
 func (p *Proxy) try(w http.ResponseWriter, r *http.Request, a *attempt) {
+	a.start = time.Now()
 	ctx := context.WithValue(r.Context(), attemptKey{}, a)
 	ctx = httptrace.WithClientTrace(ctx, &httptrace.ClientTrace{
 		// The transport asks for another connection only when it knows that the
@@ -272,14 +309,14 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		p.held.Observe(waited.Seconds())
 	}
 	rec := &httpx.Recorder{ResponseWriter: w}
-	service := p.serve(rec, r, cfg)
+	service := p.serve(rec, r, cfg, done)
 	took := time.Since(start)
 	p.seconds.WithLabelValues(service, strconv.Itoa(rec.Status)).Observe(took.Seconds())
 	p.Log.Info("request", "request_id", httpx.RequestID(r.Context()), "method", r.Method, "path", r.URL.Path,
 		"status", rec.Status, "service", service, "bytes", rec.Bytes, "ms", took.Milliseconds())
 }
 
-func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config) string {
+func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config, done func()) string {
 	legacy, errL := url.Parse(cfg.LegacyURL)
 	candidate, errC := url.Parse(cfg.CandidateURL)
 	if errL != nil || errC != nil {
@@ -291,6 +328,12 @@ func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config) s
 	if route == nil {
 		route = &migration.Route{}
 	}
+	// An open stream would keep a database switch waiting for ever. On a route
+	// that only reads, it can go on: it writes nothing that could get lost.
+	var leave func()
+	if route.ReadOnly {
+		leave = done
+	}
 	if p.Record != nil {
 		body, ok := bufferBody(r)
 		if ok {
@@ -299,7 +342,7 @@ func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config) s
 	}
 
 	if stays { // no comparison, and no effect on the health of the move
-		a := &attempt{target: legacy}
+		a := &attempt{target: legacy, leave: leave}
 		p.try(w, r, a)
 		if a.failed && w.Status == 0 {
 			p.writeFailure(w, r, errors.New(a.reason))
@@ -307,7 +350,7 @@ func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config) s
 		return "old"
 	}
 	if !p.useCandidate(r, cfg) {
-		a := &attempt{target: legacy}
+		a := &attempt{target: legacy, leave: leave}
 		if cfg.ShadowPercent > 0 && route.ReadOnly && r.Method == http.MethodGet && rand.IntN(100) < cfg.ShadowPercent { //nolint:gosec // sampling, not a secret
 			a.capture = &captured{}
 		}
@@ -319,7 +362,7 @@ func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config) s
 		return "old"
 	}
 
-	a := &attempt{target: candidate}
+	a := &attempt{target: candidate, leave: leave}
 	if cfg.Fallback {
 		a.mayRetry = route.ReadOnly
 		a.buffer = route.ReadOnly
@@ -327,12 +370,11 @@ func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config) s
 			_, a.mayRetry = bufferBody(r)
 		}
 	}
-	start := time.Now()
 	p.try(w, r, a)
 	gone := r.Context().Err() != nil
 	if !gone { // a user who hangs up says nothing about the service
 		ok := !a.failed && a.status < 500
-		if p.stats.record(cfg, route, true, ok, time.Since(start)) {
+		if p.stats.record(cfg, route, true, ok, a.took()) {
 			p.breaker.Set(1)
 			p.Log.Error("breaker opened: this proxy stopped using the new service", "version", cfg.Version)
 			p.gate.poke()
@@ -351,19 +393,18 @@ func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config) s
 	if r.GetBody != nil {
 		r.Body, _ = r.GetBody()
 	}
-	p.finish(w, r, cfg, route, &attempt{target: legacy}, false)
+	p.finish(w, r, cfg, route, &attempt{target: legacy, leave: leave}, false)
 	return "old_after_retry"
 }
 
 // finish makes the last try. Its failure is the user's answer.
 func (p *Proxy) finish(w *httpx.Recorder, r *http.Request, cfg *routing.Config, route *migration.Route, a *attempt, candidate bool) {
-	start := time.Now()
 	p.try(w, r, a)
 	if a.failed && w.Status == 0 {
 		p.writeFailure(w, r, errors.New(a.reason))
 	}
 	if r.Context().Err() == nil {
-		p.stats.record(cfg, route, candidate, !a.failed && a.status < 500, time.Since(start))
+		p.stats.record(cfg, route, candidate, !a.failed && a.status < 500, a.took())
 	}
 }
 
