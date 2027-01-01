@@ -94,6 +94,22 @@ Then **keep the old service running, also after finalising.** The database can't
 while any route stays, because the two services would use different databases. Update every
 proxy before you use these settings: an older proxy ignores them.
 
+## <a id="open"></a>The switch is undone because requests don't finish
+
+"not every proxy confirmed in time" means that a proxy still had running requests. Nothing
+was lost: the old database is in use and you can request the switch again.
+
+- **Live streams** (Server-Sent Events, NDJSON, or any answer with the header
+  `X-Accel-Buffering: no`) don't count if their route is marked `read_only`. They stay
+  connected to the old service, so clients should reconnect before you stop it.
+- **WebSockets, long uploads and other streams** do count, because they may write. Close
+  them on the old service for the moment of the switch, or send that path past Ferry if it
+  doesn't touch the database.
+
+If starting replication fails because "a transaction that is still open" is in the way, look
+for it in `pg_stat_activity` on that server. It can belong to any database there. Ferry tries
+again by itself.
+
 ## <a id="rollback"></a>Going back
 
 Choose **Roll back** on the migration, or:
@@ -136,6 +152,8 @@ ferry why MIGRATION_ID -max-errors 2
 - Ferry learns what is normal from the old service during the earlier steps. If the old
   service had an outage in this step, choose **Restart this step**, so that the outage
   doesn't count as normal.
+- Once nobody uses the old service, `max_latency_ratio` compares with what was normal for it
+  before, and the new one has to be too slow in three health windows in a row.
 - Decisions are deleted 90 days after a migration ends.
 
 ## <a id="proxies"></a>Proxies not running or not reporting

@@ -75,6 +75,10 @@ The dashboard follows [DESIGN.md](DESIGN.md).
   before any user is involved.
 - It moves PostgreSQL databases only. Every table needs a primary key, and the
   schema must not change during the data move.
+- **Connections that stay open can prevent the database switch.** The switch waits for
+  running requests, because they may still write. Live streams on routes marked
+  `read_only` don't count. For WebSockets, uploads that take long and streams on other
+  routes, see [the runbook](docs/runbooks/operations.md#open).
 - It handles HTTP. Scheduled jobs and queue consumers have to be moved by hand; see
   [the runbook](docs/runbooks/operations.md#jobs).
 
