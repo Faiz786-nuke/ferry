@@ -55,7 +55,7 @@ FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /service /service
 USER 65532:65532
 CMD ["/service"]
-`), []byte("testdata\n*_test.go\n*.md\nmigration.json\n.git\n.env*\n")
+`), []byte("testdata\n*_test.go\n*.md\nmigration.json\ncode.json\n.git\n.env*\n")
 }
 
 func allowed() (out []string) {

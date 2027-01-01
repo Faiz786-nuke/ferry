@@ -17,5 +17,7 @@ Ferry carries user traffic and holds credentials for two production databases.
 | Traffic is read on the network | TLS in the proxy (`FERRY_TLS_CERT_PATH`) or in front of it | Traffic inside the cluster is plain HTTP unless you add a service mesh |
 | The converter runs code it doesn't trust | Containers without internet, host folders or privileges, and limits on memory and processes. Dependencies are downloaded before that code is there | Containers share the computer's kernel: for hostile code, use a separate machine |
 | Recorded requests hold personal data | `ferry convert` never prints their values and stores them readable only by you | An assistant with a shell could read the files |
+| Kept requests hold personal data | The proxy sends the route and never the path, a header or a body, and the control plane refuses routes that the migration doesn't have | Names of fields that differ |
+| The Code tab shows source code to people who shouldn't read it | Only members of the project, and only if an operator saved it. Lines that may hold a secret are left out | The secret scanner can miss one |
 
 Not covered: an attacker who already controls the cluster or either database.

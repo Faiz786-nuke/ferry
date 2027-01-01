@@ -34,6 +34,10 @@ const usage = `Usage: ferry <command> [options]
   why ID [-json]                    explain what Ferry decided. Try other limits with
                                     -max-errors PERCENT, -max-slower TIMES, -ignore-below MS
   differences ID [-json]            say where the answers of both services differ
+  requests ID [-json]               list requests worth a look: failed, repeated, slow and so on
+  trace ID REQUEST [-json]          follow one request by the X-Request-Id of its answer
+  code ID FILE                      show the code of both services side by side in the
+                                    dashboard. FILE is the code.json of ferry convert
   report ID [-json]                 compare performance before and after, as Markdown
   do ID ACTION [-reason TEXT]       start, pause, resume, restart_step, request_cutover,
                                     approve_cutover, rollback or finalise
@@ -168,6 +172,51 @@ func run(ctx context.Context, args []string) error {
 		}
 		fmt.Print(d.Text())
 		return nil
+	case "requests":
+		if err := need(1); err != nil {
+			return err
+		}
+		var rs httpapi.Requests
+		if err := c.call(ctx, "GET", "/"+pos[0]+"/requests", nil, &rs); err != nil {
+			return err
+		}
+		if *asJSON {
+			e := json.NewEncoder(os.Stdout)
+			e.SetIndent("", "  ")
+			return e.Encode(rs)
+		}
+		for _, r := range rs.Requests {
+			fmt.Printf("%s  %-26s  %-8s  %3d  %8.2f ms  %s\n", r.At.Local().Format(time.DateTime), r.ID, r.Kept, r.Status, float64(r.Took)/1e3, r.Name())
+		}
+		return nil
+	case "trace":
+		if err := need(2); err != nil {
+			return err
+		}
+		var t httpapi.Trail
+		if err := c.call(ctx, "GET", "/"+pos[0]+"/requests/"+url.PathEscape(pos[1]), nil, &t); err != nil {
+			return err
+		}
+		if *asJSON {
+			e := json.NewEncoder(os.Stdout)
+			e.SetIndent("", "  ")
+			return e.Encode(t)
+		}
+		fmt.Print(t.Text())
+		return nil
+	case "code":
+		if err := need(2); err != nil {
+			return err
+		}
+		b, err := os.ReadFile(pos[1])
+		if err != nil {
+			return err
+		}
+		if err := c.call(ctx, "PUT", "/"+pos[0]+"/code", json.RawMessage(b), nil); err != nil {
+			return err
+		}
+		fmt.Println("Saved. Open the migration in the dashboard and choose Code.")
+		return nil
 	case "report":
 		if err := need(1); err != nil {
 			return err
@@ -292,7 +341,9 @@ func (c *client) call(ctx context.Context, method, path string, in, out any) err
 	if err != nil {
 		return err
 	}
-	if res.StatusCode/100 == 2 {
+	if res.StatusCode/100 == 2 && out == nil {
+		return nil
+	} else if res.StatusCode/100 == 2 {
 		return json.Unmarshal(b, out)
 	}
 	var p struct {

@@ -30,6 +30,11 @@ const pages = {
   "performance-empty": async (page) => { await signIn(page); await open(page, "draft-move"); await page.getByRole("link", { name: "Performance", exact: true }).click(); },
   differences: async (page) => { await signIn(page); await open(page, "blocked-move"); await page.getByRole("link", { name: "Differences", exact: true }).click(); },
   "differences-empty": async (page) => { await signIn(page); await open(page, "draft-move"); await page.getByRole("link", { name: "Differences", exact: true }).click(); },
+  requests: async (page) => { await pages.canary(page); await page.getByRole("link", { name: "Requests", exact: true }).click(); await expect(page.getByRole("heading", { name: "What Ferry keeps" })).toBeVisible(); },
+  "requests-empty": async (page) => { await signIn(page); await open(page, "draft-move"); await page.getByRole("link", { name: "Requests", exact: true }).click(); },
+  request: async (page) => { await pages.requests(page); await page.getByRole("link", { name: "GET /orders/{id}", exact: true }).first().click(); await expect(page.getByRole("heading", { name: "Why it went there" })).toBeVisible(); },
+  code: async (page) => { await pages.canary(page); await page.getByRole("link", { name: "Code", exact: true }).click(); await expect(page.getByRole("heading", { name: "The two codebases" })).toBeVisible(); },
+  "code-empty": async (page) => { await signIn(page); await open(page, "draft-move"); await page.getByRole("link", { name: "Code", exact: true }).click(); },
   activity: async (page) => { await signIn(page); await open(page); await page.getByRole("link", { name: "Activity", exact: true }).click(); },
   people: async (page) => { await signIn(page); await open(page); await page.getByRole("link", { name: "People and tokens" }).click(); },
   "not-found": async (page) => { await signIn(page); await page.goto("/nothing-here"); },
@@ -329,6 +334,31 @@ test("differences are grouped by route and never show a value", async ({ page })
   await expect(table.getByRole("row")).toHaveCount(4);
   await expect(table.getByRole("row", { name: /items\.\*\.price differs/ })).toContainText("41");
   await expect(page.locator("#answers")).toContainText("3,100 compared, all match");
+});
+
+test("a request can be found by the ID of its trace and followed to its cause", async ({ browser }) => {
+  const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  await pages.requests(page);
+  await page.getByRole("link", { name: /^Problems/ }).click();
+  await expect(page.locator("#requests tbody tr")).toHaveCount(3);
+  await page.getByLabel("Request ID or trace ID").fill("00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01");
+  await page.getByRole("button", { name: "Find" }).click();
+  await expect(page.getByRole("heading", { name: "The new service failed, and the user got the old one's answer" })).toBeVisible();
+  await expect(page.locator(".way li")).toHaveCount(2);
+  await expect(page.locator(".chain")).toContainText("ferry-worker");
+  await page.goto(page.url().replace(/[^/]+$/, "not-a-kept-one"));
+  await expect(page.getByRole("main")).toContainText("The log of ferry-proxy has a line for every request");
+});
+
+test("the code of both services is next to each other", async ({ page }) => {
+  await pages.code(page);
+  const route = page.locator(".route-code[open]");
+  await expect(route).toHaveCount(1);
+  const [old, now] = await route.locator(".sides > div").all();
+  await expect(old.locator("figcaption").first()).toContainText(".js");
+  await expect(now.locator("figcaption").first()).toContainText(".go");
+  expect((await now.boundingBox()).x).toBeGreaterThan((await old.boundingBox()).x + 100);
+  expect((await now.boundingBox()).y).toBe((await old.boundingBox()).y);
 });
 
 test("people and tokens can be managed without JavaScript", async ({ browser }) => {

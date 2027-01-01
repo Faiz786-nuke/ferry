@@ -62,6 +62,28 @@ ferry differences MIGRATION_ID
 Proxies and the control plane can be updated in any order. The list stays empty until both
 are new.
 
+## <a id="trace"></a>Following one request
+
+Every answer has an `X-Request-Id` header. With it, or with a trace ID, open the **Requests**
+tab or run:
+
+```bash
+ferry trace MIGRATION_ID REQUEST_ID
+```
+
+It shows what each service did, why the request went there, and which change of the migration
+was the cause. `ferry requests MIGRATION_ID` lists those that Ferry kept: failed, answered by
+the old service instead, different, held during a switch, and the slowest of each second.
+
+- **Ferry didn't keep it?** Search the log of `ferry-proxy` for the ID. Every request has a line.
+- **To keep a certain request,** send it with a `traceparent` header that has the sampled flag.
+- **A change in the history** has an ID too. `ferry trace` and the logs of `ferry-control` and
+  `ferry-worker` find it.
+- **For traces in your own tool,** set `OTEL_EXPORTER_OTLP_ENDPOINT` on all three programs. The
+  trace IDs are the same as in Ferry. It makes each request a little slower.
+
+Ferry stores the route and never the path, a header or a body. It deletes requests after 7 days.
+
 ## <a id="performance"></a>Performance before and after
 
 Ferry measures the old service from the first request through a proxy, so let a

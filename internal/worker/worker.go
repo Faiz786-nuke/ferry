@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"ferry/internal/cutover"
+	"ferry/internal/httpx"
 	"ferry/internal/migration"
 	"ferry/internal/pgmove"
 	"ferry/internal/secrets"
@@ -19,6 +20,10 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/prometheus/client_golang/prometheus"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/trace"
 )
 
 const (
@@ -38,6 +43,8 @@ const (
 	copyStart    = 2 * time.Minute
 	reverseStart = 20 * time.Second
 )
+
+var tracer = otel.Tracer("ferry/worker")
 
 // Worker runs migrations.
 type Worker struct {
@@ -82,7 +89,7 @@ func (w *Worker) Run(ctx context.Context) {
 	for {
 		ms, err := w.Store.ActiveMigrations(ctx)
 		if err != nil && ctx.Err() == nil {
-			w.Log.Error("can't list migrations", "err", err)
+			w.Log.ErrorContext(ctx, "can't list migrations", "err", err)
 		}
 		if err == nil {
 			w.beat.SetToCurrentTime()
@@ -103,7 +110,7 @@ func (w *Worker) Run(ctx context.Context) {
 		if time.Since(prune) > time.Minute {
 			prune = time.Now()
 			if err := w.Store.PruneSamples(ctx); err != nil && ctx.Err() == nil {
-				w.Log.Warn("can't remove old samples", "err", err)
+				w.Log.WarnContext(ctx, "can't remove old samples", "err", err)
 			}
 		}
 		select {
@@ -119,7 +126,7 @@ func (w *Worker) own(ctx context.Context, id string) {
 	lease, err := w.Store.AcquireLease(ctx, id, w.ID, leaseTTL)
 	if err != nil {
 		if !errors.Is(err, store.ErrLeaseLost) && ctx.Err() == nil {
-			w.Log.Error("can't take the lease", "migration", id, "err", err)
+			w.Log.ErrorContext(ctx, "can't take the lease", "migration", id, "err", err)
 		}
 		return
 	}
@@ -155,6 +162,7 @@ func (w *Worker) own(ctx context.Context, id string) {
 		}
 	}()
 	for ctx.Err() == nil {
+		ctx := httpx.WithNewID(ctx) // ties the log lines of a step to what it changed
 		more, err := j.step(ctx)
 		switch {
 		case errors.Is(err, store.ErrLeaseLost):
@@ -162,7 +170,7 @@ func (w *Worker) own(ctx context.Context, id string) {
 		case errors.Is(err, store.ErrConflict): // a person changed it first
 		case err != nil && ctx.Err() == nil:
 			w.errs.WithLabelValues(id).Inc()
-			j.log.Error("step failed", "err", err, "retry_in", j.backoff.String())
+			j.log.ErrorContext(ctx, "step failed", "err", err, "retry_in", j.backoff.String())
 			j.backoff = min(j.backoff*2, time.Minute)
 		case err == nil:
 			j.backoff = stepEvery
@@ -232,7 +240,7 @@ func (j *job) step(ctx context.Context) (more bool, err error) {
 	_, err = j.w.Store.Mutate(ctx, store.Change{ID: j.id, Version: m.Version, Actor: actor, Action: "auto." + string(d.To), Lease: j.lease,
 		Guard: store.MomentGuard(m.ID, moment), Apply: func(m *migration.Migration) error { m.Advance(d, obs); return nil }})
 	if err == nil {
-		j.log.Info("moved", "from", m.Phase, "to", d.To, "step", d.Step, "reason", d.Reason)
+		j.log.InfoContext(ctx, "moved", "from", m.Phase, "to", d.To, "step", d.Step, "reason", d.Reason)
 	}
 	return true, err
 }
@@ -279,7 +287,7 @@ func (w *Worker) rescue(ctx context.Context) {
 	for ctx.Err() == nil {
 		ms, err := w.Store.MissedSwitches(ctx)
 		if err != nil && ctx.Err() == nil {
-			w.Log.Warn("can't look for unfinished switches", "err", err)
+			w.Log.WarnContext(ctx, "can't look for unfinished switches", "err", err)
 		}
 		handled := done
 		done = map[string]bool{}
@@ -294,11 +302,11 @@ func (w *Worker) rescue(ctx context.Context) {
 			}
 			if err := w.unblock(ctx, m, from); err != nil {
 				w.errs.WithLabelValues(m.ID).Inc()
-				w.Log.Error("can't make the database writable after an unfinished switch", "migration", m.ID, "err", err)
+				w.Log.ErrorContext(ctx, "can't make the database writable after an unfinished switch", "migration", m.ID, "err", err)
 				continue
 			}
 			done[m.Hold.ID] = true
-			w.Log.Info("made the database writable after an unfinished switch", "migration", m.ID, "database", from.String())
+			w.Log.InfoContext(ctx, "made the database writable after an unfinished switch", "migration", m.ID, "database", from.String())
 		}
 		select {
 		case <-ctx.Done():
@@ -358,7 +366,7 @@ func (j *job) data(ctx context.Context, m migration.Migration) (handled bool, er
 			return false, err
 		}
 		if s.Errors > 0 && !s.CopyDone {
-			j.log.Warn("PostgreSQL reported replication errors; see the new database's log", "errors", s.Errors)
+			j.log.WarnContext(ctx, "PostgreSQL reported replication errors; see the new database's log", "errors", s.Errors)
 		}
 		st.CopyDone, st.LagBytes = s.CopyDone, s.LagBytes
 		j.w.lag.WithLabelValues(j.id).Set(float64(s.LagBytes))
@@ -369,7 +377,7 @@ func (j *job) data(ctx context.Context, m migration.Migration) (handled bool, er
 		if changed, err := j.mover.At(m.Version).Restore(ctx); err != nil {
 			return false, err
 		} else if changed {
-			j.log.Warn("finished undoing an earlier switch")
+			j.log.WarnContext(ctx, "finished undoing an earlier switch")
 		}
 		s, err := j.mover.Status(ctx, pgmove.Target)
 		if err != nil {
@@ -408,13 +416,13 @@ func (j *job) data(ctx context.Context, m migration.Migration) (handled bool, er
 		}
 		if st.Cleaned == "" {
 			if err := j.mover.At(m.Version).AfterSwitch(ctx); err != nil {
-				j.log.Warn("cleanup after the switch will be repeated", "err", err)
+				j.log.WarnContext(ctx, "cleanup after the switch will be repeated", "err", err)
 			} else {
 				st.Cleaned = "switched"
 			}
 		}
 		if s, err := j.mover.Status(ctx, pgmove.Source); err != nil {
-			j.log.Error("changes aren't reaching the old database, so a rollback isn't possible", "err", err)
+			j.log.ErrorContext(ctx, "changes aren't reaching the old database, so a rollback isn't possible", "err", err)
 		} else {
 			st.LagBytes = s.LagBytes
 			j.w.lag.WithLabelValues(j.id).Set(float64(s.LagBytes))
@@ -447,7 +455,7 @@ func (j *job) preflight(ctx context.Context, st *store.DataStatus, save func() e
 	defer cancel()
 	problems, err := j.mover.Preflight(pctx)
 	if err != nil {
-		j.log.Warn("database checks failed", "err", err)
+		j.log.WarnContext(ctx, "database checks failed", "err", err)
 		problems = []string{"Ferry can't reach a database. The worker's log has the details."}
 	}
 	st.PreflightOK, st.Problems = len(problems) == 0, problems
@@ -483,7 +491,7 @@ func (j *job) verify(ctx context.Context, st *store.DataStatus) error {
 		if first { // the switch can't happen until this has finished
 			var without []string
 			if without, err = j.mover.Analyze(ctx); len(without) > 0 {
-				j.log.Warn("no statistics for some tables, so queries may be slow after the switch; run ANALYZE as their owner", "tables", without)
+				j.log.WarnContext(ctx, "no statistics for some tables, so queries may be slow after the switch; run ANALYZE as their owner", "tables", without)
 			}
 		}
 		var res pgmove.Result
@@ -501,7 +509,7 @@ func (j *job) verify(ctx context.Context, st *store.DataStatus) error {
 		}
 		now := time.Now()
 		j.verified = &store.DataStatus{VerifiedAt: &now, RowsChecked: res.Rows, Differences: res.Differences, Examples: res.Examples}
-		j.log.Info("rows compared", "rows", res.Rows, "differences", res.Differences, "took", time.Since(start).String())
+		j.log.InfoContext(ctx, "rows compared", "rows", res.Rows, "differences", res.Differences, "took", time.Since(start).String())
 	})
 	return nil
 }
@@ -569,10 +577,16 @@ func (j *job) rollback(ctx context.Context, m migration.Migration) error {
 func (j *job) runSwitch(ctx context.Context, m migration.Migration, from pgmove.Side) error {
 	start := time.Now()
 	// Shutting down must not interrupt a switch, which takes at most 3 seconds.
-	err := cutover.Run(context.WithoutCancel(ctx), j.mover.At(m.Version), &control{j, from, m.Version}, rand.Text(), from, m.Spec.Data.HoldLimit.D())
+	id := rand.Text()
+	ctx, span := tracer.Start(ctx, "switch database", trace.WithAttributes(attribute.String("ferry.migration", j.id), attribute.String("ferry.switch", id), attribute.String("ferry.request_id", httpx.RequestID(ctx))))
+	err := cutover.Run(context.WithoutCancel(ctx), j.mover.At(m.Version), &control{j, from, m.Version}, id, from, m.Spec.Data.HoldLimit.D())
+	if err != nil {
+		span.SetStatus(codes.Error, "not switched")
+	}
+	span.End()
 	if err == nil {
 		j.w.hold.Observe(time.Since(start).Seconds())
-		j.log.Info("switched", "away_from", from.String(), "took", time.Since(start).String())
+		j.log.InfoContext(ctx, "switched", "switch", id, "away_from", from.String(), "took", time.Since(start).String())
 	}
 	return err
 }
@@ -689,6 +703,6 @@ func (c *control) Record(ctx context.Context, id, step string, took time.Duratio
 		s.Detail = err.Error()
 	}
 	if err := c.j.w.Store.SaveCutoverStep(ctx, c.j.id, s); err != nil {
-		c.j.log.Warn("step not recorded", "err", err)
+		c.j.log.WarnContext(ctx, "step not recorded", "err", err)
 	}
 }

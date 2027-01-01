@@ -21,6 +21,7 @@ cli() { t=$1; shift; dc exec -T -e FERRY_CONTROL_URL=http://127.0.0.1:8080 -e FE
 api() { curl -fsS -H "Authorization: Bearer $operator" -H "Content-Type: application/json" "$@"; }
 api -X PUT "http://localhost:8081/v1/projects/$DEMO_PROJECT/members" -d '{"email":"robin@example.com","role":"approver"}'
 DEMO_MIGRATION=$(api "http://localhost:8081/v1/projects/$DEMO_PROJECT/migrations" -d "{\"name\":\"orders-to-go\",\"spec\":$(cat demo/migration.json)}" | sed -E 's/^\{"id":"([^"]+)".*/\1/')
+api -X PUT "http://localhost:8081/v1/projects/$DEMO_PROJECT/migrations/$DEMO_MIGRATION/code" --data-binary @examples/orders-converted/code.json
 export DEMO_PROJECT DEMO_PROXY_TOKEN DEMO_MIGRATION
 dc up -d --wait proxy
 dc up -d load
@@ -47,5 +48,7 @@ echo
 echo "What users noticed:"
 dc logs --no-log-prefix --tail 2 load
 echo
+echo "One request, and why it went where it did:"
+cli "$operator" trace "$DEMO_MIGRATION" "$(cli "$operator" requests "$DEMO_MIGRATION" | sed -n '1s/^[^ ]* [^ ]*  \([^ ]*\).*/\1/p')"
 echo "Before and after:"
 cli "$operator" report "$DEMO_MIGRATION"

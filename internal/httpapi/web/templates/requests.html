@@ -1,0 +1,32 @@
+{{define "find-request"}}<form class="find" method="get" action="/p/{{.ProjectID}}/m/{{.ID}}/requests"><div class="search">{{template "icon" "search"}}<input name="id" type="search" required aria-label="Request ID or trace ID" placeholder="Request ID or trace ID" autocomplete="off" spellcheck="false" maxlength="100"></div><button class="button">Find</button></form>{{end}}
+
+{{define "requests"}}{{template "head" .}}{{$v := .Data}}{{$m := .Shell.Migration}}{{$base := printf "/p/%s/m/%s/requests" $m.ProjectID $m.ID}}
+<div class="layout"><div class="main">
+<section class="box" aria-labelledby="h-requests"><h2 class="sr" id="h-requests">Requests worth a look</h2>
+<div class="head tools"><nav class="choices" aria-label="Show" id="kinds" data-live>{{range $v.Kinds}}<a href="{{$base}}{{with .Key}}?show={{.}}{{end}}"{{if now $v.Show .Key}} aria-current="page"{{end}}>{{.Name}} <span class="counter">{{num .Count}}</span></a>{{end}}</nav>{{template "find-request" $m}}</div>
+<div id="requests" data-live>{{if $v.Rows}}<div class="scroll" tabindex="0" role="region" aria-label="Table of requests"><table class="requests"><thead><tr><th scope="col">Request</th><th scope="col">Why it is here</th><th scope="col">Answered by</th><th scope="col">Status</th><th scope="col">Time</th><th scope="col">When</th></tr></thead><tbody>
+{{range $v.Rows}}<tr><th scope="row"><a class="name" href="{{$base}}/{{.ID}}"><span class="method">{{.Method}}</span> <code>{{.Route}}</code></a><span class="small"><code>{{.ID}}</code></span></th>
+<td><span class="pill {{.Tone}}">{{.Name}}</span></td><td>{{if eq .Service "new"}}<i class="key new"></i>New{{else}}<i class="key old"></i>Old{{end}}</td><td>{{.Status}}</td><td>{{micros .Took}}</td><td><time datetime="{{iso .At}}">{{when .At}}</time></td></tr>{{end}}</tbody></table></div>
+{{else}}<div class="empty"><h3>{{if $v.Total}}None of this kind{{else}}No requests yet{{end}}</h3><p>{{if $v.Total}}Choose another kind above.{{else}}They appear here within a second or two after users send them.{{end}}</p></div>{{end}}</div></section></div>
+<div class="side single">
+<section aria-labelledby="h-kept"><h2 id="h-kept">What Ferry keeps</h2><ul class="points"><li>Requests that <strong>failed</strong>, that the old service had to <strong>save</strong>, or whose <strong>answers differ</strong>.</li><li>Requests that <strong>waited</strong> during a database switch.</li><li>Requests that the caller <strong>traces</strong>: those with a sampled <code>traceparent</code> header.</li><li>The <strong>slowest</strong> request of each second, for every proxy.</li></ul><p class="small">The newest 2,000 of each kind, for up to 7 days. Ferry stores the route and never the path, a header or a body, because those can be personal data.</p></section>
+<section aria-labelledby="h-id"><h2 id="h-id">Finding a request</h2><ul class="points"><li>Every answer has its ID in the <code>X-Request-Id</code> header. Ask the user for it, or look in the browser's network view.</li><li>Both services receive the same ID, so their logs can be searched for it too.</li><li>The log of <code>ferry-proxy</code> has a line for every request, also for those that aren't here.</li></ul></section></div></div>
+{{template "foot" .}}{{end}}
+
+{{define "trail"}}{{template "head" .}}{{$v := .Data}}{{$m := .Shell.Migration}}{{$base := printf "/p/%s/m/%s" $m.ProjectID $m.ID}}
+<p class="back"><a class="more-link" href="{{$base}}/requests">{{template "icon" "back"}}All requests</a></p>
+{{range $i, $r := $v.Requests}}<div class="layout trail"><div class="main">
+<section class="verdict {{.Tone}}" aria-label="Summary">{{template "mark" .Tone}}<div><h2>{{.Result}}</h2><p>{{.Explained}}</p></div></section>
+<section class="box" aria-labelledby="h-way-{{$i}}"><div class="head"><h2 id="h-way-{{$i}}">The way of this request</h2><span class="small">{{micros .Scale}} in all</span></div>
+<ol class="way">{{range .Bars}}<li{{if .Bad}} class="bad"{{end}}><div class="step"><p><strong>{{.What}}</strong>{{if .After}} <span class="small">after the user had the answer</span>{{end}}</p><p class="small">{{.Detail}}</p></div>
+<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="track" d="M0 5H100"/><path class="answer" d="M{{$r.Answer}} 0V10"/><rect class="{{with .Side}}{{.}}{{else}}wait{{end}}" x="{{.X}}" width="{{.Width}}" height="10"/></svg><span class="took">{{micros .Took}}</span></li>{{else}}<li><p>No service was asked.</p></li>{{end}}</ol>
+<p class="small body rules">The thin line marks when the user had the whole answer.</p></section>
+<section class="box" aria-labelledby="h-why-{{$i}}"><div class="head"><h2 id="h-why-{{$i}}">Why it went there</h2></div>
+<ol class="chain"><li><p><strong>The request</strong> matched <code>{{.Name}}</code>{{if eq .Why "share"}} and came from a user at position {{.Position}} of 100{{end}}.</p></li>
+<li><p><strong>The settings</strong> were version {{.Version}}: {{.Weight}}% of the users on the new service.</p></li>
+<li>{{with .Cause}}<p><strong>{{.Actor}}</strong> made that version (<time datetime="{{iso .At}}">{{when .At}} UTC</time>). {{.What}}</p>{{with $r.Traced.Cause.RequestID}}<p class="small">In the logs of Ferry as <code>{{.}}</code></p>{{end}}{{else}}<p>The change that made this version isn't in the history.</p>{{end}}</li>
+<li><p><strong>The evidence</strong> behind Ferry's own changes is under <a href="{{$base}}/decisions">Decisions</a>.</p></li></ol></section></div>
+<div class="side single"><section aria-labelledby="h-facts-{{$i}}"><h2 id="h-facts-{{$i}}">This request</h2><dl><div><dt>Status</dt><dd>{{.Status}}</dd></div><div><dt>Time for the user</dt><dd>{{micros .Took}}</dd></div><div><dt>Arrived</dt><dd>{{when .At}} UTC</dd></div></dl></section>
+<section aria-labelledby="h-logs-{{$i}}"><h2 id="h-logs-{{$i}}">Search the logs for</h2><p class="ids"><span class="small">Request ID, also in both services</span><code>{{.ID}}</code></p>{{with .TraceID}}<p class="ids"><span class="small">Trace ID, as in your tracing tool</span><code>{{.}}</code></p>{{end}}</section></div></div>{{end}}
+{{with $v.Changes}}<section class="box" aria-labelledby="h-changes"><div class="head"><h2 id="h-changes">What <code>{{$v.ID}}</code> changed</h2></div><div class="body">{{template "feed" .}}</div></section>{{end}}
+{{template "foot" .}}{{end}}

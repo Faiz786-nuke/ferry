@@ -54,6 +54,8 @@ type RouteProof struct {
 	// Unnoticed says which deliberate changes no request saw.
 	Unnoticed []string `json:"unnoticed,omitempty"`
 	Reasons   []string `json:"reasons,omitempty"`
+	// Code lists lines of the new service that the requests of the route ran.
+	Code []Lines `json:"code,omitempty"`
 }
 
 // Proven reports whether nothing speaks against the route.
@@ -431,6 +433,9 @@ func (s *State) countNoticed(pr *Proof, changes, todo []target.Change, reachedBy
 		}
 	}
 	for _, c := range changes {
+		for _, i := range reachedBy[c.ID] {
+			pr.ran(s.facts.Cases[i].Route, c.File, c.Line)
+		}
 		if at := fmt.Sprintf("%s:%d", c.File, c.Line); len(reachedBy[c.ID]) == 0 && !slices.Contains(pr.Unreached, at) {
 			pr.Unreached = append(pr.Unreached, at)
 		}

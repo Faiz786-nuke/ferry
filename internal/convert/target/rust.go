@@ -121,7 +121,7 @@ FROM gcr.io/distroless/cc-debian12:nonroot
 COPY --from=build /src/target/release/service /service
 USER 65532:65532
 CMD ["/service"]
-`), []byte("target\ntests\ntestdata\n*.md\nmigration.json\n.git\n.env*\n")
+`), []byte("target\ntests\ntestdata\n*.md\nmigration.json\ncode.json\n.git\n.env*\n")
 }
 
 // rustClean goes before every use of the shared folder for builds. Cargo looks

@@ -19,6 +19,7 @@ import (
 	"time"
 
 	"ferry/internal/auth"
+	"ferry/internal/codeview"
 	"ferry/internal/migration"
 	"ferry/internal/ops"
 	"ferry/internal/store"
@@ -72,10 +73,17 @@ var templates = template.Must(template.New("").Funcs(template.FuncMap{
 		}
 		return fmt.Sprintf("%.2f%%", s.ErrorRatio()*100)
 	},
-	"when":  func(t time.Time) string { return t.UTC().Format("2006-01-02 15:04:05") },
-	"span":  span,
-	"state": state,
-	"now":   func(tab, name string) bool { return tab == name },
+	"when":   func(t time.Time) string { return t.UTC().Format("2006-01-02 15:04:05") },
+	"span":   span,
+	"state":  state,
+	"now":    func(tab, name string) bool { return tab == name },
+	"micros": micros,
+	"numbered": func(p codeview.Part) (out []codeLine) {
+		for i, t := range p.Highlight() {
+			out = append(out, codeLine{p.From + i, t})
+		}
+		return out
+	},
 	"clock": func(t time.Time) string { return t.UTC().Format("15:04:05") },
 	"about": about,
 	"lower": func(s string) string { return strings.ToLower(strings.TrimPrefix(s, "About ")) },
@@ -282,7 +290,8 @@ type tabView struct{ Name, URL, Icon string }
 // Tabs lists the pages.
 func (s shell) Tabs() []tabView {
 	base := "/p/" + s.Migration.ProjectID + "/m/" + s.Migration.ID
-	return []tabView{{"Overview", base, "flow"}, {"Differences", base + "/differences", "diff"}, {"Performance", base + "/performance", "chart"}, {"Decisions", base + "/decisions", "shield"}}
+	return []tabView{{"Overview", base, "flow"}, {"Differences", base + "/differences", "diff"}, {"Performance", base + "/performance", "chart"},
+		{"Decisions", base + "/decisions", "shield"}, {"Requests", base + "/requests", "search"}, {"Code", base + "/code", "code"}}
 }
 
 func (s *Server) renderMigration(w http.ResponseWriter, r *http.Request, c *call, status int, name string, m migration.Migration, tab string, data any) error {

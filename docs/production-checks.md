@@ -15,8 +15,8 @@
 | 9 | Dependency scanning | govulncheck, npm audit, Trivy, Dependabot, and cargo-audit for Rust | `make vuln scan`, and `make convert` for Rust |
 | 10 | Database migrations | Versioned, reversible, safe to run at the same time | `TestMigrateIsRepeatableConcurrentAndReversible`, `TestUpgradeKeepsData` |
 | 11 | Deployment pipelines | GitHub Actions: test, scan, sign, approve, deploy | `make kind`; the release pipeline needs your repository |
-| 12 | Application monitoring | Prometheus metrics, OpenTelemetry traces, Grafana dashboard, alerts | `make alerts` |
-| 13 | Request logging | JSON logs with request IDs, without bodies or credentials | `TestLogsHaveRouteNotSecrets` |
+| 12 | Application monitoring | Prometheus metrics, OpenTelemetry traces, Grafana dashboard, alerts | `make alerts`, `TestRequestsWorthALookAreKept` |
+| 13 | Request logging | JSON logs with request and trace IDs, without bodies or credentials; any ID leads to its cause | `TestLogsHaveRouteNotSecrets`, `TestRequestsAPI` |
 | 14 | Performance testing | k6 at 1,000 requests per second and a report of response times before and after each move | `make perf` fails if Ferry adds 5 ms or more at p99 in three measurements in a row; `TestPerformanceReport` |
 | 15 | Accessibility | WCAG 2.2 AA rules, keyboard use, works without JavaScript | `make ui` (axe, light and dark) |
 | 16 | Mobile responsiveness | 360, 768, 1440 and 1920 px wide, 44 px touch targets | `make ui` |

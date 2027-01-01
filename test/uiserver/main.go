@@ -4,6 +4,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"math"
 	"math/rand/v2"
@@ -12,12 +13,14 @@ import (
 	"os"
 	"time"
 
+	"ferry/internal/codeview"
 	"ferry/internal/httpapi"
 	"ferry/internal/httpx"
 	"ferry/internal/migration"
 	"ferry/internal/oidctest"
 	"ferry/internal/perf"
 	"ferry/internal/store"
+	"ferry/internal/trail"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -270,6 +273,42 @@ func main() {
 	for i, s := range []string{"Hold new requests", "Wait for running requests", "Block writes to the old database", "Move traffic"} {
 		must(st.SaveCutoverStep(ctx, done.ID, store.CutoverStep{HoldID: "x", Step: s, OK: true, TookMS: int64(20 + 9*i)}))
 	}
+
+	b, err := os.ReadFile("../../examples/orders-converted/code.json")
+	must(err)
+	var code codeview.Comparison
+	must(json.Unmarshal(b, &code))
+	must(st.SaveCode(ctx, p.ID, canary.ID, code, "sam@example.com"))
+
+	request := func(n int, ago time.Duration, r trail.Record) trail.Record {
+		r.ID, r.At, r.Version = fmt.Sprintf("01kdv%021d", n), time.Now().Add(-ago), canary.Version
+		if r.Why == "" {
+			r.Why, r.Weight, r.Position = trail.Share, 25, 11
+			if r.Service == "old" {
+				r.Position = 62
+			}
+		}
+		return r
+	}
+	kept := trail.Message{ProxyID: "proxy-a", Sent: time.Now(), Requests: []trail.Record{
+		request(1, 40*time.Second, trail.Record{Method: "GET", Route: "/orders/{id}", Status: 200, Service: "old_after_retry", Kept: trail.Retried, Took: 41_200,
+			TraceID: "4bf92f3577b34da6a3ce929d0e0e4736", Tries: []trail.Try{{New: true, Start: 90, Took: 30_100, Status: 503, Failure: "status"}, {Start: 30_260, Took: 10_800, Status: 200}}}),
+		request(2, 75*time.Second, trail.Record{Method: "GET", Route: "/orders", Status: 200, Service: "old", Kept: trail.Differs, Took: 12_400,
+			Tries:    []trail.Try{{Start: 80, Took: 12_200, Status: 200}},
+			Compared: &trail.Comparison{Start: 12_600, Took: 5_300, Tries: 1, Differences: []string{"items.*.total differs"}}}),
+		request(3, 110*time.Second, trail.Record{Method: "POST", Route: "/orders", Status: 500, Service: "new", Kept: trail.Failed, Took: 9_100,
+			Tries: []trail.Try{{New: true, Start: 70, Took: 8_900, Status: 500, Failure: "status"}}}),
+		request(4, 4*time.Minute, trail.Record{Method: "GET", Route: "/orders/{id}", Status: 200, Service: "new", Kept: trail.Waited, Waited: 212_000, Took: 216_300,
+			Tries: []trail.Try{{New: true, Start: 212_100, Took: 4_000, Status: 200}}}),
+		request(5, 5*time.Minute, trail.Record{Method: "GET", Route: "/orders/{id}", Status: 200, Service: "new", Kept: trail.Asked, Took: 3_350,
+			TraceID: "0af7651916cd43dd8448eb211c80319c", Tries: []trail.Try{{New: true, Start: 60, Took: 3_200, Status: 200}}}),
+	}}
+	for i := range 20 {
+		took := int64(24_000 + 1_700*(i*7%11))
+		kept.Requests = append(kept.Requests, request(10+i, time.Duration(50+i*13)*time.Second, trail.Record{Method: "GET", Route: "/orders", Status: 200, Service: "old", Kept: trail.Slowest, Took: took,
+			Tries: []trail.Try{{Start: 80, Took: took - 200, Status: 200}}}))
+	}
+	must(st.SaveTrails(ctx, canary.ID, kept))
 
 	go func() {
 		for i := int64(0); ; i++ {

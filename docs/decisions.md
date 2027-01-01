@@ -108,6 +108,16 @@ the kind of difference. List positions become `*`, and so do keys that look like
 example an email address. That also makes the same problem in many answers one line. The
 cost: to see the values, somebody has to repeat a request from the proxy's log.
 
+**Keep the requests worth a look, not all.** Each proxy keeps failed, repeated, different, held
+and traced requests and the slowest of each second, at most 46 a second. Everything else is only
+in the log. So a busy service can't fill Ferry's database, and the cost is that an ordinary
+request has to be looked up in the log.
+
+**Time is spent where it was measured.** A profile showed most of the proxy's own time in hiding
+secrets in log lines, in reading addresses again for each request and in tracing that nobody had
+turned on. Without those, a request costs the proxy about 9 instead of 22 microseconds
+(`BenchmarkProxy`). Most of what is left is the extra network hop, which a proxy can't avoid.
+
 **The forecast can't disagree with the rules.** What a step waits for is worked out apart
 from the decision, so that it can list everything at once and not just the first reason. A
 test compares the two in 50,000 random situations.

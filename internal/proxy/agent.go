@@ -17,6 +17,7 @@ import (
 	"ferry/internal/perf"
 	"ferry/internal/routing"
 	"ferry/internal/store"
+	"ferry/internal/trail"
 )
 
 // Agent keeps a proxy in step with the control plane.
@@ -29,6 +30,7 @@ type Agent struct {
 	Client    *http.Client
 	seq       int64
 	unsent    []measurement
+	trails    []trail.Record
 	measured  time.Time // when the last measurement ended
 	version   int64
 }
@@ -58,6 +60,7 @@ func (a *Agent) Run(ctx context.Context) {
 			a.measure(bye, true) // first, because the last report removes this proxy
 			r := a.report()
 			r.Leaving = true
+			a.trail(bye)
 			_ = a.send(bye, "report", r)
 			return
 		case <-tick.C:
@@ -84,7 +87,27 @@ func (a *Agent) Run(ctx context.Context) {
 		}
 		if len(unsent) == 0 { // reports matter more
 			a.measure(ctx, false)
+			a.trail(ctx)
 		}
+	}
+}
+
+// trail sends the requests worth a look. Like measurements, they are for people
+// only, so old ones are dropped when they can't be delivered.
+func (a *Agent) trail(ctx context.Context) {
+	a.trails = append(a.trails, a.Proxy.trails.take()...)
+	a.trails = a.trails[max(0, len(a.trails)-5*trail.MaxMessage):]
+	for len(a.trails) > 0 {
+		n := min(len(a.trails), trail.MaxMessage)
+		sctx, cancel := context.WithTimeout(ctx, time.Second)
+		err := a.send(sctx, "requests", trail.Message{ProxyID: a.ProxyID, Sent: time.Now(), Requests: a.trails[:n]})
+		cancel()
+		if r := (*refused)(nil); err != nil && (!errors.As(err, &r) || r.status >= 500 || r.status == http.StatusTooManyRequests) {
+			return
+		} else if err != nil { // also a control plane from before this existed
+			a.Proxy.Log.Debug("requests not delivered", "err", err)
+		}
+		a.trails = a.trails[n:]
 	}
 }
 

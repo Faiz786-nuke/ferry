@@ -10,7 +10,12 @@ import (
 
 	"ferry/internal/migration"
 	"ferry/internal/pgmove"
+
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/codes"
 )
+
+var tracer = otel.Tracer("ferry/cutover")
 
 // Data is what the switch needs from the databases.
 type Data interface {
@@ -92,6 +97,7 @@ func Run(ctx context.Context, d Data, c Control, id string, from pgmove.Side, li
 	}()
 	for i, s := range steps {
 		t := time.Now()
+		_, span := tracer.Start(ctx, s.name)
 		err := s.run()
 		last := i == len(steps)-1
 		if last && err != nil {
@@ -103,6 +109,10 @@ func Run(ctx context.Context, d Data, c Control, id string, from pgmove.Side, li
 			}
 		}
 		took := time.Since(t)
+		if err != nil {
+			span.SetStatus(codes.Error, "")
+		}
+		span.End()
 		// Recorded at the end, so that bookkeeping doesn't lengthen the pause.
 		records = append(records, func() { c.Record(context.WithoutCancel(ctx), id, s.name, took, err) })
 		if err != nil {

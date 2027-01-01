@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"ferry/internal/auth"
+	"ferry/internal/trail"
 )
 
 func TestLogsNeverContainCredentials(t *testing.T) {
@@ -38,7 +39,7 @@ func FuzzRedact(f *testing.F) {
 		if got := Scrub(s); got != want {
 			t.Errorf("%q became %q, want %q", s, got, want)
 		}
-		if got, want := validRequestID(s), id.MatchString(s); got != want {
+		if got, want := trail.ValidID(s), id.MatchString(s); got != want {
 			t.Errorf("request ID %q: %v, want %v", s, got, want)
 		}
 	})

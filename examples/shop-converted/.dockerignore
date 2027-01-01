@@ -2,5 +2,6 @@ testdata
 *_test.go
 *.md
 migration.json
+code.json
 .git
 .env*

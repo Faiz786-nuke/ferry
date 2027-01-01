@@ -62,6 +62,14 @@ Three things keep this safe, and you can check each of them:
 - **The switch is modeled.** `make model` tries every order in which workers, proxies and
   databases can stop or be slow, and checks that no confirmed write is lost.
 
+**What happened to this one request?** Every answer carries its ID in `X-Request-Id`, and the
+same ID is in the logs of Ferry and of both services. The **Requests** tab, or `ferry trace`,
+shows each service that was asked and for how long, which settings sent it there, and who or
+which rule made those settings.
+
+**What changed in the code?** For a converted service, the **Code** tab shows the old and the new
+code of each route side by side, with the proof that they behave the same.
+
 **Was it worth it?** The Performance tab, or `ferry report`, compares response times,
 failures and every route before and after the move. You can download it as Markdown.
 

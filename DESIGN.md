@@ -27,6 +27,10 @@ colors:
   error-surface: "#FFEBE9"
   danger: "#CF222E"
   focus: "#0969DA"
+  code-keyword: "#CF222E"
+  code-text: "#0A3069"
+  code-number: "#0550AE"
+  code-call: "#6639BA"
   dark:
     primary: "#238636"
     primary-hover: "#1F7A32"
@@ -52,6 +56,10 @@ colors:
     error-surface: "#24171C"
     danger: "#B62324"
     focus: "#1F6FEB"
+    code-keyword: "#FF7B72"
+    code-text: "#A5D6FF"
+    code-number: "#79C0FF"
+    code-call: "#D2A8FF"
 typography:
   display:
     fontFamily: Mona Sans
@@ -219,6 +227,7 @@ look at those all day.
 - **Good, warn, error** are the state of something, always with an icon or a word. **Danger**
   fills only the state of a migration that went back, and the last click of a risky action.
 - **Muted** is for labels and times. Never for something a person has to act on.
+- **Code** colors are GitHub's too. They only appear inside code, and comments there are muted.
 - **Focus** is the focus ring, a ticked box, and the state of a migration on its way.
 
 `dark` holds the same roles for a dark screen. People can choose a theme in the account menu;
@@ -246,8 +255,9 @@ From 1700px the facts take two columns, so that the charts don't stretch. Below 
 move under the work. Below 1000px the navigation becomes a row above the page. Below 760px
 panels open as a sheet from the bottom, and tables keep only their most important columns.
 
-A migration has four tabs: Overview, Differences, Performance and Decisions. The title with
-the state and the actions is the same on all of them.
+A migration has six tabs: Overview, Differences, Performance, Decisions, Requests and Code. The
+title with the state and the actions is the same on all of them. Code uses the whole width,
+because two listings need it.
 
 ## Elevation & Depth
 
@@ -291,6 +301,12 @@ A report starts with its result as a sentence. It says "so far" while it can sti
 - **The approval message** appears under the tabs while a database switch waits for a second
   person. It says who requested it and who can approve it, and tells that person what to choose.
 - **Differences** are grouped by route, the worst first. They name fields, never values.
+- **The way of a request** is one bar for each thing that happened, on one time scale, in the
+  color of the service. A thin line marks when the user had the answer.
+- **Why it went there** is a list of links in a chain: request, settings, the person or rule
+  that made them, evidence.
+- **Code side by side** is one box for each route, the old service left and the new one right,
+  with line numbers. Only the first is open. Below 1000px the two sides are stacked.
 - **Activity** is one line for each change: what, where, who and when.
 - **The evidence chart** explains a rollback: one line against a dashed limit, with the
   traffic share of each step along the top. Gray covers the time that a replay can't know.

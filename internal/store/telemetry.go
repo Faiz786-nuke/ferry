@@ -90,6 +90,9 @@ func (s *Store) PruneSamples(ctx context.Context) error {
 		_, err = s.db.Exec(ctx, `DELETE FROM performance_slots p USING migrations m WHERE m.id=p.migration_id
 			AND m.phase IN ('finalised','rolled_back') AND m.updated_at < now() - interval '90 days'`)
 	}
+	if err == nil {
+		err = s.pruneTrails(ctx)
+	}
 	return err
 }
 

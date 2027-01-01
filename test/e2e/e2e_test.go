@@ -71,6 +71,7 @@ func fullMove(t *testing.T, o options) {
 	w.eventually(20*time.Second, "replication to be removed", func() bool { d := w.status().Data; return d != nil && d.Cleaned == "done" })
 	time.Sleep(500 * time.Millisecond)
 	w.compared()
+	w.traced()
 	w.settle(w.newDB, 0)
 	if w.newDB.Value(t, `SELECT count(*) FROM orders WHERE customer LIKE 'seed-%'`) != "20000" {
 		t.Error("existing orders are missing")

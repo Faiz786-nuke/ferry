@@ -5,6 +5,8 @@ COPY go.mod go.sum ./
 RUN go mod download
 COPY examples examples
 RUN CGO_ENABLED=0 go build -trimpath -o /out/ ./examples/orders-go ./examples/load
+# What ferry convert made of orders-node. It has its own go.mod.
+RUN cd examples/orders-converted && CGO_ENABLED=0 go build -trimpath -o /out/orders-converted .
 
 FROM node:24-alpine
 WORKDIR /app

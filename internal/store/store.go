@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"time"
 
+	"ferry/internal/httpx"
 	"ferry/internal/migration"
 
 	"github.com/jackc/pgx/v5"
@@ -134,8 +135,8 @@ func audit(ctx context.Context, tx pgx.Tx, project string, mig *string, actor, a
 	if err != nil {
 		return err
 	}
-	_, err = tx.Exec(ctx, `INSERT INTO audit_events (project_id, migration_id, actor, action, detail)
-		VALUES ($1,$2,$3,$4,$5)`, project, mig, actor, action, b)
+	_, err = tx.Exec(ctx, `INSERT INTO audit_events (project_id, migration_id, actor, action, detail, request_id)
+		VALUES ($1,$2,$3,$4,$5,$6)`, project, mig, actor, action, b, httpx.RequestID(ctx))
 	return err
 }
 
@@ -304,11 +305,13 @@ type Event struct {
 	Action string          `json:"action"`
 	Detail json.RawMessage `json:"detail"`
 	At     time.Time       `json:"at"`
+	// RequestID is what the log lines of the API request or worker step have.
+	RequestID string `json:"request_id,omitempty"`
 }
 
 // Events lists audit entries, newest first. An empty migration means the whole project.
 func (s *Store) Events(ctx context.Context, project, mig string, before int64, limit int) ([]Event, error) {
-	rows, err := s.db.Query(ctx, `SELECT id, actor, action, detail, at FROM audit_events
+	rows, err := s.db.Query(ctx, `SELECT id, actor, action, detail, at, request_id FROM audit_events
 		WHERE project_id=$1 AND ($2='' OR migration_id::text=$2) AND ($3=0 OR id<$3) ORDER BY id DESC LIMIT $4`,
 		project, mig, before, limit)
 	if err != nil {
@@ -328,7 +331,7 @@ type Activity struct {
 
 // Activity lists what happened in projects, newest first.
 func (s *Store) Activity(ctx context.Context, projects []string, before int64, limit int) ([]Activity, error) {
-	rows, err := s.db.Query(ctx, `SELECT e.id, e.actor, e.action, e.detail, e.at, e.project_id::text, m.id::text, m.name
+	rows, err := s.db.Query(ctx, `SELECT e.id, e.actor, e.action, e.detail, e.at, e.request_id, e.project_id::text, m.id::text, m.name
 		FROM audit_events e LEFT JOIN migrations m ON m.id=e.migration_id
 		WHERE e.project_id=ANY($1::uuid[]) AND ($2=0 OR e.id<$2) ORDER BY e.id DESC LIMIT $3`, projects, before, limit)
 	if err != nil {

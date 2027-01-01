@@ -112,7 +112,7 @@ func TestRoleMatrix(t *testing.T) {
 	}
 	forged, _ := auth.NewToken()
 	fill := func(path, project string) string {
-		return strings.NewReplacer("{project}", project, "{id}", m.ID, "{token}", m.ID, "{proxy}", "p", "{$}", "").Replace(path)
+		return strings.NewReplacer("{project}", project, "{id}", m.ID, "{token}", m.ID, "{proxy}", "p", "{request}", "request-1", "{$}", "").Replace(path)
 	}
 	for _, role := range []auth.Role{auth.Viewer, auth.Operator, auth.Approver, auth.Admin, auth.Proxy} {
 		tok := e.token(role, "o@example.com")
@@ -153,7 +153,7 @@ func TestCannotReachAnotherProjectsMigration(t *testing.T) {
 	}
 	tok := e.token(auth.Admin, "a@example.com")
 	base := "/v1/projects/" + e.project.ID + "/migrations/" + foreign.ID
-	for _, c := range [][3]string{{"GET", "", ""}, {"GET", "/status", ""}, {"GET", "/decisions", ""}, {"GET", "/performance", ""}, {"GET", "/differences", ""}, {"POST", "/actions", `{"action":"start","version":1}`},
+	for _, c := range [][3]string{{"GET", "", ""}, {"GET", "/status", ""}, {"GET", "/decisions", ""}, {"GET", "/performance", ""}, {"GET", "/differences", ""}, {"GET", "/requests", ""}, {"GET", "/requests/request-1", ""}, {"GET", "/code", ""}, {"PUT", "/code", `{}`}, {"POST", "/actions", `{"action":"start","version":1}`},
 		{"PUT", "", `{"version":1,"spec":` + spec + `}`}, {"DELETE", "/proxies/p", ""}} {
 		if got, body := e.req(c[0], base+c[1], tok, c[2]); got != 404 {
 			t.Errorf("%s %s: %d %s", c[0], c[1], got, body)

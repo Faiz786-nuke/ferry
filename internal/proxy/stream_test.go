@@ -76,7 +76,7 @@ func TestOpenStreamsDontStopASwitch(t *testing.T) {
 
 // How long a stream stays open depends on the user and not on the service.
 func TestStreamsCountUntilTheyBegin(t *testing.T) {
-	a := &attempt{start: time.Now().Add(-time.Hour), answered: 5 * time.Millisecond}
+	a := &attempt{start: time.Now().Add(-time.Hour), lasted: time.Hour, answered: 5 * time.Millisecond}
 	if a.took() != 5*time.Millisecond {
 		t.Errorf("a stream took %s", a.took())
 	}
