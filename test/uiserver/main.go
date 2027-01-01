@@ -219,6 +219,12 @@ func main() {
 	must(err)
 	must(st.RevokeToken(ctx, p.ID, old.ID, "admin@example.com"))
 	add("draft-move")
+	asked := add("asked-move", migration.ShadowPhase, migration.CanaryPhase, migration.Replicating, migration.Verifying, migration.Ready)
+	_, err = st.Mutate(ctx, store.Change{ID: asked.ID, Actor: "admin@example.com", Action: "user.request_cutover", Apply: func(m *migration.Migration) error {
+		m.RequestedBy = "admin@example.com" // the person the tests sign in as
+		return nil
+	}})
+	must(err)
 	full := spec // this one moves only some of the routes
 	spec.Data, spec.UnlistedStayOnOld, spec.Canary.StepMinTime = nil, true, migration.Duration(30*time.Minute)
 	spec.Routes = append(spec.Routes[:1:1], migration.Route{Method: "POST", Path: "/orders/{id}/attachments/{attachment}", StayOnOld: true})

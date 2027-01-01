@@ -234,6 +234,46 @@ type shell struct {
 	Migration migration.Migration
 	Tab       string
 	Actions   []actionView
+	Approval  *approval // while a database switch waits for a second person
+}
+
+// approval says who has to act on a requested database switch.
+type approval struct {
+	By         string // who requested it
+	Mine       bool   // the reader requested it
+	Allowed    bool   // the reader can approve it
+	Known      bool   // the reader may see who can approve it
+	CanInvite  bool   // the reader can add people
+	People     []string
+	OtherCount int // approvers left out of People
+}
+
+const approversShown = 3
+
+// approvalOf returns nil when no switch waits for approval. A paused migration
+// can't be approved, so it has to be resumed first.
+func (s *Server) approvalOf(r *http.Request, c *call, m migration.Migration) (*approval, error) {
+	if m.Phase != migration.Ready || m.RequestedBy == "" || m.Paused {
+		return nil, nil
+	}
+	a := &approval{By: m.RequestedBy, Mine: m.RequestedBy == c.who.Person, Known: c.role.Can(auth.Operate), CanInvite: c.role.Can(auth.Manage)}
+	a.Allowed = !a.Mine && c.role.Can(auth.Approve)
+	if a.Allowed || !a.Known {
+		return a, nil
+	}
+	ms, err := s.Store.Members(r.Context(), c.project)
+	if err != nil {
+		return nil, err
+	}
+	for _, p := range ms {
+		if p.Email != m.RequestedBy && p.Role.Can(auth.Approve) {
+			a.People = append(a.People, p.Email)
+		}
+	}
+	if n := len(a.People); n > approversShown {
+		a.People, a.OtherCount = a.People[:approversShown], n-approversShown
+	}
+	return a, nil
 }
 
 // Tab is a page of a migration.
@@ -251,6 +291,9 @@ func (s *Server) renderMigration(w http.ResponseWriter, r *http.Request, c *call
 		return err
 	}
 	sh := &shell{Migration: m, Tab: tab}
+	if sh.Approval, err = s.approvalOf(r, c, m); err != nil {
+		return err
+	}
 	for _, a := range ops.Order {
 		if perm, _ := ops.Permission(a); c.role.Can(perm) && ops.Blocked(a, m, c.who.Person, time.Now()) == "" {
 			av := actionText[a]

@@ -288,6 +288,8 @@ A report starts with its result as a sentence. It says "so far" while it can sti
   the times are spread, how they went during the whole move, and each route.
 - **Before the next step** lists everything the step waits for. A time is an estimate and says
   so. If a person has to act, the line has a warning icon.
+- **The approval message** appears under the tabs while a database switch waits for a second
+  person. It says who requested it and who can approve it, and tells that person what to choose.
 - **Differences** are grouped by route, the worst first. They name fields, never values.
 - **Activity** is one line for each change: what, where, who and when.
 - **The evidence chart** explains a rollback: one line against a dashed limit, with the

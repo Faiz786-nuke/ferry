@@ -194,17 +194,18 @@ func TestFence(t *testing.T) {
 	p.copied(t)
 	must(t, p.StartReverse(ctx))
 
-	must(t, p.Fence(ctx, Source, "a", 700*time.Millisecond))
+	must(t, p.Fence(ctx, Source, "a", time.Minute)) // longer than a busy computer needs for what follows
 	for _, sql := range []string{insertOld, `UPDATE orders SET n=1 WHERE id=1`, `DELETE FROM lines`, `TRUNCATE lines`,
 		`INSERT INTO logs VALUES (1, '2026-01-01')`, `INSERT INTO logs_a VALUES (1, '2026-01-01')`} {
 		if !blocked(p.old, sql) {
 			t.Errorf("not blocked: %s", sql)
 		}
 	}
-	if err := p.KeepFence(ctx, Source, "a", 5*time.Second); !errors.Is(err, ErrFenceExpired) {
+	if err := p.KeepFence(ctx, Source, "a", 2*time.Minute); !errors.Is(err, ErrFenceExpired) {
 		t.Errorf("kept a fence that has too little time left: %v", err)
 	}
-	time.Sleep(800 * time.Millisecond)
+	must(t, p.Fence(ctx, Source, "a", 50*time.Millisecond))
+	time.Sleep(100 * time.Millisecond)
 	p.old.Exec(t, insertOld) // opened by itself
 	if err := p.KeepFence(ctx, Source, "a", 0); !errors.Is(err, ErrFenceExpired) {
 		t.Errorf("kept an expired fence: %v", err)

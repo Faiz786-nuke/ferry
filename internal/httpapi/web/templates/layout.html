@@ -43,7 +43,12 @@
 <p class="note error" role="alert" hidden></p>
 <button class="button wide {{if .Danger}}danger solid{{else}}primary{{end}}">{{.Label}}</button></form></div></details>{{end}}</section></div>
 {{$s := .}}<nav class="tabs" aria-label="Migration">{{range .Tabs}}<a href="{{.URL}}"{{if now $s.Tab .Name}} aria-current="page"{{end}}>{{template "icon" .Icon}}{{.Name}}</a>{{end}}</nav>
-<p id="stale" class="note error" role="alert" hidden>Can't reach Ferry. These numbers may be out of date.</p>{{end}}
+<p id="stale" class="note error" role="alert" hidden>Can't reach Ferry. These numbers may be out of date.</p>
+<div id="approval" data-live>{{with .Approval}}<div class="note warn">{{template "icon" "people"}}<div>
+{{if .Allowed}}<p><strong>{{.By}} requested the database switch, and you can approve it.</strong></p><p>Choose Approve the database switch when you are ready.</p>
+{{else}}<p><strong>{{if .Mine}}You requested the database switch. Someone else has to approve it.{{else}}{{.By}} requested the database switch. An approver or admin has to approve it.{{end}}</strong></p>
+{{if .People}}<p>These people can approve it on this page, signed in as themselves:</p><ul>{{range .People}}<li>{{.}}</li>{{end}}{{with .OtherCount}}<li>and {{.}} more</li>{{end}}</ul>
+{{else if .Known}}<p>Nobody else in this project can approve it yet. {{if .CanInvite}}<a href="/p/{{$m.ProjectID}}/people">Add someone</a> with the role approver or admin.{{else}}Ask a project admin to add someone with the role approver or admin.{{end}}</p>{{end}}{{end}}</div></div>{{end}}</div>{{end}}
 {{define "foot"}}</main>{{if .Side}}</div>{{end}}<div id="toasts" aria-live="polite"></div></body></html>{{end}}
 
 {{define "icon"}}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
