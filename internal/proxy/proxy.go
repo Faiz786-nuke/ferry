@@ -40,6 +40,8 @@ type Options struct {
 	Record func(*http.Request, []byte)
 	// MirrorWorkers limits how many comparisons run at once.
 	MirrorWorkers int
+	// Tracing sends spans to a collector. Without one it would be wasted work.
+	Tracing bool
 }
 
 // Proxy is an http.Handler.
@@ -72,11 +74,11 @@ func New(o Options) *Proxy {
 		// The client's own encoding is passed through untouched.
 		DisableCompression: true,
 	}
-	p := &Proxy{Options: o, gate: newGate(), mirrors: make(chan mirrorJob, 256),
-		transport: otelhttp.NewTransport(base)}
-	p.forward = &httputil.ReverseProxy{Rewrite: p.rewrite, Transport: p.transport, ModifyResponse: p.inspect,
+	p := &Proxy{Options: o, gate: newGate(), mirrors: make(chan mirrorJob, 256)}
+	p.forward = &httputil.ReverseProxy{Rewrite: p.rewrite, ModifyResponse: p.inspect,
 		ErrorHandler: p.upstreamError, ErrorLog: slog.NewLogLogger(o.Log.Handler(), slog.LevelDebug),
 		BufferPool: &bufferPool{}, FlushInterval: 0}
+	p.setTransport(base)
 	p.seconds = prometheus.NewHistogramVec(prometheus.HistogramOpts{Name: "ferry_proxy_request_seconds", Help: "User request time by service.",
 		Buckets: []float64{.001, .0025, .005, .01, .025, .05, .1, .25, .5, 1, 2.5, 5, 10}}, []string{"service", "code"})
 	p.retries = prometheus.NewCounterVec(prometheus.CounterOpts{Name: "ferry_proxy_retries_total", Help: "Requests the old service answered after the new one failed."}, []string{"reason"})
@@ -95,11 +97,22 @@ func New(o Options) *Proxy {
 	return p
 }
 
+func (p *Proxy) setTransport(t http.RoundTripper) {
+	if p.transport = t; p.Tracing {
+		p.transport = otelhttp.NewTransport(t)
+	}
+	p.forward.Transport = p.transport
+}
+
 // Close stops background comparisons.
 func (p *Proxy) Close() { p.stop(); p.wg.Wait() }
 
 // Apply installs a config if it is newer than the current one.
 func (p *Proxy) Apply(c routing.Config) {
+	if err := c.Prepare(); err != nil {
+		p.Log.Error("config refused: a service has an invalid address", "version", c.Version, "err", err)
+		return
+	}
 	if !p.gate.apply(c) {
 		return
 	}
@@ -170,7 +183,7 @@ func (p *Proxy) rewrite(pr *httputil.ProxyRequest) {
 	a := attemptOf(pr.In.Context())
 	pr.SetURL(a.target)
 	pr.Out.Host = pr.In.Host
-	if p.Trusted.ClientIP(pr.In) != (httpx.Trusted{}).ClientIP(pr.In) { // a known balancer: keep its chain
+	if len(p.Trusted) > 0 && p.Trusted.ClientIP(pr.In) != (httpx.Trusted{}).ClientIP(pr.In) { // a known balancer: keep its chain
 		pr.Out.Header["X-Forwarded-For"] = pr.In.Header["X-Forwarded-For"]
 	}
 	proto := pr.In.Header.Get("X-Forwarded-Proto")
@@ -208,7 +221,7 @@ func (p *Proxy) inspect(res *http.Response) error {
 		return nil
 	}
 	if a.buffer && res.ContentLength <= maxBuffer && res.StatusCode != http.StatusSwitchingProtocols {
-		head, err := io.ReadAll(io.LimitReader(res.Body, maxBuffer+1))
+		head, err := readAll(res.Body, res.ContentLength)
 		if err != nil {
 			a.reason = "body"
 			return errRetry
@@ -223,6 +236,17 @@ func (p *Proxy) inspect(res *http.Response) error {
 		res.Body = &tee{ReadCloser: res.Body, c: c}
 	}
 	return nil
+}
+
+// readAll reads up to one byte more than may be kept. A known size saves
+// growing the memory step by step.
+func readAll(r io.Reader, size int64) ([]byte, error) {
+	var b bytes.Buffer
+	if size > 0 {
+		b.Grow(int(min(size, maxBuffer)) + bytes.MinRead)
+	}
+	_, err := b.ReadFrom(io.LimitReader(r, maxBuffer+1))
+	return b.Bytes(), err
 }
 
 type tee struct {
@@ -312,17 +336,13 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	service := p.serve(rec, r, cfg, done)
 	took := time.Since(start)
 	p.seconds.WithLabelValues(service, strconv.Itoa(rec.Status)).Observe(took.Seconds())
-	p.Log.Info("request", "request_id", httpx.RequestID(r.Context()), "method", r.Method, "path", r.URL.Path,
-		"status", rec.Status, "service", service, "bytes", rec.Bytes, "ms", took.Milliseconds())
+	p.Log.LogAttrs(r.Context(), slog.LevelInfo, "request", slog.String("request_id", httpx.RequestID(r.Context())), slog.String("method", r.Method),
+		slog.String("path", r.URL.Path), slog.Int("status", rec.Status), slog.String("service", service), slog.Int64("bytes", rec.Bytes),
+		slog.Int64("ms", took.Milliseconds()))
 }
 
 func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config, done func()) string {
-	legacy, errL := url.Parse(cfg.LegacyURL)
-	candidate, errC := url.Parse(cfg.CandidateURL)
-	if errL != nil || errC != nil {
-		p.writeFailure(w, r, errors.New("invalid upstream address"))
-		return "none"
-	}
+	legacy, candidate := cfg.Old(), cfg.New()
 	route := routing.Match(cfg.Routes, r.Method, r.URL.Path)
 	stays := cfg.Stays(route)
 	if route == nil {

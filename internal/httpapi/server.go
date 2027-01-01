@@ -44,6 +44,7 @@ type Server struct {
 	requests       *prometheus.HistogramVec
 	limited        prometheus.Counter
 	secure         bool
+	changes        changes
 }
 
 type handler func(w http.ResponseWriter, r *http.Request, c *call) error

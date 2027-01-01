@@ -287,6 +287,9 @@ func (s *Server) revokeToken(w http.ResponseWriter, r *http.Request, c *call) er
 const (
 	longPoll = 20 * time.Second
 	pollStep = 40 * time.Millisecond
+	// lookStep is for a change that was announced but never arrived, which some
+	// connection poolers cause. A switch still fits into its time limit then.
+	lookStep = 250 * time.Millisecond
 )
 
 // proxyConfig answers as soon as the config differs from what the proxy has.
@@ -295,6 +298,7 @@ func (s *Server) proxyConfig(w http.ResponseWriter, r *http.Request, c *call) er
 	have, _ := strconv.ParseInt(r.URL.Query().Get("version"), 10, 64)
 	deadline := time.Now().Add(longPoll)
 	for {
+		changed, look := s.changes.wait()
 		m, err := s.Store.Migration(r.Context(), c.project, id)
 		if err != nil {
 			return err
@@ -305,7 +309,8 @@ func (s *Server) proxyConfig(w http.ResponseWriter, r *http.Request, c *call) er
 		select {
 		case <-r.Context().Done():
 			return nil
-		case <-time.After(pollStep):
+		case <-changed:
+		case <-time.After(look):
 		}
 	}
 }

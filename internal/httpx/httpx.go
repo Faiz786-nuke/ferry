@@ -21,7 +21,17 @@ import (
 // RequestIDHeader carries the request ID between services.
 const RequestIDHeader = "X-Request-Id"
 
-var requestIDRe = regexp.MustCompile(`^[A-Za-z0-9_-]{8,64}$`)
+func validRequestID(s string) bool {
+	if len(s) < 8 || len(s) > 64 {
+		return false
+	}
+	for _, c := range []byte(s) {
+		if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '_' || c == '-') {
+			return false
+		}
+	}
+	return true
+}
 
 type ctxKey struct{}
 
@@ -31,7 +41,7 @@ func RequestID(ctx context.Context) string { id, _ := ctx.Value(ctxKey{}).(strin
 // WithRequestID keeps a well-formed incoming ID or creates one.
 func WithRequestID(r *http.Request) *http.Request {
 	id := r.Header.Get(RequestIDHeader)
-	if !requestIDRe.MatchString(id) {
+	if !validRequestID(id) {
 		id = rand.Text()
 	}
 	r = r.WithContext(context.WithValue(r.Context(), ctxKey{}, id))
@@ -54,23 +64,52 @@ var (
 
 // Redact removes credentials from log attributes as a last line of defence.
 func Redact(_ []string, a slog.Attr) slog.Attr {
-	if secretKeyRe.MatchString(a.Key) {
+	if secretKey(a.Key) {
 		return slog.String(a.Key, "[redacted]")
 	}
-	switch v := a.Value.Any().(type) {
-	case string:
-		a.Value = slog.StringValue(Scrub(v))
-	case error:
-		a.Value = slog.StringValue(Scrub(v.Error()))
+	switch a.Value.Kind() {
+	case slog.KindString:
+		a.Value = slog.StringValue(Scrub(a.Value.String()))
+	case slog.KindAny:
+		if err, ok := a.Value.Any().(error); ok {
+			a.Value = slog.StringValue(Scrub(err.Error()))
+		}
 	}
 	return a
 }
 
-// Scrub removes credentials from text.
+// secretKey does what secretKeyRe does, without running it for every field of
+// every log line. That was half of the work that a proxy did for a request.
+func secretKey(k string) bool {
+	for i, c := range []byte(k) {
+		if c >= 0x80 { // letters such as the long s, which the expression folds
+			return secretKeyRe.MatchString(k)
+		}
+		switch c | 0x20 {
+		case 'p', 's', 't', 'a', 'c', 'd':
+			for _, w := range [...]string{"password", "secret", "token", "authorization", "cookie", "dsn"} {
+				if len(k)-i >= len(w) && strings.EqualFold(k[i:i+len(w)], w) {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+// Scrub removes credentials from text. Each expression runs only on text that
+// has what it always needs.
 func Scrub(s string) string {
-	s = urlCredRe.ReplaceAllString(s, "://[redacted]@")
-	s = pwPairRe.ReplaceAllString(s, "${1}[redacted]")
-	return ferryTokRe.ReplaceAllString(s, "[redacted]")
+	if strings.Contains(s, "://") {
+		s = urlCredRe.ReplaceAllString(s, "://[redacted]@")
+	}
+	if strings.Contains(s, "=") {
+		s = pwPairRe.ReplaceAllString(s, "${1}[redacted]")
+	}
+	if strings.Contains(s, "ferry_") {
+		s = ferryTokRe.ReplaceAllString(s, "[redacted]")
+	}
+	return s
 }
 
 // Recorder remembers the status and size of a response.

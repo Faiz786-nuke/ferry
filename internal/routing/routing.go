@@ -4,6 +4,7 @@ package routing
 
 import (
 	"hash/fnv"
+	"net/url"
 	"strings"
 	"time"
 
@@ -39,7 +40,24 @@ type Config struct {
 
 	Sticky  migration.Sticky `json:"sticky"`
 	Breaker Breaker          `json:"breaker"`
+
+	old, new *url.URL
 }
+
+// Prepare reads the addresses once instead of for every request.
+func (c *Config) Prepare() (err error) {
+	if c.old, err = url.Parse(c.LegacyURL); err == nil {
+		c.new, err = url.Parse(c.CandidateURL)
+	}
+	return err
+}
+
+// Old is the address of the old service. New is the one in use of the new
+// service. Both are nil before Prepare, and mustn't be changed.
+func (c *Config) Old() *url.URL { return c.old }
+
+// New is the address of the new service.
+func (c *Config) New() *url.URL { return c.new }
 
 // Breaker makes a proxy stop using the new service on its own.
 type Breaker struct {

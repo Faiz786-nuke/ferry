@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"net"
 	"net/http/httptest"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -21,6 +22,26 @@ func TestLogsNeverContainCredentials(t *testing.T) {
 	if out := buf.String(); strings.Contains(out, "hunter2") || strings.Contains(out, tok) {
 		t.Fatal(out)
 	}
+}
+
+// The quick checks must agree with the expressions they stand in for.
+func FuzzRedact(f *testing.F) {
+	for _, s := range []string{"", "x_token", "TOKE\u212a", "pa\u017fsword", "myDSN", "tok", "abcdefgh", "a b c d e f", "postgres://a:b@c/d", "PassWord='a b' x", "ferry_" + strings.Repeat("a", 43)} {
+		f.Add(s)
+	}
+	id := regexp.MustCompile(`^[A-Za-z0-9_-]{8,64}$`)
+	f.Fuzz(func(t *testing.T, s string) {
+		if got, want := secretKey(s), secretKeyRe.MatchString(s); got != want {
+			t.Errorf("key %q: %v, want %v", s, got, want)
+		}
+		want := ferryTokRe.ReplaceAllString(pwPairRe.ReplaceAllString(urlCredRe.ReplaceAllString(s, "://[redacted]@"), "${1}[redacted]"), "[redacted]")
+		if got := Scrub(s); got != want {
+			t.Errorf("%q became %q, want %q", s, got, want)
+		}
+		if got, want := validRequestID(s), id.MatchString(s); got != want {
+			t.Errorf("request ID %q: %v, want %v", s, got, want)
+		}
+	})
 }
 
 func TestClientIPOnlyTrustsKnownBalancers(t *testing.T) {

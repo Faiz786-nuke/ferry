@@ -11,6 +11,8 @@ import (
 	"os"
 	"os/signal"
 	"regexp"
+	"runtime/debug"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -118,10 +120,32 @@ func healthcheck() int {
 	return 0
 }
 
+// Tracing reports whether there is a collector to send spans to.
+func Tracing() bool { return os.Getenv("OTEL_EXPORTER_OTLP_ENDPOINT") != "" }
+
+// SpendMemoryOnSpeed cleans up memory less often. A proxy keeps so little that
+// Go would otherwise do so many times a second, and every time some requests
+// wait. In a container it still stays clear of the memory limit.
+func SpendMemoryOnSpeed() {
+	if os.Getenv("GOGC") == "" {
+		debug.SetGCPercent(400)
+	}
+	if os.Getenv("GOMEMLIMIT") != "" {
+		return
+	}
+	b, err := os.ReadFile("/sys/fs/cgroup/memory.max")
+	if err != nil {
+		return
+	}
+	if n, err := strconv.ParseInt(strings.TrimSpace(string(b)), 10, 64); err == nil { // it can also say "max"
+		debug.SetMemoryLimit(n / 10 * 8)
+	}
+}
+
 // traces turns on OpenTelemetry when the standard variable is set.
 func traces(ctx context.Context, name string) (func(context.Context) error, error) {
 	otel.SetTextMapPropagator(propagation.NewCompositeTextMapPropagator(propagation.TraceContext{}, propagation.Baggage{}))
-	if os.Getenv("OTEL_EXPORTER_OTLP_ENDPOINT") == "" {
+	if !Tracing() {
 		return func(context.Context) error { return nil }, nil
 	}
 	exp, err := otlptracehttp.New(ctx)

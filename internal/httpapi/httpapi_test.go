@@ -28,6 +28,7 @@ type env struct {
 	*httptest.Server
 	t       *testing.T
 	st      *store.Store
+	db      testpg.DB
 	project store.Project
 	srv     *Server
 	logs    *bytes.Buffer
@@ -36,7 +37,8 @@ type env struct {
 func setup(t *testing.T, edit func(*Config)) *env {
 	t.Helper()
 	t.Parallel()
-	st, err := store.Open(ctx, testpg.Old.Create(t).DSN)
+	db := testpg.Old.Create(t)
+	st, err := store.Open(ctx, db.DSN)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -48,7 +50,7 @@ func setup(t *testing.T, edit func(*Config)) *env {
 	if err != nil {
 		t.Fatal(err)
 	}
-	e := &env{t: t, st: st, project: p, logs: &bytes.Buffer{}}
+	e := &env{t: t, st: st, db: db, project: p, logs: &bytes.Buffer{}}
 	cfg := Config{Store: st, UpstreamAllow: []string{"*:80"}, BaseURL: "http://localhost", IPRate: 1e4, CallerRate: 1e4,
 		Log: slog.New(slog.NewJSONHandler(e.logs, &slog.HandlerOptions{ReplaceAttr: httpx.Redact}))}
 	if edit != nil {

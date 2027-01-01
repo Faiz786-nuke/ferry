@@ -260,6 +260,9 @@ func (s *Store) Mutate(ctx context.Context, c Change) (m migration.Migration, er
 		if err != nil {
 			return err
 		}
+		if _, err := tx.Exec(ctx, `SELECT pg_notify($1, $2)`, changedChannel, m.ID); err != nil { // sent when this commits
+			return err
+		}
 		return audit(ctx, tx, m.ProjectID, &m.ID, c.Actor, c.Action, map[string]any{
 			"from": before.Phase, "to": m.Phase, "step": m.Step, "version": m.Version, "reason": m.Reason, "detail": c.Detail})
 	})
