@@ -50,7 +50,7 @@ const usage = `Usage: ferry <command> [options]
 Set FERRY_CONTROL_URL, FERRY_PROJECT_ID and FERRY_TOKEN (or FERRY_TOKEN_FILE).`
 
 func main() {
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP) // so that sandboxes are removed
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP, syscall.SIGPIPE) // so that sandboxes are removed
 	defer stop()
 	if err := run(ctx, os.Args[1:]); err != nil {
 		if !errors.Is(err, flag.ErrHelp) {
