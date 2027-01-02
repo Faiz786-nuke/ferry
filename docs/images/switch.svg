@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" width="960" height="610" role="img" aria-labelledby="t d">
+<title id="t">The database switch</title>
+<desc id="d">Eight steps: hold requests, wait for running ones, block writes to the old database, let the new one catch up, carry over ID counters, open the new database, check the block, move traffic. Any failure before the last step is undone.</desc>
+<style>
+  svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 13px }
+  .bg { fill: #ffffff; stroke: #d1d9e0 } text { fill: #1f2328 } .m { fill: #59636e; font-size: 12px } .b { font-weight: 600 }
+  .box { fill: #f6f8fa; stroke: #818b98 } .old { fill: #fff1e5; stroke: #bc4c00 } .new { fill: #ddf4ff; stroke: #0969da }
+  .ferry { fill: #25292e; stroke: #25292e } .on { fill: #ffffff } .onm { fill: #d1d9e0; font-size: 12px }
+  .good { fill: #dafbe1; stroke: #1a7f37 } .warn { fill: #fff8c5; stroke: #9a6700 } .bad { fill: #ffebe9; stroke: #d1242f }
+  .group { fill: none; stroke: #d1d9e0; stroke-dasharray: 4 4 }
+  .l { stroke: #59636e; fill: none; stroke-width: 1.5 } .lo { stroke: #bc4c00; fill: none; stroke-width: 1.5 } .ln { stroke: #0969da; fill: none; stroke-width: 1.5 } .lb { stroke: #d1242f; fill: none; stroke-width: 1.5 }
+  .d { stroke-dasharray: 5 4 } .thin { stroke: #d1d9e0; fill: none }
+  .h { fill: #59636e } .ho { fill: #bc4c00 } .hn { fill: #0969da } .hb { fill: #d1242f } .lab { fill: #ffffff }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; stroke: #3d444d } text { fill: #f0f6fc } .m { fill: #9198a1 }
+    .box { fill: #151b23; stroke: #656c76 } .old { fill: #2b1a10; stroke: #db6d28 } .new { fill: #0f2138; stroke: #4493f8 }
+    .ferry { fill: #f0f6fc; stroke: #f0f6fc } .on { fill: #0d1117 } .onm { fill: #3d444d }
+    .good { fill: #12261e; stroke: #3fb950 } .warn { fill: #272215; stroke: #d29922 } .bad { fill: #24171c; stroke: #fa5e55 }
+    .group { stroke: #3d444d } .thin { stroke: #3d444d }
+    .l { stroke: #9198a1 } .lo { stroke: #db6d28 } .ln { stroke: #4493f8 } .lb { stroke: #fa5e55 }
+    .h { fill: #9198a1 } .ho { fill: #db6d28 } .hn { fill: #4493f8 } .hb { fill: #fa5e55 } .lab { fill: #0d1117 }
+  }
+</style>
+<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="h"/></marker><marker id="hr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="h"/></marker><marker id="ho" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="ho"/></marker><marker id="hor" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="ho"/></marker><marker id="hn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="hn"/></marker><marker id="hnr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="hn"/></marker><marker id="hb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="hb"/></marker><marker id="hbr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="hb"/></marker></defs>
+<rect x=".5" y=".5" width="959" height="609" rx="8" class="bg"/>
+<rect x="94" y="92" width="72" height="424" rx="6" class="warn"/>
+<rect x="65.0" y="20" width="130" height="44" rx="6" class="ferry"/>
+<text x="130.0" y="46.5" class="b on" text-anchor="middle">Proxies</text>
+<path d="M130 64 V590" class="thin"/>
+<rect x="315.0" y="20" width="150" height="44" rx="6" class="ferry"/>
+<text x="390.0" y="46.5" class="b on" text-anchor="middle">ferry-worker</text>
+<path d="M390 64 V590" class="thin"/>
+<rect x="565.0" y="20" width="150" height="44" rx="6" class="old"/>
+<text x="640.0" y="46.5" class="b" text-anchor="middle">Old database</text>
+<path d="M640 64 V590" class="thin"/>
+<rect x="785.0" y="20" width="150" height="44" rx="6" class="new"/>
+<text x="860.0" y="46.5" class="b" text-anchor="middle">New database</text>
+<path d="M860 64 V590" class="thin"/>
+<path d="M390 120 L132 120" class="l" marker-end="url(#h)"/>
+<text x="260.0" y="113" class="m" text-anchor="middle">1  Hold new requests</text>
+<path d="M130 164 L388 164" class="l" marker-end="url(#h)"/>
+<text x="280" y="157" class="m" text-anchor="middle">2  All running requests are done</text>
+<path d="M390 208 L638 208" class="lo" marker-end="url(#ho)"/>
+<text x="515.0" y="201" class="m" text-anchor="middle">3  Block writes</text>
+<path d="M390 252 L638 252" class="lo" marker-end="url(#ho)"/>
+<text x="515.0" y="245" class="m" text-anchor="middle">4  Write a marker</text>
+<path d="M640 282 L858 282" class="l d" marker-end="url(#h)"/>
+<text x="750.0" y="275" class="m" text-anchor="middle">last changes, then the marker</text>
+<path d="M860 312 L392 312" class="ln" marker-end="url(#hn)"/>
+<text x="625.0" y="305" class="m" text-anchor="middle">the marker has arrived</text>
+<path d="M390 356 L858 356" class="ln" marker-end="url(#hn)"/>
+<text x="625.0" y="349" class="m" text-anchor="middle">5  Set the ID counters to the old ones</text>
+<path d="M390 400 L858 400" class="ln" marker-end="url(#hn)"/>
+<text x="625.0" y="393" class="m" text-anchor="middle">6  Allow writes</text>
+<path d="M390 444 L638 444" class="lo" marker-end="url(#ho)"/>
+<text x="515.0" y="437" class="m" text-anchor="middle">7  Is the block still there, for long enough?</text>
+<path d="M30 468 H930" class="lb d"/>
+<text x="930" y="462" class="m" text-anchor="end">until here, any failure is undone</text>
+<path d="M390 502 L132 502" class="l" marker-end="url(#h)"/>
+<text x="280" y="495" class="m" text-anchor="middle">8  Move traffic, let requests go</text>
+<text x="130" y="300" text-anchor="middle">new</text>
+<text x="130" y="317" text-anchor="middle">requests</text>
+<text x="130" y="334" text-anchor="middle">wait here</text>
+<text x="130" y="358" class="m" text-anchor="middle">3 s at most</text>
+<rect x="280" y="530" width="540" height="44" rx="6" class="good"/>
+<text x="550.0" y="548.5" class="b" text-anchor="middle">The new database is in use</text>
+<text x="550.0" y="564.5" class="m" text-anchor="middle">changes now flow back to the old one, for a later rollback</text>
+</svg>

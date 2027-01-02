@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d">
+<title id="t">Converting a service</title>
+<desc id="d">ferry convert records what the old service does, hands out tasks, compares the new code with the recording, and proves it. A person or coding assistant writes the code.</desc>
+<style>
+  svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 13px }
+  .bg { fill: #ffffff; stroke: #d1d9e0 } text { fill: #1f2328 } .m { fill: #59636e; font-size: 12px } .b { font-weight: 600 }
+  .box { fill: #f6f8fa; stroke: #818b98 } .old { fill: #fff1e5; stroke: #bc4c00 } .new { fill: #ddf4ff; stroke: #0969da }
+  .ferry { fill: #25292e; stroke: #25292e } .on { fill: #ffffff } .onm { fill: #d1d9e0; font-size: 12px }
+  .good { fill: #dafbe1; stroke: #1a7f37 } .warn { fill: #fff8c5; stroke: #9a6700 } .bad { fill: #ffebe9; stroke: #d1242f }
+  .group { fill: none; stroke: #d1d9e0; stroke-dasharray: 4 4 }
+  .l { stroke: #59636e; fill: none; stroke-width: 1.5 } .lo { stroke: #bc4c00; fill: none; stroke-width: 1.5 } .ln { stroke: #0969da; fill: none; stroke-width: 1.5 } .lb { stroke: #d1242f; fill: none; stroke-width: 1.5 }
+  .d { stroke-dasharray: 5 4 } .thin { stroke: #d1d9e0; fill: none }
+  .h { fill: #59636e } .ho { fill: #bc4c00 } .hn { fill: #0969da } .hb { fill: #d1242f } .lab { fill: #ffffff }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; stroke: #3d444d } text { fill: #f0f6fc } .m { fill: #9198a1 }
+    .box { fill: #151b23; stroke: #656c76 } .old { fill: #2b1a10; stroke: #db6d28 } .new { fill: #0f2138; stroke: #4493f8 }
+    .ferry { fill: #f0f6fc; stroke: #f0f6fc } .on { fill: #0d1117 } .onm { fill: #3d444d }
+    .good { fill: #12261e; stroke: #3fb950 } .warn { fill: #272215; stroke: #d29922 } .bad { fill: #24171c; stroke: #fa5e55 }
+    .group { stroke: #3d444d } .thin { stroke: #3d444d }
+    .l { stroke: #9198a1 } .lo { stroke: #db6d28 } .ln { stroke: #4493f8 } .lb { stroke: #fa5e55 }
+    .h { fill: #9198a1 } .ho { fill: #db6d28 } .hn { fill: #4493f8 } .hb { fill: #fa5e55 } .lab { fill: #0d1117 }
+  }
+</style>
+<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="h"/></marker><marker id="hr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="h"/></marker><marker id="ho" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="ho"/></marker><marker id="hor" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="ho"/></marker><marker id="hn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="hn"/></marker><marker id="hnr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="hn"/></marker><marker id="hb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="hb"/></marker><marker id="hbr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="hb"/></marker></defs>
+<rect x=".5" y=".5" width="959" height="399" rx="8" class="bg"/>
+<rect x="20" y="60" width="160" height="60" rx="6" class="old"/>
+<text x="100.0" y="86.5" class="b" text-anchor="middle">Old service</text>
+<text x="100.0" y="102.5" class="m" text-anchor="middle">Node.js source code</text>
+<rect x="230" y="50" width="200" height="80" rx="6" class="ferry"/>
+<text x="330.0" y="78.5" class="b on" text-anchor="middle">ferry convert start</text>
+<text x="330.0" y="94.5" class="onm" text-anchor="middle">runs it in a sandbox and</text>
+<text x="330.0" y="110.5" class="onm" text-anchor="middle">records answers and rows</text>
+<rect x="20" y="170" width="160" height="60" rx="6" class="box"/>
+<text x="100.0" y="196.5" class="b" text-anchor="middle">Requests</text>
+<text x="100.0" y="212.5" class="m" text-anchor="middle">recorded or written</text>
+<rect x="510" y="50" width="200" height="80" rx="6" class="ferry"/>
+<text x="610.0" y="78.5" class="b on" text-anchor="middle">ferry convert next</text>
+<text x="610.0" y="94.5" class="onm" text-anchor="middle">the next task: one route,</text>
+<text x="610.0" y="110.5" class="onm" text-anchor="middle">its old code and examples</text>
+<rect x="740" y="170" width="200" height="76" rx="6" class="new"/>
+<text x="840.0" y="196.5" class="b" text-anchor="middle">You, or your assistant</text>
+<text x="840.0" y="212.5" class="m" text-anchor="middle">write the new code</text>
+<text x="840.0" y="228.5" class="m" text-anchor="middle">in Go or Rust</text>
+<rect x="510" y="170" width="200" height="76" rx="6" class="ferry"/>
+<text x="610.0" y="196.5" class="b on" text-anchor="middle">ferry convert try</text>
+<text x="610.0" y="212.5" class="onm" text-anchor="middle">builds it, and compares</text>
+<text x="610.0" y="228.5" class="onm" text-anchor="middle">every answer and row</text>
+<path d="M180 90 L228 90" class="lo" marker-end="url(#ho)"/>
+<path d="M180 200 L330 200 L330 132" class="l" marker-end="url(#h)"/>
+<path d="M430 90 L508 90" class="l" marker-end="url(#h)"/>
+<text x="469.0" y="83.0" class="m" text-anchor="middle">tasks</text>
+<path d="M710 90 L840 90 L840 168" class="ln" marker-end="url(#hn)"/>
+<path d="M740 208 L712 208" class="ln" marker-end="url(#hn)"/>
+<path d="M610 168 L610 132" class="l" marker-end="url(#h)"/>
+<text x="600" y="154" class="m" text-anchor="end">it differs, or there is more</text>
+<path d="M610 246 L610 288" class="l" marker-end="url(#h)"/>
+<text x="620" y="271" class="m">nothing left</text>
+<rect x="510" y="290" width="200" height="86" rx="6" class="ferry"/>
+<text x="610.0" y="313.5" class="b on" text-anchor="middle">ferry convert prove</text>
+<text x="610.0" y="329.5" class="onm" text-anchor="middle">adds small mistakes,</text>
+<text x="610.0" y="345.5" class="onm" text-anchor="middle">stops the database,</text>
+<text x="610.0" y="361.5" class="onm" text-anchor="middle">checks for known bugs</text>
+<rect x="20" y="290" width="410" height="86" rx="6" class="good"/>
+<text x="225.0" y="313.5" class="b" text-anchor="middle">Results</text>
+<text x="225.0" y="329.5" class="m" text-anchor="middle">REPORT.md: which routes are proven, and why not</text>
+<text x="225.0" y="345.5" class="m" text-anchor="middle">code.json: old and new code for the Code tab</text>
+<text x="225.0" y="361.5" class="m" text-anchor="middle">migration.json, tests and a Dockerfile</text>
+<path d="M510 333 L432 333" class="l" marker-end="url(#h)"/>
+</svg>

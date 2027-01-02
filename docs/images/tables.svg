@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d">
+<title id="t">The tables of Ferry&#x27;s own database</title>
+<desc id="d">Projects hold people, tokens and migrations. Each migration has its coordination state, measurements and history.</desc>
+<style>
+  svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 13px }
+  .bg { fill: #ffffff; stroke: #d1d9e0 } text { fill: #1f2328 } .m { fill: #59636e; font-size: 12px } .b { font-weight: 600 }
+  .box { fill: #f6f8fa; stroke: #818b98 } .old { fill: #fff1e5; stroke: #bc4c00 } .new { fill: #ddf4ff; stroke: #0969da }
+  .ferry { fill: #25292e; stroke: #25292e } .on { fill: #ffffff } .onm { fill: #d1d9e0; font-size: 12px }
+  .good { fill: #dafbe1; stroke: #1a7f37 } .warn { fill: #fff8c5; stroke: #9a6700 } .bad { fill: #ffebe9; stroke: #d1242f }
+  .group { fill: none; stroke: #d1d9e0; stroke-dasharray: 4 4 }
+  .l { stroke: #59636e; fill: none; stroke-width: 1.5 } .lo { stroke: #bc4c00; fill: none; stroke-width: 1.5 } .ln { stroke: #0969da; fill: none; stroke-width: 1.5 } .lb { stroke: #d1242f; fill: none; stroke-width: 1.5 }
+  .d { stroke-dasharray: 5 4 } .thin { stroke: #d1d9e0; fill: none }
+  .h { fill: #59636e } .ho { fill: #bc4c00 } .hn { fill: #0969da } .hb { fill: #d1242f } .lab { fill: #ffffff }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; stroke: #3d444d } text { fill: #f0f6fc } .m { fill: #9198a1 }
+    .box { fill: #151b23; stroke: #656c76 } .old { fill: #2b1a10; stroke: #db6d28 } .new { fill: #0f2138; stroke: #4493f8 }
+    .ferry { fill: #f0f6fc; stroke: #f0f6fc } .on { fill: #0d1117 } .onm { fill: #3d444d }
+    .good { fill: #12261e; stroke: #3fb950 } .warn { fill: #272215; stroke: #d29922 } .bad { fill: #24171c; stroke: #fa5e55 }
+    .group { stroke: #3d444d } .thin { stroke: #3d444d }
+    .l { stroke: #9198a1 } .lo { stroke: #db6d28 } .ln { stroke: #4493f8 } .lb { stroke: #fa5e55 }
+    .h { fill: #9198a1 } .ho { fill: #db6d28 } .hn { fill: #4493f8 } .hb { fill: #fa5e55 } .lab { fill: #0d1117 }
+  }
+</style>
+<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="h"/></marker><marker id="hr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="h"/></marker><marker id="ho" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="ho"/></marker><marker id="hor" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="ho"/></marker><marker id="hn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="hn"/></marker><marker id="hnr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="hn"/></marker><marker id="hb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="hb"/></marker><marker id="hbr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="hb"/></marker></defs>
+<rect x=".5" y=".5" width="959" height="469" rx="8" class="bg"/>
+<rect x="20" y="20" width="230" height="430" rx="8" class="group"/>
+<text x="36" y="44" class="b">People and access</text>
+<rect x="34" y="60" width="202" height="46" rx="6" class="box"/>
+<text x="135.0" y="79.5" class="b" text-anchor="middle">projects</text>
+<text x="135.0" y="95.5" class="m" text-anchor="middle">name</text>
+<rect x="34" y="124" width="202" height="46" rx="6" class="box"/>
+<text x="135.0" y="143.5" class="b" text-anchor="middle">members</text>
+<text x="135.0" y="159.5" class="m" text-anchor="middle">email and role in a project</text>
+<rect x="34" y="188" width="202" height="46" rx="6" class="box"/>
+<text x="135.0" y="207.5" class="b" text-anchor="middle">users</text>
+<text x="135.0" y="223.5" class="m" text-anchor="middle">identity at the sign-in provider</text>
+<rect x="34" y="252" width="202" height="46" rx="6" class="box"/>
+<text x="135.0" y="271.5" class="b" text-anchor="middle">sessions</text>
+<text x="135.0" y="287.5" class="m" text-anchor="middle">hash, ends after 8 hours</text>
+<rect x="34" y="316" width="202" height="46" rx="6" class="box"/>
+<text x="135.0" y="335.5" class="b" text-anchor="middle">api_tokens</text>
+<text x="135.0" y="351.5" class="m" text-anchor="middle">hash, role, owner, expiry</text>
+<rect x="34" y="380" width="202" height="46" rx="6" class="box"/>
+<text x="135.0" y="399.5" class="b" text-anchor="middle">audit_events</text>
+<text x="135.0" y="415.5" class="m" text-anchor="middle">history, can't be changed</text>
+<rect x="310" y="70" width="230" height="92" rx="6" class="new"/>
+<text x="425.0" y="96.5" class="b" text-anchor="middle">migrations</text>
+<text x="425.0" y="112.5" class="m" text-anchor="middle">settings, phase, step, version,</text>
+<text x="425.0" y="128.5" class="m" text-anchor="middle">who requested and approved,</text>
+<text x="425.0" y="144.5" class="m" text-anchor="middle">the hold of a running switch</text>
+<path d="M238 83 L308 83" class="l" marker-end="url(#h)"/>
+<text x="274" y="76" class="m" text-anchor="middle">has</text>
+<rect x="290" y="200" width="270" height="250" rx="8" class="group"/>
+<text x="306" y="224" class="b">Coordination</text>
+<rect x="310" y="236" width="230" height="44" rx="6" class="box"/>
+<text x="425.0" y="254.5" class="b" text-anchor="middle">leases</text>
+<text x="425.0" y="270.5" class="m" text-anchor="middle">which worker is in charge</text>
+<rect x="310" y="288" width="230" height="44" rx="6" class="box"/>
+<text x="425.0" y="306.5" class="b" text-anchor="middle">proxies</text>
+<text x="425.0" y="322.5" class="m" text-anchor="middle">version, hold state, last seen</text>
+<rect x="310" y="340" width="230" height="44" rx="6" class="box"/>
+<text x="425.0" y="358.5" class="b" text-anchor="middle">data_status</text>
+<text x="425.0" y="374.5" class="m" text-anchor="middle">checks, delay, rows that differ</text>
+<rect x="310" y="392" width="230" height="44" rx="6" class="box"/>
+<text x="425.0" y="410.5" class="b" text-anchor="middle">cutover_steps</text>
+<text x="425.0" y="426.5" class="m" text-anchor="middle">each step of a switch</text>
+<path d="M425 162 L425 198" class="l" marker-end="url(#h)"/>
+<rect x="600" y="20" width="340" height="430" rx="8" class="group"/>
+<text x="616" y="44" class="b">What Ferry saw</text>
+<rect x="616" y="60" width="308" height="46" rx="6" class="box"/>
+<text x="770.0" y="79.5" class="b" text-anchor="middle">samples</text>
+<text x="770.0" y="95.5" class="m" text-anchor="middle">results each second, kept 2 hours or this step</text>
+<rect x="616" y="124" width="308" height="46" rx="6" class="box"/>
+<text x="770.0" y="143.5" class="b" text-anchor="middle">decisions</text>
+<text x="770.0" y="159.5" class="m" text-anchor="middle">numbers behind each decision, 90 days</text>
+<rect x="616" y="188" width="308" height="46" rx="6" class="box"/>
+<text x="770.0" y="207.5" class="b" text-anchor="middle">answers, answer_differences</text>
+<text x="770.0" y="223.5" class="m" text-anchor="middle">compared and different, by route</text>
+<rect x="616" y="252" width="308" height="46" rx="6" class="box"/>
+<text x="770.0" y="271.5" class="b" text-anchor="middle">performance, performance_slots</text>
+<text x="770.0" y="287.5" class="m" text-anchor="middle">response times before and after</text>
+<rect x="616" y="316" width="308" height="46" rx="6" class="box"/>
+<text x="770.0" y="335.5" class="b" text-anchor="middle">kept_requests</text>
+<text x="770.0" y="351.5" class="m" text-anchor="middle">single requests, 7 days</text>
+<rect x="616" y="380" width="308" height="46" rx="6" class="box"/>
+<text x="770.0" y="399.5" class="b" text-anchor="middle">code_comparisons</text>
+<text x="770.0" y="415.5" class="m" text-anchor="middle">code of both services</text>
+<path d="M540 116 L598 116" class="l" marker-end="url(#h)"/>
+</svg>

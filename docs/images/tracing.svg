@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="t d">
+<title id="t">From one answer to its cause</title>
+<desc id="d">The ID of an answer leads to the kept request, to the version of the settings, to the change that made them, and to the numbers behind that change. The same ID is in the logs.</desc>
+<style>
+  svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 13px }
+  .bg { fill: #ffffff; stroke: #d1d9e0 } text { fill: #1f2328 } .m { fill: #59636e; font-size: 12px } .b { font-weight: 600 }
+  .box { fill: #f6f8fa; stroke: #818b98 } .old { fill: #fff1e5; stroke: #bc4c00 } .new { fill: #ddf4ff; stroke: #0969da }
+  .ferry { fill: #25292e; stroke: #25292e } .on { fill: #ffffff } .onm { fill: #d1d9e0; font-size: 12px }
+  .good { fill: #dafbe1; stroke: #1a7f37 } .warn { fill: #fff8c5; stroke: #9a6700 } .bad { fill: #ffebe9; stroke: #d1242f }
+  .group { fill: none; stroke: #d1d9e0; stroke-dasharray: 4 4 }
+  .l { stroke: #59636e; fill: none; stroke-width: 1.5 } .lo { stroke: #bc4c00; fill: none; stroke-width: 1.5 } .ln { stroke: #0969da; fill: none; stroke-width: 1.5 } .lb { stroke: #d1242f; fill: none; stroke-width: 1.5 }
+  .d { stroke-dasharray: 5 4 } .thin { stroke: #d1d9e0; fill: none }
+  .h { fill: #59636e } .ho { fill: #bc4c00 } .hn { fill: #0969da } .hb { fill: #d1242f } .lab { fill: #ffffff }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; stroke: #3d444d } text { fill: #f0f6fc } .m { fill: #9198a1 }
+    .box { fill: #151b23; stroke: #656c76 } .old { fill: #2b1a10; stroke: #db6d28 } .new { fill: #0f2138; stroke: #4493f8 }
+    .ferry { fill: #f0f6fc; stroke: #f0f6fc } .on { fill: #0d1117 } .onm { fill: #3d444d }
+    .good { fill: #12261e; stroke: #3fb950 } .warn { fill: #272215; stroke: #d29922 } .bad { fill: #24171c; stroke: #fa5e55 }
+    .group { stroke: #3d444d } .thin { stroke: #3d444d }
+    .l { stroke: #9198a1 } .lo { stroke: #db6d28 } .ln { stroke: #4493f8 } .lb { stroke: #fa5e55 }
+    .h { fill: #9198a1 } .ho { fill: #db6d28 } .hn { fill: #4493f8 } .hb { fill: #fa5e55 } .lab { fill: #0d1117 }
+  }
+</style>
+<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="h"/></marker><marker id="hr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="h"/></marker><marker id="ho" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="ho"/></marker><marker id="hor" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="ho"/></marker><marker id="hn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="hn"/></marker><marker id="hnr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="hn"/></marker><marker id="hb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="hb"/></marker><marker id="hbr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="hb"/></marker></defs>
+<rect x=".5" y=".5" width="959" height="329" rx="8" class="bg"/>
+<rect x="20" y="60" width="160" height="86" rx="6" class="box"/>
+<text x="100.0" y="91.5" class="b" text-anchor="middle">One answer</text>
+<text x="100.0" y="107.5" class="m" text-anchor="middle">X-Request-Id:</text>
+<text x="100.0" y="123.5" class="m" text-anchor="middle">01kdv0…0001</text>
+<rect x="210" y="60" width="160" height="86" rx="6" class="new"/>
+<text x="290.0" y="91.5" class="b" text-anchor="middle">The request</text>
+<text x="290.0" y="107.5" class="m" text-anchor="middle">which services were</text>
+<text x="290.0" y="123.5" class="m" text-anchor="middle">asked, for how long</text>
+<path d="M180 103 L208 103" class="l" marker-end="url(#h)"/>
+<rect x="400" y="60" width="160" height="86" rx="6" class="new"/>
+<text x="480.0" y="91.5" class="b" text-anchor="middle">The settings</text>
+<text x="480.0" y="107.5" class="m" text-anchor="middle">version 3: 25% of the</text>
+<text x="480.0" y="123.5" class="m" text-anchor="middle">users on the new one</text>
+<path d="M370 103 L398 103" class="l" marker-end="url(#h)"/>
+<rect x="590" y="60" width="160" height="86" rx="6" class="new"/>
+<text x="670.0" y="91.5" class="b" text-anchor="middle">The change</text>
+<text x="670.0" y="107.5" class="m" text-anchor="middle">who or which rule made</text>
+<text x="670.0" y="123.5" class="m" text-anchor="middle">version 3, and when</text>
+<path d="M560 103 L588 103" class="l" marker-end="url(#h)"/>
+<rect x="780" y="60" width="160" height="86" rx="6" class="new"/>
+<text x="860.0" y="91.5" class="b" text-anchor="middle">The evidence</text>
+<text x="860.0" y="107.5" class="m" text-anchor="middle">the numbers that the</text>
+<text x="860.0" y="123.5" class="m" text-anchor="middle">rule had at that time</text>
+<path d="M750 103 L778 103" class="l" marker-end="url(#h)"/>
+<text x="290" y="42" class="m" text-anchor="middle">Requests tab, ferry trace</text>
+<text x="670" y="42" class="m" text-anchor="middle">Activity</text>
+<text x="860" y="42" class="m" text-anchor="middle">Decisions tab, ferry why</text>
+<path d="M210 50 H560" class="thin"/><path d="M590 50 H750" class="thin"/><path d="M780 50 H940" class="thin"/>
+<path d="M100 146 L100 262 L208 262" class="l" marker-end="url(#h)"/>
+<text x="110" y="200" class="m">the same ID</text>
+<rect x="210" y="232" width="236" height="60" rx="6" class="ferry"/>
+<text x="328.0" y="258.5" class="b on" text-anchor="middle">Log of ferry-proxy</text>
+<text x="328.0" y="274.5" class="onm" text-anchor="middle">one line for every request</text>
+<rect x="457" y="232" width="236" height="60" rx="6" class="old"/>
+<text x="575.0" y="258.5" class="b" text-anchor="middle">Log of the old service</text>
+<text x="575.0" y="274.5" class="m" text-anchor="middle">if it writes the header down</text>
+<rect x="704" y="232" width="236" height="60" rx="6" class="new"/>
+<text x="822.0" y="258.5" class="b" text-anchor="middle">Log of the new service</text>
+<text x="822.0" y="274.5" class="m" text-anchor="middle">if it writes the header down</text>
+</svg>

@@ -184,6 +184,9 @@ func TestInputIsStrict(t *testing.T) {
 		if got >= 400 && !strings.Contains(res, `"request_id"`) {
 			t.Errorf("not a problem response: %.200s", res)
 		}
+		if got == 422 && !strings.Contains(res, `"fields":[{"field":"`) {
+			t.Errorf("doesn't name the field: %.300s", res)
+		}
 	}
 	r, _ := http.NewRequest("POST", e.URL+path, strings.NewReader("name=a"))
 	r.Header.Set("Authorization", "Bearer "+tok)

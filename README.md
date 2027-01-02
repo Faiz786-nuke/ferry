@@ -10,6 +10,10 @@ worse. A second person has to approve the database switch.
 > **Status:** moving traffic and data is built, and so is guiding and checking the
 > rewrite of a Node.js service in Go or Rust. Nobody has used it in production yet.
 
+**[Read the guide](docs/guide.md)** for every feature, with pictures and diagrams.
+
+![A move in progress: 25% of the users are on the new service](docs/images/overview.png)
+
 ## See it work
 
 You need Docker with Compose.
@@ -112,7 +116,8 @@ Kubernetes install.
 
 ## More
 
-- [Converting a service](docs/converting.md) from Node.js to Go
+- [The guide](docs/guide.md): how every part works, the API, all settings
+- [Converting a service](docs/converting.md) from Node.js to Go or Rust
 - [Runbook](docs/runbooks/operations.md): installing, moving a service, and every alert
 - [The 20 production checks](docs/production-checks.md) and how each is proven
 - [Threat model](docs/threat-model.md)

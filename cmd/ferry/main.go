@@ -43,7 +43,7 @@ const usage = `Usage: ferry <command> [options]
                                     approve_cutover, rollback or finalise
   verify                            replay recorded requests against both services
                                     (ferry verify -h explains the options)
-  convert                           rewrite a Node.js service in Go, step by step
+  convert                           rewrite a Node.js service in Go or Rust, step by step
                                     (ferry convert -h explains the steps)
   version
 
