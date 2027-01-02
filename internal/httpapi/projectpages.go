@@ -72,11 +72,12 @@ var eventText = map[string]string{
 	"migration.updated":    "Configuration changed",
 	"project.created":      "Project created",
 	"token.revoked":        "Token revoked",
+	"code.saved":           "Code of both services saved",
 }
 
 var eventIcon = map[string]string{
 	"migration.created": "plus", "project.created": "project", "member.set": "people", "token.created": "key", "token.revoked": "key",
-	"user.pause": "pause", "user.resume": "play", "user.restart_step": "restart", "proxy.forgotten": "trash",
+	"user.pause": "pause", "user.resume": "play", "user.restart_step": "restart", "proxy.forgotten": "trash", "code.saved": "code",
 }
 
 // describe puts an audit entry in words.

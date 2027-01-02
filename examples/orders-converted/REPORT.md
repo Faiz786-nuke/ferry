@@ -1,6 +1,6 @@
 # Result of the conversion
 
-Written by Ferry on 2026-12-30, for code with fingerprint `3f36a4e703b0`. It is out of date as soon as the code changes.
+Written by Ferry on 2027-01-01, for code with fingerprint `3f36a4e703b0`. It is out of date as soon as the code changes.
 
 **6 proven, 0 not proven, 0 not converted.**
 
@@ -21,9 +21,9 @@ Reading requests from 16 clients for 5 seconds each, on one computer and through
 
 | | Old | New |
 |---|---|---|
-| Requests per second | 10289 | 12215 |
-| 95% are faster than | 2.3ms | 1.9ms |
-| Most memory used | 38 MB | 13 MB |
+| Requests per second | 9173 | 10454 |
+| 95% are faster than | 2.7ms | 2.4ms |
+| Most memory used | 35 MB | 12 MB |
 | Failed | 0 | 0 |
 
 ## Mistakes that no request noticed

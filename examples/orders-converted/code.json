@@ -1,0 +1,355 @@
+{
+ "made": "2027-01-01T16:48:47Z",
+ "code": "3f36a4e703b067030913c4abd38356950dd85187a1e0dc2ba3819a91cc2faea9",
+ "old": {
+  "language": "JavaScript",
+  "files": 1,
+  "lines": 64,
+  "dependencies": 1,
+  "per_second": 9173.490607356469,
+  "p95_ms": 2.716167,
+  "memory": 37224448
+ },
+ "new": {
+  "language": "Go",
+  "files": 3,
+  "lines": 360,
+  "dependencies": 1,
+  "per_second": 10454.224077882944,
+  "p95_ms": 2.412042,
+  "memory": 13213696
+ },
+ "routes": [
+  {
+   "name": "GET /healthz",
+   "result": "proven",
+   "requests": 3,
+   "tried": 33,
+   "noticed": 30,
+   "old": [
+    {
+     "file": "server.js",
+     "from": 62,
+     "code": "    send(res, 404, { error: \"not found\" });"
+    }
+   ],
+   "new": []
+  },
+  {
+   "name": "POST /orders",
+   "result": "proven",
+   "requests": 77,
+   "tried": 97,
+   "noticed": 83,
+   "old": [
+    {
+     "file": "server.js",
+     "from": 14,
+     "code": "const order = (r) => ({\n  id: Number(r.id), customer: r.customer, item: r.item, quantity: r.quantity, price: r.price,\n  status: r.status, created_at: r.created_at.toISOString(), updated_at: r.updated_at.toISOString(),\n});\n\nconst read = async (req) => {\n  let body = \"\";\n  for await (const chunk of req) {\n    body += chunk;\n    if (body.length > 65536) throw new Error(\"too large\");\n  }\n  return JSON.parse(body);\n};\n\nconst text = (v) => typeof v === \"string\" && v.length > 0 && v.length <= 200;"
+    },
+    {
+     "file": "server.js",
+     "from": 36,
+     "code": "      let b;\n      try { b = await read(req); } catch { return send(res, 400, { error: \"invalid JSON\" }); }\n      if (!text(b?.customer) || !text(b?.item) || !Number.isInteger(b?.quantity) || b.quantity < 1 || !/^\\d{1,10}\\.\\d{2}$/.test(b?.price))\n        return send(res, 400, { error: \"invalid order\" });\n      const key = req.headers[\"idempotency-key\"] || null;\n      const r = await pool.query(\n        `INSERT INTO orders (customer, item, quantity, price, idempotency_key) VALUES ($1,$2,$3,$4,$5)\n         ON CONFLICT (idempotency_key) DO UPDATE SET idempotency_key = excluded.idempotency_key RETURNING ${cols}`,\n        [b.customer, b.item, b.quantity, b.price, key]);\n      return send(res, 201, order(r.rows[0]));\n    }"
+    },
+    {
+     "file": "server.js",
+     "from": 62,
+     "code": "    send(res, 404, { error: \"not found\" });"
+    },
+    {
+     "file": "server.js",
+     "from": 64,
+     "code": "    console.error(JSON.stringify({ level: \"error\", msg: e.message }));\n    send(res, 500, { error: \"internal\" });\n  }"
+    }
+   ],
+   "new": [
+    {
+     "file": "orders.go",
+     "from": 23,
+     "code": "func (t stamp) MarshalJSON() ([]byte, error) {\n\treturn []byte(`\"` + time.Time(t).UTC().Format(\"2006-01-02T15:04:05.000Z\") + `\"`), nil\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 38,
+     "code": "func scan(r pgx.Row) (o order, err error) {\n\tvar created, updated time.Time\n\terr = r.Scan(&o.ID, &o.Customer, &o.Item, &o.Quantity, &o.Price, &o.Status, &created, &updated)\n\to.CreatedAt, o.UpdatedAt = stamp(created), stamp(updated)\n\treturn o, err\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 45,
+     "code": "func internal(w http.ResponseWriter, err error) {\n\tslog.Error(\"request failed\", \"err\", err)\n\tsendJSON(w, http.StatusInternalServerError, contentType, problem{\"internal\"})\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 56,
+     "code": "// read parses the body like JSON.parse. The limit counts UTF-16 units.\nfunc read(r *http.Request) (map[string]any, error) {\n\tb, err := io.ReadAll(io.LimitReader(r.Body, 3*maxBody+1))\n\tif err != nil || len(b) > 3*maxBody || units(string(b)) > maxBody {\n\t\treturn nil, errBody\n\t}\n\td := json.NewDecoder(strings.NewReader(string(b)))\n\td.UseNumber()\n\tvar v any\n\tif err := d.Decode(&v); err != nil {\n\t\treturn nil, errBody\n\t}\n\tif _, err := d.Token(); err != io.EOF {\n\t\treturn nil, errBody\n\t}\n\tm, _ := v.(map[string]any) // other values have no fields\n\treturn m, nil\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 75,
+     "code": "func text(v any) (string, bool) {\n\ts, ok := v.(string)\n\tn := units(s)\n\treturn s, ok && n > 0 && n <= 200\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 81,
+     "code": "var priceRe = regexp.MustCompile(`^\\d{1,10}\\.\\d{2}$`)"
+    },
+    {
+     "file": "orders.go",
+     "from": 83,
+     "code": "// price accepts numbers too, because RegExp.test turns its argument into text.\n// A list with one price also passes, and then fails in the database.\nfunc price(v any) (string, bool) {\n\tif l, isList := v.([]any); isList && len(l) == 1 {\n\t\ts, ok := price(l[0])\n\t\treturn \"{\" + s + \"}\", ok\n\t}\n\ts, ok := v.(string)\n\tif n, isNumber := v.(json.Number); isNumber {\n\t\tf, err := n.Float64()\n\t\ts, ok = strconv.FormatFloat(f, 'f', -1, 64), err == nil\n\t}\n\treturn s, ok && priceRe.MatchString(s)\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 98,
+     "code": "func (a *app) createOrder(w http.ResponseWriter, r *http.Request) {\n\tb, err := read(r)\n\tif err != nil {\n\t\tsendJSON(w, http.StatusBadRequest, contentType, problem{\"invalid JSON\"})\n\t\treturn\n\t}\n\tcustomer, ok1 := text(b[\"customer\"])\n\titem, ok2 := text(b[\"item\"])\n\tnumber, _ := b[\"quantity\"].(json.Number)\n\tquantity, err := number.Float64()\n\tamount, ok3 := price(b[\"price\"])\n\tif !ok1 || !ok2 || err != nil || quantity != math.Trunc(quantity) || quantity < 1 || !ok3 {\n\t\tsendJSON(w, http.StatusBadRequest, contentType, problem{\"invalid order\"})\n\t\treturn\n\t}\n\tif quantity > math.MaxInt32 {\n\t\tinternal(w, errors.New(\"quantity is out of range for the column\"))\n\t\treturn\n\t}\n\tvar key *string\n\tif v := latin1(strings.Join(r.Header.Values(\"Idempotency-Key\"), \", \")); v != \"\" {\n\t\tkey = &v\n\t}\n\to, err := scan(a.db.QueryRow(r.Context(), `INSERT INTO orders (customer, item, quantity, price, idempotency_key) VALUES ($1,$2,$3,$4,$5)\n\t\tON CONFLICT (idempotency_key) DO UPDATE SET idempotency_key = excluded.idempotency_key RETURNING `+cols,\n\t\tcustomer, item, int32(quantity), amount, key))\n\tif err != nil {\n\t\tinternal(w, err)\n\t\treturn\n\t}\n\tsendJSON(w, http.StatusCreated, contentType, o)\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 205,
+     "code": "// latin1 reads a header like Node, which takes each byte as one character.\nfunc latin1(s string) string {\n\tr := make([]rune, len(s))\n\tfor i := range len(s) {\n\t\tr[i] = rune(s[i])\n\t}\n\treturn string(r)\n}"
+    },
+    {
+     "file": "routes.go",
+     "from": 15,
+     "code": "var orderPath = regexp.MustCompile(`^/orders/(\\d{1,15})$`)"
+    }
+   ]
+  },
+  {
+   "name": "GET /orders",
+   "result": "proven",
+   "requests": 29,
+   "tried": 64,
+   "noticed": 60,
+   "old": [
+    {
+     "file": "server.js",
+     "from": 14,
+     "code": "const order = (r) => ({\n  id: Number(r.id), customer: r.customer, item: r.item, quantity: r.quantity, price: r.price,\n  status: r.status, created_at: r.created_at.toISOString(), updated_at: r.updated_at.toISOString(),\n});"
+    },
+    {
+     "file": "server.js",
+     "from": 48,
+     "code": "      const r = await pool.query(`SELECT ${cols} FROM orders WHERE customer = $1 ORDER BY id DESC LIMIT 20`, [url.searchParams.get(\"customer\") ?? \"\"]);\n      return send(res, 200, { orders: r.rows.map(order) });\n    }"
+    },
+    {
+     "file": "server.js",
+     "from": 64,
+     "code": "    console.error(JSON.stringify({ level: \"error\", msg: e.message }));\n    send(res, 500, { error: \"internal\" });\n  }"
+    }
+   ],
+   "new": [
+    {
+     "file": "orders.go",
+     "from": 23,
+     "code": "func (t stamp) MarshalJSON() ([]byte, error) {\n\treturn []byte(`\"` + time.Time(t).UTC().Format(\"2006-01-02T15:04:05.000Z\") + `\"`), nil\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 38,
+     "code": "func scan(r pgx.Row) (o order, err error) {\n\tvar created, updated time.Time\n\terr = r.Scan(&o.ID, &o.Customer, &o.Item, &o.Quantity, &o.Price, &o.Status, &created, &updated)\n\to.CreatedAt, o.UpdatedAt = stamp(created), stamp(updated)\n\treturn o, err\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 45,
+     "code": "func internal(w http.ResponseWriter, err error) {\n\tslog.Error(\"request failed\", \"err\", err)\n\tsendJSON(w, http.StatusInternalServerError, contentType, problem{\"internal\"})\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 131,
+     "code": "// first is URLSearchParams.get: \"+\" is a space, \";\" separates nothing, and a\n// broken escape stays as it is.\nfunc first(query, name string) string {\n\tdecode := func(s string) string {\n\t\ts = strings.ReplaceAll(s, \"+\", \" \")\n\t\tvar b strings.Builder\n\t\tfor i := 0; i < len(s); i++ {\n\t\t\tif s[i] == '%' && i+2 < len(s) {\n\t\t\t\tif n, err := strconv.ParseUint(s[i+1:i+3], 16, 8); err == nil {\n\t\t\t\t\tb.WriteByte(byte(n))\n\t\t\t\t\ti += 2\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t}\n\t\t\tb.WriteByte(s[i])\n\t\t}\n\t\treturn strings.ToValidUTF8(b.String(), \"\\uFFFD\")\n\t}\n\tfor part := range strings.SplitSeq(query, \"&\") {\n\t\tk, v, _ := strings.Cut(part, \"=\")\n\t\tif decode(k) == name {\n\t\t\treturn decode(v)\n\t\t}\n\t}\n\treturn \"\"\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 158,
+     "code": "func (a *app) listOrders(w http.ResponseWriter, r *http.Request) {\n\trows, err := a.db.Query(r.Context(), `SELECT `+cols+` FROM orders WHERE customer = $1 ORDER BY id DESC LIMIT 20`, first(r.URL.RawQuery, \"customer\"))\n\tif err != nil {\n\t\tinternal(w, err)\n\t\treturn\n\t}\n\tlist, err := pgx.CollectRows(rows, func(r pgx.CollectableRow) (order, error) { return scan(r) })\n\tif err != nil {\n\t\tinternal(w, err)\n\t\treturn\n\t}\n\tsendJSON(w, http.StatusOK, contentType, struct {\n\t\tOrders []order `json:\"orders\"`\n\t}{list})\n}"
+    }
+   ]
+  },
+  {
+   "name": "GET /orders/:id",
+   "result": "proven",
+   "requests": 17,
+   "tried": 50,
+   "noticed": 45,
+   "old": [
+    {
+     "file": "server.js",
+     "from": 14,
+     "code": "const order = (r) => ({\n  id: Number(r.id), customer: r.customer, item: r.item, quantity: r.quantity, price: r.price,\n  status: r.status, created_at: r.created_at.toISOString(), updated_at: r.updated_at.toISOString(),\n});"
+    },
+    {
+     "file": "server.js",
+     "from": 52,
+     "code": "      const r = await pool.query(`SELECT ${cols} FROM orders WHERE id = $1`, [id]);\n      return r.rows[0] ? send(res, 200, order(r.rows[0])) : send(res, 404, { error: \"not found\" });\n    }"
+    },
+    {
+     "file": "server.js",
+     "from": 62,
+     "code": "    send(res, 404, { error: \"not found\" });"
+    }
+   ],
+   "new": [
+    {
+     "file": "orders.go",
+     "from": 23,
+     "code": "func (t stamp) MarshalJSON() ([]byte, error) {\n\treturn []byte(`\"` + time.Time(t).UTC().Format(\"2006-01-02T15:04:05.000Z\") + `\"`), nil\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 38,
+     "code": "func scan(r pgx.Row) (o order, err error) {\n\tvar created, updated time.Time\n\terr = r.Scan(&o.ID, &o.Customer, &o.Item, &o.Quantity, &o.Price, &o.Status, &created, &updated)\n\to.CreatedAt, o.UpdatedAt = stamp(created), stamp(updated)\n\treturn o, err\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 174,
+     "code": "func (a *app) one(w http.ResponseWriter, o order, err error) {\n\tswitch {\n\tcase errors.Is(err, pgx.ErrNoRows):\n\t\tsendJSON(w, http.StatusNotFound, contentType, problem{\"not found\"})\n\tcase err != nil:\n\t\tinternal(w, err)\n\tdefault:\n\t\tsendJSON(w, http.StatusOK, contentType, o)\n\t}\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 185,
+     "code": "func (a *app) getOrder(w http.ResponseWriter, r *http.Request, id string) {\n\to, err := scan(a.db.QueryRow(r.Context(), `SELECT `+cols+` FROM orders WHERE id = $1`, id))\n\ta.one(w, o, err)\n}"
+    }
+   ]
+  },
+  {
+   "name": "PATCH /orders/:id",
+   "result": "proven",
+   "requests": 19,
+   "tried": 63,
+   "noticed": 56,
+   "old": [
+    {
+     "file": "server.js",
+     "from": 14,
+     "code": "const order = (r) => ({\n  id: Number(r.id), customer: r.customer, item: r.item, quantity: r.quantity, price: r.price,\n  status: r.status, created_at: r.created_at.toISOString(), updated_at: r.updated_at.toISOString(),\n});\n\nconst read = async (req) => {\n  let body = \"\";\n  for await (const chunk of req) {\n    body += chunk;\n    if (body.length > 65536) throw new Error(\"too large\");\n  }\n  return JSON.parse(body);\n};"
+    },
+    {
+     "file": "server.js",
+     "from": 56,
+     "code": "      let b;\n      try { b = await read(req); } catch { return send(res, 400, { error: \"invalid JSON\" }); }\n      if (![\"new\", \"paid\", \"shipped\"].includes(b?.status)) return send(res, 400, { error: \"invalid status\" });\n      const r = await pool.query(`UPDATE orders SET status = $2, updated_at = now() WHERE id = $1 RETURNING ${cols}`, [id, b.status]);\n      return r.rows[0] ? send(res, 200, order(r.rows[0])) : send(res, 404, { error: \"not found\" });\n    }\n    send(res, 404, { error: \"not found\" });"
+    }
+   ],
+   "new": [
+    {
+     "file": "orders.go",
+     "from": 23,
+     "code": "func (t stamp) MarshalJSON() ([]byte, error) {\n\treturn []byte(`\"` + time.Time(t).UTC().Format(\"2006-01-02T15:04:05.000Z\") + `\"`), nil\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 38,
+     "code": "func scan(r pgx.Row) (o order, err error) {\n\tvar created, updated time.Time\n\terr = r.Scan(&o.ID, &o.Customer, &o.Item, &o.Quantity, &o.Price, &o.Status, &created, &updated)\n\to.CreatedAt, o.UpdatedAt = stamp(created), stamp(updated)\n\treturn o, err\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 56,
+     "code": "// read parses the body like JSON.parse. The limit counts UTF-16 units.\nfunc read(r *http.Request) (map[string]any, error) {\n\tb, err := io.ReadAll(io.LimitReader(r.Body, 3*maxBody+1))\n\tif err != nil || len(b) > 3*maxBody || units(string(b)) > maxBody {\n\t\treturn nil, errBody\n\t}\n\td := json.NewDecoder(strings.NewReader(string(b)))\n\td.UseNumber()\n\tvar v any\n\tif err := d.Decode(&v); err != nil {\n\t\treturn nil, errBody\n\t}\n\tif _, err := d.Token(); err != io.EOF {\n\t\treturn nil, errBody\n\t}\n\tm, _ := v.(map[string]any) // other values have no fields\n\treturn m, nil\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 174,
+     "code": "func (a *app) one(w http.ResponseWriter, o order, err error) {\n\tswitch {\n\tcase errors.Is(err, pgx.ErrNoRows):\n\t\tsendJSON(w, http.StatusNotFound, contentType, problem{\"not found\"})\n\tcase err != nil:\n\t\tinternal(w, err)\n\tdefault:\n\t\tsendJSON(w, http.StatusOK, contentType, o)\n\t}\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 190,
+     "code": "func (a *app) updateOrder(w http.ResponseWriter, r *http.Request, id string) {\n\tb, err := read(r)\n\tif err != nil {\n\t\tsendJSON(w, http.StatusBadRequest, contentType, problem{\"invalid JSON\"})\n\t\treturn\n\t}\n\tstatus, _ := b[\"status\"].(string)\n\tif status != \"new\" && status != \"paid\" && status != \"shipped\" {\n\t\tsendJSON(w, http.StatusBadRequest, contentType, problem{\"invalid status\"})\n\t\treturn\n\t}\n\to, err := scan(a.db.QueryRow(r.Context(), `UPDATE orders SET status = $2, updated_at = now() WHERE id = $1 RETURNING `+cols, id, status))\n\ta.one(w, o, err)\n}"
+    }
+   ]
+  },
+  {
+   "name": "(any other request)",
+   "result": "proven",
+   "requests": 25,
+   "tried": 54,
+   "noticed": 48,
+   "old": [
+    {
+     "file": "server.js",
+     "from": 14,
+     "code": "const order = (r) => ({\n  id: Number(r.id), customer: r.customer, item: r.item, quantity: r.quantity, price: r.price,\n  status: r.status, created_at: r.created_at.toISOString(), updated_at: r.updated_at.toISOString(),\n});"
+    },
+    {
+     "file": "server.js",
+     "from": 52,
+     "code": "      const r = await pool.query(`SELECT ${cols} FROM orders WHERE id = $1`, [id]);\n      return r.rows[0] ? send(res, 200, order(r.rows[0])) : send(res, 404, { error: \"not found\" });\n    }"
+    },
+    {
+     "file": "server.js",
+     "from": 62,
+     "code": "    send(res, 404, { error: \"not found\" });"
+    }
+   ],
+   "new": [
+    {
+     "file": "orders.go",
+     "from": 23,
+     "code": "func (t stamp) MarshalJSON() ([]byte, error) {\n\treturn []byte(`\"` + time.Time(t).UTC().Format(\"2006-01-02T15:04:05.000Z\") + `\"`), nil\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 38,
+     "code": "func scan(r pgx.Row) (o order, err error) {\n\tvar created, updated time.Time\n\terr = r.Scan(&o.ID, &o.Customer, &o.Item, &o.Quantity, &o.Price, &o.Status, &created, &updated)\n\to.CreatedAt, o.UpdatedAt = stamp(created), stamp(updated)\n\treturn o, err\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 174,
+     "code": "func (a *app) one(w http.ResponseWriter, o order, err error) {\n\tswitch {\n\tcase errors.Is(err, pgx.ErrNoRows):\n\t\tsendJSON(w, http.StatusNotFound, contentType, problem{\"not found\"})\n\tcase err != nil:\n\t\tinternal(w, err)\n\tdefault:\n\t\tsendJSON(w, http.StatusOK, contentType, o)\n\t}\n}"
+    },
+    {
+     "file": "orders.go",
+     "from": 185,
+     "code": "func (a *app) getOrder(w http.ResponseWriter, r *http.Request, id string) {\n\to, err := scan(a.db.QueryRow(r.Context(), `SELECT `+cols+` FROM orders WHERE id = $1`, id))\n\ta.one(w, o, err)\n}"
+    }
+   ]
+  }
+ ],
+ "shared": {
+  "old": [
+   {
+    "file": "server.js",
+    "from": 9,
+    "code": "const send = (res, status, body) => {\n  res.writeHead(status, { \"Content-Type\": \"application/json\" });\n  res.end(JSON.stringify(body));\n};"
+   },
+   {
+    "file": "server.js",
+    "from": 30,
+    "code": "const server = http.createServer(async (req, res) => {\n  const url = new URL(req.url, \"http://x\");\n  const id = url.pathname.match(/^\\/orders\\/(\\d{1,15})$/)?.[1];\n  try {\n    if (req.method === \"GET\" && url.pathname === \"/healthz\") return send(res, 200, { ok: true });\n    if (req.method === \"POST\" && url.pathname === \"/orders\") {"
+   },
+   {
+    "file": "server.js",
+    "from": 47,
+    "code": "    if (req.method === \"GET\" && url.pathname === \"/orders\") {"
+   },
+   {
+    "file": "server.js",
+    "from": 51,
+    "code": "    if (id && req.method === \"GET\") {"
+   },
+   {
+    "file": "server.js",
+    "from": 55,
+    "code": "    if (id && req.method === \"PATCH\") {"
+   },
+   {
+    "file": "server.js",
+    "from": 63,
+    "code": "  } catch (e) {"
+   }
+  ],
+  "new": [
+   {
+    "file": "routes.go",
+    "from": 17,
+    "code": "// routes doesn't use http.ServeMux, which would redirect and answer 405.\nfunc (a *app) routes() http.Handler {\n\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tp := pathname(r.RequestURI)\n\t\tid := \"\"\n\t\tif m := orderPath.FindStringSubmatch(p); m != nil {\n\t\t\tid = m[1]\n\t\t}\n\t\tswitch {\n\t\tcase r.Method == http.MethodGet && p == \"/healthz\":\n\t\t\tsendJSON(w, http.StatusOK, contentType, struct {\n\t\t\t\tOK bool `json:\"ok\"`\n\t\t\t}{true})\n\t\tcase r.Method == http.MethodPost && p == \"/orders\":\n\t\t\ta.createOrder(w, r)\n\t\tcase r.Method == http.MethodGet && p == \"/orders\":\n\t\t\ta.listOrders(w, r)\n\t\tcase r.Method == http.MethodGet && id != \"\":\n\t\t\ta.getOrder(w, r, id)\n\t\tcase r.Method == http.MethodPatch && id != \"\":\n\t\t\ta.updateOrder(w, r, id)\n\t\tdefault:\n\t\t\tsendJSON(w, http.StatusNotFound, contentType, problem{\"not found\"})\n\t\t}\n\t})\n}"
+   },
+   {
+    "file": "routes.go",
+    "from": 44,
+    "code": "// pathname is what new URL(req.url, \"http://x\").pathname gives: \"\\\" is \"/\", dot\n// segments are resolved, and after \"//\" comes the name of a host.\nfunc pathname(target string) string {\n\tp, _, _ := strings.Cut(target, \"?\")\n\tp = strings.ReplaceAll(p, `\\`, \"/\")\n\tif strings.HasPrefix(p, \"//\") {\n\t\t_, rest, _ := strings.Cut(strings.TrimLeft(p, \"/\"), \"/\")\n\t\tp = \"/\" + rest\n\t}\n\tvar out []string\n\tparts := strings.Split(p, \"/\")[1:]\n\tfor i, s := range parts {\n\t\tlast := i == len(parts)-1\n\t\tswitch strings.ReplaceAll(strings.ToLower(s), \"%2e\", \".\") {\n\t\tcase \"..\":\n\t\t\tout = out[:max(len(out)-1, 0)]\n\t\tcase \".\":\n\t\tdefault:\n\t\t\tout = append(out, s)\n\t\t\tcontinue\n\t\t}\n\t\tif last {\n\t\t\tout = append(out, \"\")\n\t\t}\n\t}\n\treturn \"/\" + strings.Join(out, \"/\")\n}"
+   }
+  ]
+ }
+}

@@ -2,14 +2,17 @@ package httpx
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"log/slog"
 	"net"
 	"net/http/httptest"
+	"regexp"
 	"strings"
 	"testing"
 
 	"ferry/internal/auth"
+	"ferry/internal/trail"
 )
 
 func TestLogsNeverContainCredentials(t *testing.T) {
@@ -21,6 +24,26 @@ func TestLogsNeverContainCredentials(t *testing.T) {
 	if out := buf.String(); strings.Contains(out, "hunter2") || strings.Contains(out, tok) {
 		t.Fatal(out)
 	}
+}
+
+// The quick checks must agree with the expressions they stand in for.
+func FuzzRedact(f *testing.F) {
+	for _, s := range []string{"", "x_token", "TOKE\u212a", "pa\u017fsword", "myDSN", "tok", "abcdefgh", "a b c d e f", "postgres://a:b@c/d", "PassWord='a b' x", "ferry_" + strings.Repeat("a", 43)} {
+		f.Add(s)
+	}
+	id := regexp.MustCompile(`^[A-Za-z0-9_-]{8,64}$`)
+	f.Fuzz(func(t *testing.T, s string) {
+		if got, want := secretKey(s), secretKeyRe.MatchString(s); got != want {
+			t.Errorf("key %q: %v, want %v", s, got, want)
+		}
+		want := ferryTokRe.ReplaceAllString(pwPairRe.ReplaceAllString(urlCredRe.ReplaceAllString(s, "://[redacted]@"), "${1}[redacted]"), "[redacted]")
+		if got := Scrub(s); got != want {
+			t.Errorf("%q became %q, want %q", s, got, want)
+		}
+		if got, want := trail.ValidID(s), id.MatchString(s); got != want {
+			t.Errorf("request ID %q: %v, want %v", s, got, want)
+		}
+	})
 }
 
 func TestClientIPOnlyTrustsKnownBalancers(t *testing.T) {
@@ -66,5 +89,22 @@ func TestDialerBlocksMetadataAddress(t *testing.T) {
 	}
 	if !errors.Is(err, ErrForbiddenAddress) {
 		t.Fatalf("got %v", err)
+	}
+}
+
+// TestLogLinesCantBeForged: paths come from users, and can hold line breaks.
+func TestLogLinesCantBeForged(t *testing.T) {
+	r := httptest.NewRequest("GET", "/orders%0D%0A%7B%22level%22:%22ERROR%22,%22msg%22:%22forged%22%7D%0A", nil)
+	if !strings.Contains(r.URL.Path, "\r\n{\"level\":\"ERROR\"") {
+		t.Fatalf("the path has no line break: %q", r.URL.Path)
+	}
+	var out bytes.Buffer
+	slog.New(Handler(&out, slog.LevelInfo)).Info("request", "method", "GET\nX", "path", r.URL.Path)
+	if n := strings.Count(out.String(), "\n"); n != 1 || strings.Contains(out.String(), "\r") {
+		t.Errorf("one entry became %d lines: %s", n, out.String())
+	}
+	var line struct{ Level, Msg, Path string }
+	if err := json.Unmarshal(out.Bytes(), &line); err != nil || line.Level != "INFO" || line.Msg != "request" || line.Path != r.URL.Path {
+		t.Errorf("not the entry that was written: %+v, %v", line, err)
 	}
 }

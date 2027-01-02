@@ -21,6 +21,10 @@ import (
 	"ferry/internal/store"
 
 	"github.com/prometheus/client_golang/prometheus"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/propagation"
+	"go.opentelemetry.io/otel/trace"
 	"golang.org/x/time/rate"
 )
 
@@ -44,6 +48,7 @@ type Server struct {
 	requests       *prometheus.HistogramVec
 	limited        prometheus.Counter
 	secure         bool
+	changes        changes
 }
 
 type handler func(w http.ResponseWriter, r *http.Request, c *call) error
@@ -62,6 +67,8 @@ type Route struct {
 	Page         bool
 	h            handler
 }
+
+var tracer = otel.Tracer("ferry/control")
 
 // New builds a server.
 func New(c Config) *Server {
@@ -95,6 +102,10 @@ func (s *Server) Routes() []Route {
 		{"GET", m + "/decisions", auth.Read, false, s.listDecisions},
 		{"GET", m + "/performance", auth.Read, false, s.getPerformance},
 		{"GET", m + "/differences", auth.Read, false, s.getDifferences},
+		{"GET", m + "/requests", auth.Read, false, s.listRequests},
+		{"GET", m + "/requests/{request}", auth.Read, false, s.getTrail},
+		{"GET", m + "/code", auth.Read, false, s.getCode},
+		{"PUT", m + "/code", auth.Operate, false, s.saveCode},
 		{"POST", m + "/actions", auth.Operate, false, s.act},
 		{"DELETE", m + "/proxies/{proxy}", auth.Operate, false, s.forgetProxy},
 		{"GET", p + "/events", auth.Read, false, s.listEvents},
@@ -106,6 +117,7 @@ func (s *Server) Routes() []Route {
 		{"GET", p + "/proxy/config", auth.RunProxy, false, s.proxyConfig},
 		{"POST", p + "/proxy/report", auth.RunProxy, false, s.proxyReport},
 		{"POST", p + "/proxy/performance", auth.RunProxy, false, s.proxyPerformance},
+		{"POST", p + "/proxy/requests", auth.RunProxy, false, s.proxyRequests},
 
 		{"GET", "/{$}", "", true, s.pageProjects},
 		{"GET", "/p/{project}", auth.Read, true, s.pageProject},
@@ -117,6 +129,9 @@ func (s *Server) Routes() []Route {
 		{"GET", "/p/{project}/m/{id}/decisions", auth.Read, true, s.pageDecisions},
 		{"GET", "/p/{project}/m/{id}/performance", auth.Read, true, s.pagePerformance},
 		{"GET", "/p/{project}/m/{id}/differences", auth.Read, true, s.pageDifferences},
+		{"GET", "/p/{project}/m/{id}/requests", auth.Read, true, s.pageRequests},
+		{"GET", "/p/{project}/m/{id}/requests/{request}", auth.Read, true, s.pageTrail},
+		{"GET", "/p/{project}/m/{id}/code", auth.Read, true, s.pageCode},
 		{"POST", "/p/{project}/m/{id}/actions", auth.Operate, true, s.formAct},
 		{"POST", "/logout", "", true, s.logout},
 	}
@@ -160,6 +175,10 @@ func (s *Server) outer(mux *http.ServeMux, h http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
 		r = httpx.WithRequestID(r)
+		_, route := mux.Handler(r) // the pattern, never the raw path
+		ctx, span := tracer.Start(otel.GetTextMapPropagator().Extract(r.Context(), propagation.HeaderCarrier(r.Header)), route, trace.WithSpanKind(trace.SpanKindServer))
+		defer span.End()
+		r = r.WithContext(ctx)
 		rec := &httpx.Recorder{ResponseWriter: w}
 		hd := w.Header()
 		hd.Set(httpx.RequestIDHeader, httpx.RequestID(r.Context()))
@@ -179,21 +198,21 @@ func (s *Server) outer(mux *http.ServeMux, h http.Handler) http.Handler {
 		if s.secure {
 			hd.Set("Strict-Transport-Security", "max-age=31536000")
 		}
-		_, route := mux.Handler(r) // the pattern, never the raw path
 		defer func() {
 			if v := recover(); v != nil {
-				s.Log.Error("panic", "request_id", httpx.RequestID(r.Context()), "panic", v, "stack", string(debug.Stack()))
+				s.Log.ErrorContext(r.Context(), "panic", "panic", v, "stack", string(debug.Stack()))
 				if rec.Status == 0 {
 					s.fail(rec, r, true, errors.New("panic"))
 				}
 			}
 			took := time.Since(start)
+			span.SetAttributes(attribute.String("ferry.request_id", httpx.RequestID(r.Context())), attribute.Int("http.response.status_code", rec.Status))
 			s.requests.WithLabelValues(route, strconv.Itoa(rec.Status)).Observe(took.Seconds())
 			level := slog.LevelInfo
 			if route == "GET /healthz" || route == "GET /readyz" || strings.Contains(route, "/proxy/") {
 				level = slog.LevelDebug
 			}
-			s.Log.Log(r.Context(), level, "request", "request_id", httpx.RequestID(r.Context()), "method", r.Method,
+			s.Log.Log(r.Context(), level, "request", "method", r.Method,
 				"route", route, "status", rec.Status, "bytes", rec.Bytes, "ms", took.Milliseconds())
 		}()
 		if !strings.HasSuffix(route, "z") && !s.byIP.allow(s.Trusted.ClientIP(r)) {
@@ -318,7 +337,7 @@ func (s *Server) fail(w http.ResponseWriter, r *http.Request, api bool, err erro
 			break
 		}
 		if r.Context().Err() == nil {
-			s.Log.Error("request failed", "request_id", httpx.RequestID(r.Context()), "err", err)
+			s.Log.ErrorContext(r.Context(), "request failed", "err", err)
 		}
 		e = apiError{Status: 500, Code: "internal", Title: "Something went wrong on our side"}
 	}

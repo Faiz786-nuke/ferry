@@ -370,7 +370,10 @@ func validPattern(p string) bool {
 }
 
 // FieldError is a validation problem that is safe to show to the caller.
-type FieldError struct{ Field, Message string }
+type FieldError struct {
+	Field   string `json:"field"`
+	Message string `json:"message"`
+}
 
 func (e *FieldError) Error() string { return e.Field + " " + e.Message }
 

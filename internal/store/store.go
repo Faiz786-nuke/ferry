@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"time"
 
+	"ferry/internal/httpx"
 	"ferry/internal/migration"
 
 	"github.com/jackc/pgx/v5"
@@ -134,19 +135,19 @@ func audit(ctx context.Context, tx pgx.Tx, project string, mig *string, actor, a
 	if err != nil {
 		return err
 	}
-	_, err = tx.Exec(ctx, `INSERT INTO audit_events (project_id, migration_id, actor, action, detail)
-		VALUES ($1,$2,$3,$4,$5)`, project, mig, actor, action, b)
+	_, err = tx.Exec(ctx, `INSERT INTO audit_events (project_id, migration_id, actor, action, detail, request_id)
+		VALUES ($1,$2,$3,$4,$5,$6)`, project, mig, actor, action, b, httpx.RequestID(ctx))
 	return err
 }
 
 const migCols = `id::text, project_id::text, name, spec, phase, step, version, phase_since, step_version, on_new_data,
-	paused, rollback_asked, requested_by, approved_by, reason, hold, created_at, updated_at, baseline`
+	paused, rollback_asked, requested_by, approved_by, reason, hold, created_at, updated_at, baseline, baseline_p95`
 
 func scanMigration(row pgx.Row) (migration.Migration, error) {
 	var m migration.Migration
 	err := row.Scan(&m.ID, &m.ProjectID, &m.Name, &m.Spec, &m.Phase, &m.Step, &m.Version, &m.PhaseSince, &m.StepVersion,
 		&m.OnNewData, &m.Paused, &m.RollbackAsked, &m.RequestedBy, &m.ApprovedBy, &m.Reason, &m.Hold,
-		&m.CreatedAt, &m.UpdatedAt, &m.Baseline)
+		&m.CreatedAt, &m.UpdatedAt, &m.Baseline, &m.BaselineP95)
 	return m, translate(err)
 }
 
@@ -255,9 +256,12 @@ func (s *Store) Mutate(ctx context.Context, c Change) (m migration.Migration, er
 		restart := m.Phase != before.Phase || m.Step != before.Step || !m.PhaseSince.Equal(before.PhaseSince)
 		m, err = scanMigration(tx.QueryRow(ctx, `UPDATE migrations SET spec=$2, phase=$3, step=$4, version=version+1,
 			phase_since = CASE WHEN $5 THEN now() ELSE phase_since END, step_version = CASE WHEN $5 THEN version+1 ELSE step_version END, on_new_data=$6, paused=$7, rollback_asked=$8,
-			requested_by=$9, approved_by=$10, reason=$11, hold=$12, baseline=$13, updated_at=now() WHERE id=$1 RETURNING `+migCols,
-			c.ID, m.Spec, m.Phase, m.Step, restart, m.OnNewData, m.Paused, m.RollbackAsked, m.RequestedBy, m.ApprovedBy, m.Reason, m.Hold, m.Baseline))
+			requested_by=$9, approved_by=$10, reason=$11, hold=$12, baseline=$13, baseline_p95=$14, updated_at=now() WHERE id=$1 RETURNING `+migCols,
+			c.ID, m.Spec, m.Phase, m.Step, restart, m.OnNewData, m.Paused, m.RollbackAsked, m.RequestedBy, m.ApprovedBy, m.Reason, m.Hold, m.Baseline, int64(m.BaselineP95)))
 		if err != nil {
+			return err
+		}
+		if _, err := tx.Exec(ctx, `SELECT pg_notify($1, $2)`, changedChannel, m.ID); err != nil { // sent when this commits
 			return err
 		}
 		return audit(ctx, tx, m.ProjectID, &m.ID, c.Actor, c.Action, map[string]any{
@@ -301,11 +305,13 @@ type Event struct {
 	Action string          `json:"action"`
 	Detail json.RawMessage `json:"detail"`
 	At     time.Time       `json:"at"`
+	// RequestID is what the log lines of the API request or worker step have.
+	RequestID string `json:"request_id,omitempty"`
 }
 
 // Events lists audit entries, newest first. An empty migration means the whole project.
 func (s *Store) Events(ctx context.Context, project, mig string, before int64, limit int) ([]Event, error) {
-	rows, err := s.db.Query(ctx, `SELECT id, actor, action, detail, at FROM audit_events
+	rows, err := s.db.Query(ctx, `SELECT id, actor, action, detail, at, request_id FROM audit_events
 		WHERE project_id=$1 AND ($2='' OR migration_id::text=$2) AND ($3=0 OR id<$3) ORDER BY id DESC LIMIT $4`,
 		project, mig, before, limit)
 	if err != nil {
@@ -325,7 +331,7 @@ type Activity struct {
 
 // Activity lists what happened in projects, newest first.
 func (s *Store) Activity(ctx context.Context, projects []string, before int64, limit int) ([]Activity, error) {
-	rows, err := s.db.Query(ctx, `SELECT e.id, e.actor, e.action, e.detail, e.at, e.project_id::text, m.id::text, m.name
+	rows, err := s.db.Query(ctx, `SELECT e.id, e.actor, e.action, e.detail, e.at, e.request_id, e.project_id::text, m.id::text, m.name
 		FROM audit_events e LEFT JOIN migrations m ON m.id=e.migration_id
 		WHERE e.project_id=ANY($1::uuid[]) AND ($2=0 OR e.id<$2) ORDER BY e.id DESC LIMIT $3`, projects, before, limit)
 	if err != nil {

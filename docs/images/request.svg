@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="t d">
+<title id="t">What the proxy does with one request</title>
+<desc id="d">The proxy waits while a switch is running, then sends the request to the old or the new service, and can repeat a failed one on the old service.</desc>
+<style>
+  svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 13px }
+  .bg { fill: #ffffff; stroke: #d1d9e0 } text { fill: #1f2328 } .m { fill: #59636e; font-size: 12px } .b { font-weight: 600 }
+  .box { fill: #f6f8fa; stroke: #818b98 } .old { fill: #fff1e5; stroke: #bc4c00 } .new { fill: #ddf4ff; stroke: #0969da }
+  .ferry { fill: #25292e; stroke: #25292e } .on { fill: #ffffff } .onm { fill: #d1d9e0; font-size: 12px }
+  .good { fill: #dafbe1; stroke: #1a7f37 } .warn { fill: #fff8c5; stroke: #9a6700 } .bad { fill: #ffebe9; stroke: #d1242f }
+  .group { fill: none; stroke: #d1d9e0; stroke-dasharray: 4 4 }
+  .l { stroke: #59636e; fill: none; stroke-width: 1.5 } .lo { stroke: #bc4c00; fill: none; stroke-width: 1.5 } .ln { stroke: #0969da; fill: none; stroke-width: 1.5 } .lb { stroke: #d1242f; fill: none; stroke-width: 1.5 }
+  .d { stroke-dasharray: 5 4 } .thin { stroke: #d1d9e0; fill: none }
+  .h { fill: #59636e } .ho { fill: #bc4c00 } .hn { fill: #0969da } .hb { fill: #d1242f } .lab { fill: #ffffff }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; stroke: #3d444d } text { fill: #f0f6fc } .m { fill: #9198a1 }
+    .box { fill: #151b23; stroke: #656c76 } .old { fill: #2b1a10; stroke: #db6d28 } .new { fill: #0f2138; stroke: #4493f8 }
+    .ferry { fill: #f0f6fc; stroke: #f0f6fc } .on { fill: #0d1117 } .onm { fill: #3d444d }
+    .good { fill: #12261e; stroke: #3fb950 } .warn { fill: #272215; stroke: #d29922 } .bad { fill: #24171c; stroke: #fa5e55 }
+    .group { stroke: #3d444d } .thin { stroke: #3d444d }
+    .l { stroke: #9198a1 } .lo { stroke: #db6d28 } .ln { stroke: #4493f8 } .lb { stroke: #fa5e55 }
+    .h { fill: #9198a1 } .ho { fill: #db6d28 } .hn { fill: #4493f8 } .hb { fill: #fa5e55 } .lab { fill: #0d1117 }
+  }
+</style>
+<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="h"/></marker><marker id="hr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="h"/></marker><marker id="ho" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="ho"/></marker><marker id="hor" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="ho"/></marker><marker id="hn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="hn"/></marker><marker id="hnr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="hn"/></marker><marker id="hb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="hb"/></marker><marker id="hbr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="hb"/></marker></defs>
+<rect x=".5" y=".5" width="959" height="639" rx="8" class="bg"/>
+<rect x="120" y="20" width="180" height="36" rx="6" class="box"/>
+<text x="210.0" y="42.5" class="b" text-anchor="middle">A request arrives</text>
+<path d="M210.0 80 L340 123.0 L210.0 166 L80 123.0 Z" class="warn"/>
+<text x="210.0" y="119.5" class="b" text-anchor="middle">Is a database switch</text>
+<text x="210.0" y="135.5" class="b" text-anchor="middle">holding requests?</text>
+<path d="M210.0 190 L340 233.0 L210.0 276 L80 233.0 Z" class="warn"/>
+<text x="210.0" y="229.5" class="b" text-anchor="middle">Does its route stay</text>
+<text x="210.0" y="245.5" class="b" text-anchor="middle">on the old service?</text>
+<path d="M210.0 300 L340 343.0 L210.0 386 L80 343.0 Z" class="warn"/>
+<text x="210.0" y="339.5" class="b" text-anchor="middle">Is anybody on the new</text>
+<text x="210.0" y="355.5" class="b" text-anchor="middle">service, and is it healthy?</text>
+<path d="M210.0 410 L340 453.0 L210.0 496 L80 453.0 Z" class="warn"/>
+<text x="210.0" y="449.5" class="b" text-anchor="middle">Is the user's position</text>
+<text x="210.0" y="465.5" class="b" text-anchor="middle">below the share?</text>
+<path d="M210 56 L210 78" class="l" marker-end="url(#h)"/>
+<path d="M210 166 L210 188" class="l" marker-end="url(#h)"/>
+<text x="200" y="182" class="m" text-anchor="end">no</text>
+<path d="M210 276 L210 298" class="l" marker-end="url(#h)"/>
+<text x="200" y="292" class="m" text-anchor="end">no</text>
+<path d="M210 386 L210 408" class="l" marker-end="url(#h)"/>
+<text x="200" y="402" class="m" text-anchor="end">yes</text>
+<rect x="420" y="98" width="200" height="50" rx="6" class="box"/>
+<text x="520.0" y="119.5" class="b" text-anchor="middle">Wait</text>
+<text x="520.0" y="135.5" class="m" text-anchor="middle">3 seconds at most</text>
+<path d="M340 123 L418 123" class="l" marker-end="url(#h)"/>
+<text x="378" y="116" class="m" text-anchor="middle">yes</text>
+<path d="M520 148 L520 176 L212 176" class="l" marker-end="url(#h)"/>
+<text x="330" y="171" class="m" text-anchor="middle">then go on</text>
+<rect x="420" y="330" width="200" height="76" rx="6" class="old"/>
+<text x="520.0" y="364.5" class="b" text-anchor="middle">Old service</text>
+<text x="520.0" y="380.5" class="m" text-anchor="middle">answers the user</text>
+<path d="M340 233 L470 233 L470 328" class="lo" marker-end="url(#ho)"/>
+<text x="378" y="226" class="m" text-anchor="middle">yes</text>
+<path d="M340 343 L418 343" class="lo" marker-end="url(#ho)"/>
+<text x="378" y="336" class="m" text-anchor="middle">no</text>
+<path d="M340 453 L470 453 L470 408" class="lo" marker-end="url(#ho)"/>
+<text x="378" y="446" class="m" text-anchor="middle">no</text>
+<rect x="120" y="540" width="180" height="60" rx="6" class="new"/>
+<text x="210.0" y="566.5" class="b" text-anchor="middle">New service</text>
+<text x="210.0" y="582.5" class="m" text-anchor="middle">answers the user</text>
+<path d="M210 496 L210 538" class="ln" marker-end="url(#hn)"/>
+<text x="220" y="519" class="m">yes</text>
+<path d="M555.0 520 L700 570.0 L555.0 620 L410 570.0 Z" class="warn"/>
+<text x="555.0" y="566.5" class="b" text-anchor="middle">It failed: can the request</text>
+<text x="555.0" y="582.5" class="b" text-anchor="middle">be repeated safely?</text>
+<path d="M300 570 L408 570" class="l" marker-end="url(#h)"/>
+<text x="354" y="562" class="m" text-anchor="middle">on a failure</text>
+<path d="M555 520 L555 408" class="lo" marker-end="url(#ho)"/>
+<text x="566" y="470" class="m">yes: the user gets the</text>
+<text x="566" y="485" class="m">old service's answer</text>
+<rect x="770" y="540" width="170" height="60" rx="6" class="bad"/>
+<text x="855.0" y="566.5" class="b" text-anchor="middle">The user</text>
+<text x="855.0" y="582.5" class="m" text-anchor="middle">gets an error</text>
+<path d="M700 570 L768 570" class="lb" marker-end="url(#hb)"/>
+<text x="732" y="562" class="m" text-anchor="middle">no</text>
+<rect x="720" y="330" width="220" height="76" rx="6" class="box"/>
+<text x="830.0" y="356.5" class="b" text-anchor="middle">Comparison</text>
+<text x="830.0" y="372.5" class="m" text-anchor="middle">a copy of a read also goes to</text>
+<text x="830.0" y="388.5" class="m" text-anchor="middle">the new service, afterwards</text>
+<path d="M620 368 L718 368" class="l d" marker-end="url(#h)"/>
+</svg>

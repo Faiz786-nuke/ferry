@@ -36,7 +36,8 @@ func main() {
 		if strings.HasPrefix(control, "http://") {
 			log.Warn("the control plane address isn't encrypted; use https outside a private network")
 		}
-		o := proxy.Options{Log: log, Metrics: reg, Trusted: trusted}
+		app.SpendMemoryOnSpeed()
+		o := proxy.Options{Log: log, Metrics: reg, Trusted: trusted, Tracing: app.Tracing()}
 		if record != "" {
 			rec, err := replay.NewRecorder(record, 256<<20)
 			if err != nil {

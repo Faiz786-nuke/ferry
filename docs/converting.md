@@ -74,7 +74,7 @@ service without Express; see [the orders sample](../examples/orders-node/ferry-c
 | `ferry convert start DIR -out NEW -requests recorded.jsonl` | Runs the old service, learns how it behaves, and prepares the new folder. `-target rust` for Rust |
 | `ferry convert next` | Prints the next task |
 | `ferry convert try` | Builds the new service, compares it and shows the first differences |
-| `ferry convert prove` | Runs every check and writes `REPORT.md` |
+| `ferry convert prove` | Runs every check and writes `REPORT.md` and `code.json` |
 
 Run `next`, write the code, run `try`, and repeat until `next` has nothing left. With
 an assistant, ask it to "convert this service with Ferry"; `ferry convert next` tells
@@ -83,6 +83,10 @@ it the rest.
 `ferry convert skip` leaves a route on the old service, `accept` records why some old
 code can't be reached (say it again to correct the reason), `add` adds requests, and `note` keeps a remark for the report.
 After a new remark, `report` writes the files again without a new proof.
+
+`code.json` holds the old and the new code of each route. `ferry code MIGRATION_ID code.json`
+shows them side by side in the **Code** tab of the dashboard. It contains source code, so save it
+only where everybody in the project may read that. Lines that may hold a secret are left out.
 
 **An assistant uses the plan it is signed in to.** Claude Code bills an API account
 instead if `ANTHROPIC_API_KEY` is set, so `next` stops when it sees that variable.

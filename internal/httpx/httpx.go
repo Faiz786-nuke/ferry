@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/rand"
 	"errors"
+	"io"
 	"log/slog"
 	"net"
 	"net/http"
@@ -16,14 +17,36 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"ferry/internal/trail"
+
+	"go.opentelemetry.io/otel/trace"
 )
 
 // RequestIDHeader carries the request ID between services.
 const RequestIDHeader = "X-Request-Id"
 
-var requestIDRe = regexp.MustCompile(`^[A-Za-z0-9_-]{8,64}$`)
-
 type ctxKey struct{}
+type traceKey struct{}
+
+// WithTraceID remembers the trace that the caller is in, for the logs.
+func WithTraceID(ctx context.Context, id string) context.Context {
+	return context.WithValue(ctx, traceKey{}, id)
+}
+
+// TraceID returns the ID that other systems know this request by, or nothing.
+func TraceID(ctx context.Context) string {
+	if sc := trace.SpanContextFromContext(ctx); sc.HasTraceID() {
+		return sc.TraceID().String()
+	}
+	id, _ := ctx.Value(traceKey{}).(string)
+	return id
+}
+
+// WithNewID gives an ID to work that no request started.
+func WithNewID(ctx context.Context) context.Context {
+	return context.WithValue(ctx, ctxKey{}, rand.Text())
+}
 
 // RequestID returns the ID of the current request.
 func RequestID(ctx context.Context) string { id, _ := ctx.Value(ctxKey{}).(string); return id }
@@ -31,7 +54,7 @@ func RequestID(ctx context.Context) string { id, _ := ctx.Value(ctxKey{}).(strin
 // WithRequestID keeps a well-formed incoming ID or creates one.
 func WithRequestID(r *http.Request) *http.Request {
 	id := r.Header.Get(RequestIDHeader)
-	if !requestIDRe.MatchString(id) {
+	if !trail.ValidID(id) {
 		id = rand.Text()
 	}
 	r = r.WithContext(context.WithValue(r.Context(), ctxKey{}, id))
@@ -42,8 +65,28 @@ func WithRequestID(r *http.Request) *http.Request {
 func Logger(component string) *slog.Logger {
 	level := slog.LevelInfo
 	_ = level.UnmarshalText([]byte(os.Getenv("FERRY_LOG_LEVEL")))
-	return slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: level, ReplaceAttr: Redact})).With("component", component)
+	return slog.New(Handler(os.Stdout, level)).With("component", component)
 }
+
+// Handler writes logs as JSON, without credentials. Every line that belongs to
+// a request, or to a step of the worker, gets its ID.
+func Handler(w io.Writer, level slog.Leveler) slog.Handler {
+	return handler{slog.NewJSONHandler(w, &slog.HandlerOptions{Level: level, ReplaceAttr: Redact})}
+}
+
+type handler struct{ slog.Handler }
+
+func (h handler) Handle(ctx context.Context, r slog.Record) error {
+	if id := RequestID(ctx); id != "" {
+		r.AddAttrs(slog.String("request_id", id))
+	}
+	if id := TraceID(ctx); id != "" {
+		r.AddAttrs(slog.String("trace_id", id))
+	}
+	return h.Handler.Handle(ctx, r)
+}
+func (h handler) WithAttrs(as []slog.Attr) slog.Handler { return handler{h.Handler.WithAttrs(as)} }
+func (h handler) WithGroup(name string) slog.Handler    { return handler{h.Handler.WithGroup(name)} }
 
 var (
 	secretKeyRe = regexp.MustCompile(`(?i)(password|secret|token|authorization|cookie|dsn)`)
@@ -54,23 +97,52 @@ var (
 
 // Redact removes credentials from log attributes as a last line of defence.
 func Redact(_ []string, a slog.Attr) slog.Attr {
-	if secretKeyRe.MatchString(a.Key) {
+	if secretKey(a.Key) {
 		return slog.String(a.Key, "[redacted]")
 	}
-	switch v := a.Value.Any().(type) {
-	case string:
-		a.Value = slog.StringValue(Scrub(v))
-	case error:
-		a.Value = slog.StringValue(Scrub(v.Error()))
+	switch a.Value.Kind() {
+	case slog.KindString:
+		a.Value = slog.StringValue(Scrub(a.Value.String()))
+	case slog.KindAny:
+		if err, ok := a.Value.Any().(error); ok {
+			a.Value = slog.StringValue(Scrub(err.Error()))
+		}
 	}
 	return a
 }
 
-// Scrub removes credentials from text.
+// secretKey does what secretKeyRe does, without running it for every field of
+// every log line. That was half of the work that a proxy did for a request.
+func secretKey(k string) bool {
+	for i, c := range []byte(k) {
+		if c >= 0x80 { // letters such as the long s, which the expression folds
+			return secretKeyRe.MatchString(k)
+		}
+		switch c | 0x20 {
+		case 'p', 's', 't', 'a', 'c', 'd':
+			for _, w := range [...]string{"password", "secret", "token", "authorization", "cookie", "dsn"} {
+				if len(k)-i >= len(w) && strings.EqualFold(k[i:i+len(w)], w) {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+// Scrub removes credentials from text. Each expression runs only on text that
+// has what it always needs.
 func Scrub(s string) string {
-	s = urlCredRe.ReplaceAllString(s, "://[redacted]@")
-	s = pwPairRe.ReplaceAllString(s, "${1}[redacted]")
-	return ferryTokRe.ReplaceAllString(s, "[redacted]")
+	if strings.Contains(s, "://") {
+		s = urlCredRe.ReplaceAllString(s, "://[redacted]@")
+	}
+	if strings.Contains(s, "=") {
+		s = pwPairRe.ReplaceAllString(s, "${1}[redacted]")
+	}
+	if strings.Contains(s, "ferry_") {
+		s = ferryTokRe.ReplaceAllString(s, "[redacted]")
+	}
+	return s
 }
 
 // Recorder remembers the status and size of a response.

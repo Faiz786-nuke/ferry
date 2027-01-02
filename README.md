@@ -10,6 +10,10 @@ worse. A second person has to approve the database switch.
 > **Status:** moving traffic and data is built, and so is guiding and checking the
 > rewrite of a Node.js service in Go or Rust. Nobody has used it in production yet.
 
+**[Read the guide](docs/guide.md)** for every feature, with pictures and diagrams.
+
+![A move in progress: 25% of the users are on the new service](docs/images/overview.png)
+
 ## See it work
 
 You need Docker with Compose.
@@ -62,6 +66,14 @@ Three things keep this safe, and you can check each of them:
 - **The switch is modeled.** `make model` tries every order in which workers, proxies and
   databases can stop or be slow, and checks that no confirmed write is lost.
 
+**What happened to this one request?** Every answer carries its ID in `X-Request-Id`, and the
+same ID is in the logs of Ferry and of both services. The **Requests** tab, or `ferry trace`,
+shows each service that was asked and for how long, which settings sent it there, and who or
+which rule made those settings.
+
+**What changed in the code?** For a converted service, the **Code** tab shows the old and the new
+code of each route side by side, with the proof that they behave the same.
+
 **Was it worth it?** The Performance tab, or `ferry report`, compares response times,
 failures and every route before and after the move. You can download it as Markdown.
 
@@ -75,6 +87,10 @@ The dashboard follows [DESIGN.md](DESIGN.md).
   before any user is involved.
 - It moves PostgreSQL databases only. Every table needs a primary key, and the
   schema must not change during the data move.
+- **Connections that stay open can prevent the database switch.** The switch waits for
+  running requests, because they may still write. Live streams on routes marked
+  `read_only` don't count. For WebSockets, uploads that take long and streams on other
+  routes, see [the runbook](docs/runbooks/operations.md#open).
 - It handles HTTP. Scheduled jobs and queue consumers have to be moved by hand; see
   [the runbook](docs/runbooks/operations.md#jobs).
 
@@ -100,7 +116,8 @@ Kubernetes install.
 
 ## More
 
-- [Converting a service](docs/converting.md) from Node.js to Go
+- [The guide](docs/guide.md): how every part works, the API, all settings
+- [Converting a service](docs/converting.md) from Node.js to Go or Rust
 - [Runbook](docs/runbooks/operations.md): installing, moving a service, and every alert
 - [The 20 production checks](docs/production-checks.md) and how each is proven
 - [Threat model](docs/threat-model.md)

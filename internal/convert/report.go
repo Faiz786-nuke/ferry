@@ -28,7 +28,7 @@ import (
 // written lists what Ferry adds to the new service. It isn't part of the code
 // that is judged.
 func (s *State) written() []string {
-	return []string{"REPORT.md", "migration.json", "Dockerfile", ".dockerignore", s.lang().Test().File, "testdata/ferry.json", "testdata/schema.sql"}
+	return []string{"REPORT.md", codeFile, "migration.json", "Dockerfile", ".dockerignore", s.lang().Test().File, "testdata/ferry.json", "testdata/schema.sql"}
 }
 
 // proof is the last proof, if the code is still the same.
@@ -125,8 +125,20 @@ func (s *State) Deliver(ctx context.Context, p *Proof) (err error) {
 	if err != nil {
 		return err
 	}
+	old, err := Load(ctx, s.Old)
+	if err != nil {
+		return err
+	}
+	files, err := s.lang().Read(s.New)
+	if err != nil {
+		return err
+	}
+	code, err := json.MarshalIndent(s.sideBySide(p, old.Files, files), "", " ")
+	if err != nil {
+		return err
+	}
 	docker, ignore := s.lang().Docker()
-	for name, data := range map[string][]byte{"REPORT.md": s.markdown(p, notes, len(tests)), "migration.json": append(b, '\n'), "Dockerfile": docker, ".dockerignore": ignore} {
+	for name, data := range map[string][]byte{"REPORT.md": s.markdown(p, notes, len(tests)), "migration.json": append(b, '\n'), codeFile: append(code, '\n'), "Dockerfile": docker, ".dockerignore": ignore} {
 		if err := put(name, data); err != nil {
 			return err
 		}

@@ -3,5 +3,6 @@ tests
 testdata
 *.md
 migration.json
+code.json
 .git
 .env*

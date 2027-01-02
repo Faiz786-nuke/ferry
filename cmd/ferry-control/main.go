@@ -132,10 +132,12 @@ func serve(ctx context.Context, log *slog.Logger, reg *prometheus.Registry) erro
 			return fmt.Errorf("sign-in provider: %w", err)
 		}
 	}
-	srv := &http.Server{Addr: addr, Handler: httpapi.New(cfg).Handler(), ReadHeaderTimeout: 5 * time.Second,
+	api := httpapi.New(cfg)
+	srv := &http.Server{Addr: addr, Handler: api.Handler(), ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout: 15 * time.Second, WriteTimeout: 40 * time.Second, IdleTimeout: 90 * time.Second, MaxHeaderBytes: 32 << 10}
 	log.Info("listening", "addr", addr)
 	return app.Group(ctx,
 		func(ctx context.Context) error { return httpx.Serve(ctx, srv, 25*time.Second) },
+		api.Watch,
 		func(ctx context.Context) error { return app.Admin(ctx, admin, reg, st.Ping) })
 }

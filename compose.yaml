@@ -32,13 +32,13 @@ services:
     depends_on: { pg-old: { condition: service_healthy } }
   orders-go:
     <<: *orders
-    command: ["orders-go"]
-    environment: { DATABASE_URL: "postgres://postgres:demo-only@pg-old/postgres?sslmode=disable" }
+    command: ["orders-converted"] # written with ferry convert
+    environment: { PORT: "8080", DATABASE_URL: "postgres://postgres:demo-only@pg-old/postgres?sslmode=disable" }
     depends_on: { pg-old: { condition: service_healthy } }
   orders-go-new-db:
     <<: *orders
-    command: ["orders-go"]
-    environment: { DATABASE_URL: "postgres://postgres:demo-only@pg-new/postgres?sslmode=disable" }
+    command: ["orders-converted"] # written with ferry convert
+    environment: { PORT: "8080", DATABASE_URL: "postgres://postgres:demo-only@pg-new/postgres?sslmode=disable" }
     depends_on: { pg-new: { condition: service_healthy } }
 
   # Sign-in for the demo. Browsers resolve *.localhost to this computer.

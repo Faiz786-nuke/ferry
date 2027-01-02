@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"errors"
+	"math"
 	"time"
 
 	"ferry/internal/migration"
@@ -89,6 +90,9 @@ func (s *Store) PruneSamples(ctx context.Context) error {
 		_, err = s.db.Exec(ctx, `DELETE FROM performance_slots p USING migrations m WHERE m.id=p.migration_id
 			AND m.phase IN ('finalised','rolled_back') AND m.updated_at < now() - interval '90 days'`)
 	}
+	if err == nil {
+		err = s.pruneTrails(ctx)
+	}
 	return err
 }
 
@@ -137,6 +141,11 @@ func (s *Store) Observe(ctx context.Context, m migration.Migration) (o migration
 		return o, err
 	}
 	o.Legacy.P95, o.Candidate.P95 = p95(lh), p95(ch)
+	if o.Legacy.Requests < m.Spec.Health.MinRequests && m.BaselineP95 > 0 {
+		if o.SteadyP95, err = s.steady(ctx, m); err != nil {
+			return o, err
+		}
+	}
 	if o.Recent, err = s.recent(ctx, m); err != nil {
 		return o, err
 	}
@@ -155,6 +164,40 @@ func (s *Store) Observe(ctx context.Context, m migration.Migration) (o migration
 	o.Data = &migration.DataObservation{PreflightOK: d.PreflightOK, CopyDone: d.CopyDone, LagBytes: d.LagBytes,
 		Verified: d.VerifiedAt != nil, Differences: d.Differences}
 	return o, nil
+}
+
+// steady finds the lowest p95 of the new service in the last few health
+// windows, or zero if one of them has too few requests to tell.
+func (s *Store) steady(ctx context.Context, m migration.Migration) (time.Duration, error) {
+	rows, err := s.db.Query(ctx, `SELECT floor(extract(epoch FROM now() - at) / $2::float8)::int, candidate_hist
+		FROM samples WHERE migration_id=$1 AND at > now() - $3::interval AND at <= now() AND config_version >= $4 AND candidate_reqs > 0`,
+		m.ID, m.Spec.Health.Window.D().Seconds(), migration.SteadyWindows*m.Spec.Health.Window.D(), m.StepVersion)
+	if err != nil {
+		return 0, err
+	}
+	var windows [migration.SteadyWindows][]int64
+	var i int
+	var h []int64
+	if _, err := pgx.ForEachRow(rows, []any{&i, &h}, func() error {
+		if i >= 0 && i < len(windows) {
+			windows[i] = addHist(windows[i], h)
+		}
+		return nil
+	}); err != nil {
+		return 0, err
+	}
+	lowest := time.Duration(math.MaxInt64)
+	for _, w := range windows {
+		var n int64
+		for _, x := range w {
+			n += x
+		}
+		if n < m.Spec.Health.MinRequests {
+			return 0, nil
+		}
+		lowest = min(lowest, p95(w))
+	}
+	return lowest, nil
 }
 
 // recent splits the results of the current step into equal stretches of time.

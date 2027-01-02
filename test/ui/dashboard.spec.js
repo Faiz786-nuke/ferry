@@ -1,39 +1,9 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { open, pages, signIn } from "./pages.js";
 
 const widths = { phone: 360, tablet: 768, desktop: 1440, wide: 1920 };
 const shots = process.env.SHOTS;
-
-async function signIn(page) {
-  await page.goto("/login");
-  await page.getByRole("button", { name: "Continue to sign in" }).click();
-  await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
-}
-
-async function open(page, name) {
-  await page.getByRole("link", { name: "webshop", exact: true }).click();
-  if (name) await page.getByRole("main").getByRole("link", { name, exact: true }).first().click();
-}
-
-const pages = {
-  login: async (page) => page.goto("/login"),
-  projects: signIn,
-  project: async (page) => { await signIn(page); await open(page); },
-  canary: async (page) => { await signIn(page); await open(page, "orders-to-go"); },
-  blocked: async (page) => { await signIn(page); await open(page, "blocked-move"); },
-  ready: async (page) => { await signIn(page); await open(page, "ready-move"); },
-  asked: async (page) => { await signIn(page); await open(page, "asked-move"); },
-  observing: async (page) => { await signIn(page); await open(page, "moved"); },
-  why: async (page) => { await signIn(page); await open(page, "went-back"); await page.getByRole("link", { name: "Decisions", exact: true }).click(); },
-  "why-what-if": async (page) => { await pages.why(page); await page.getByLabel("Rise in failures that matters").fill("5"); await page.getByRole("button", { name: "Try these limits" }).click(); },
-  performance: async (page) => { await signIn(page); await open(page, "moved"); await page.getByRole("link", { name: "Performance", exact: true }).click(); },
-  "performance-empty": async (page) => { await signIn(page); await open(page, "draft-move"); await page.getByRole("link", { name: "Performance", exact: true }).click(); },
-  differences: async (page) => { await signIn(page); await open(page, "blocked-move"); await page.getByRole("link", { name: "Differences", exact: true }).click(); },
-  "differences-empty": async (page) => { await signIn(page); await open(page, "draft-move"); await page.getByRole("link", { name: "Differences", exact: true }).click(); },
-  activity: async (page) => { await signIn(page); await open(page); await page.getByRole("link", { name: "Activity", exact: true }).click(); },
-  people: async (page) => { await signIn(page); await open(page); await page.getByRole("link", { name: "People and tokens" }).click(); },
-  "not-found": async (page) => { await signIn(page); await page.goto("/nothing-here"); },
-};
 
 for (const [name, go] of Object.entries(pages)) {
   for (const scheme of ["light", "dark"]) {
@@ -329,6 +299,31 @@ test("differences are grouped by route and never show a value", async ({ page })
   await expect(table.getByRole("row")).toHaveCount(4);
   await expect(table.getByRole("row", { name: /items\.\*\.price differs/ })).toContainText("41");
   await expect(page.locator("#answers")).toContainText("3,100 compared, all match");
+});
+
+test("a request can be found by the ID of its trace and followed to its cause", async ({ browser }) => {
+  const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  await pages.requests(page);
+  await page.getByRole("link", { name: /^Problems/ }).click();
+  await expect(page.locator("#requests tbody tr")).toHaveCount(3);
+  await page.getByLabel("Request ID or trace ID").fill("00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01");
+  await page.getByRole("button", { name: "Find" }).click();
+  await expect(page.getByRole("heading", { name: "The new service failed, and the user got the old one's answer" })).toBeVisible();
+  await expect(page.locator(".way li")).toHaveCount(2);
+  await expect(page.locator(".chain")).toContainText("ferry-worker");
+  await page.goto(page.url().replace(/[^/]+$/, "not-a-kept-one"));
+  await expect(page.getByRole("main")).toContainText("The log of ferry-proxy has a line for every request");
+});
+
+test("the code of both services is next to each other", async ({ page }) => {
+  await pages.code(page);
+  const route = page.locator(".route-code[open]");
+  await expect(route).toHaveCount(1);
+  const [old, now] = await route.locator(".sides > div").all();
+  await expect(old.locator("figcaption").first()).toContainText(".js");
+  await expect(now.locator("figcaption").first()).toContainText(".go");
+  expect((await now.boundingBox()).x).toBeGreaterThan((await old.boundingBox()).x + 100);
+  expect((await now.boundingBox()).y).toBe((await old.boundingBox()).y);
 });
 
 test("people and tokens can be managed without JavaScript", async ({ browser }) => {

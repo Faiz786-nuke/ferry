@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-labelledby="t d">
+<title id="t">The phases of a move</title>
+<desc id="d">Draft, comparing, shifting traffic, copying data, checking data, ready to switch, switching database, observing and finished, with who answers users, which database is in use, and how going back works in each.</desc>
+<style>
+  svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 13px }
+  .bg { fill: #ffffff; stroke: #d1d9e0 } text { fill: #1f2328 } .m { fill: #59636e; font-size: 12px } .b { font-weight: 600 }
+  .box { fill: #f6f8fa; stroke: #818b98 } .old { fill: #fff1e5; stroke: #bc4c00 } .new { fill: #ddf4ff; stroke: #0969da }
+  .ferry { fill: #25292e; stroke: #25292e } .on { fill: #ffffff } .onm { fill: #d1d9e0; font-size: 12px }
+  .good { fill: #dafbe1; stroke: #1a7f37 } .warn { fill: #fff8c5; stroke: #9a6700 } .bad { fill: #ffebe9; stroke: #d1242f }
+  .group { fill: none; stroke: #d1d9e0; stroke-dasharray: 4 4 }
+  .l { stroke: #59636e; fill: none; stroke-width: 1.5 } .lo { stroke: #bc4c00; fill: none; stroke-width: 1.5 } .ln { stroke: #0969da; fill: none; stroke-width: 1.5 } .lb { stroke: #d1242f; fill: none; stroke-width: 1.5 }
+  .d { stroke-dasharray: 5 4 } .thin { stroke: #d1d9e0; fill: none }
+  .h { fill: #59636e } .ho { fill: #bc4c00 } .hn { fill: #0969da } .hb { fill: #d1242f } .lab { fill: #ffffff }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; stroke: #3d444d } text { fill: #f0f6fc } .m { fill: #9198a1 }
+    .box { fill: #151b23; stroke: #656c76 } .old { fill: #2b1a10; stroke: #db6d28 } .new { fill: #0f2138; stroke: #4493f8 }
+    .ferry { fill: #f0f6fc; stroke: #f0f6fc } .on { fill: #0d1117 } .onm { fill: #3d444d }
+    .good { fill: #12261e; stroke: #3fb950 } .warn { fill: #272215; stroke: #d29922 } .bad { fill: #24171c; stroke: #fa5e55 }
+    .group { stroke: #3d444d } .thin { stroke: #3d444d }
+    .l { stroke: #9198a1 } .lo { stroke: #db6d28 } .ln { stroke: #4493f8 } .lb { stroke: #fa5e55 }
+    .h { fill: #9198a1 } .ho { fill: #db6d28 } .hn { fill: #4493f8 } .hb { fill: #fa5e55 } .lab { fill: #0d1117 }
+  }
+</style>
+<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="h"/></marker><marker id="hr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="h"/></marker><marker id="ho" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="ho"/></marker><marker id="hor" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="ho"/></marker><marker id="hn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="hn"/></marker><marker id="hnr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="hn"/></marker><marker id="hb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="hb"/></marker><marker id="hbr" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M8 0 L0 4 L8 8 Z" class="hb"/></marker></defs>
+<rect x=".5" y=".5" width="999" height="399" rx="8" class="bg"/>
+<rect x="112" y="70" width="84" height="50" rx="6" class="box"/>
+<text x="154" y="99" class="b" text-anchor="middle">Draft</text>
+<rect x="209" y="70" width="84" height="50" rx="6" class="box"/>
+<text x="251" y="99" class="b" text-anchor="middle">Comparing</text>
+<path d="M196 95 L208 95" class="l" marker-end="url(#h)"/>
+<rect x="306" y="70" width="84" height="50" rx="6" class="box"/>
+<text x="348" y="91" class="b" text-anchor="middle">Shifting</text>
+<text x="348" y="107" class="b" text-anchor="middle">traffic</text>
+<path d="M293 95 L305 95" class="l" marker-end="url(#h)"/>
+<rect x="403" y="70" width="84" height="50" rx="6" class="box"/>
+<text x="445" y="91" class="b" text-anchor="middle">Copying</text>
+<text x="445" y="107" class="b" text-anchor="middle">data</text>
+<path d="M390 95 L402 95" class="l" marker-end="url(#h)"/>
+<rect x="500" y="70" width="84" height="50" rx="6" class="box"/>
+<text x="542" y="91" class="b" text-anchor="middle">Checking</text>
+<text x="542" y="107" class="b" text-anchor="middle">data</text>
+<path d="M487 95 L499 95" class="l" marker-end="url(#h)"/>
+<rect x="597" y="70" width="84" height="50" rx="6" class="box"/>
+<text x="639" y="91" class="b" text-anchor="middle">Ready to</text>
+<text x="639" y="107" class="b" text-anchor="middle">switch</text>
+<path d="M584 95 L596 95" class="l" marker-end="url(#h)"/>
+<rect x="694" y="70" width="84" height="50" rx="6" class="box"/>
+<text x="736" y="91" class="b" text-anchor="middle">Switching</text>
+<text x="736" y="107" class="b" text-anchor="middle">database</text>
+<path d="M681 95 L693 95" class="l" marker-end="url(#h)"/>
+<rect x="791" y="70" width="84" height="50" rx="6" class="box"/>
+<text x="833" y="99" class="b" text-anchor="middle">Observing</text>
+<path d="M778 95 L790 95" class="l" marker-end="url(#h)"/>
+<rect x="888" y="70" width="84" height="50" rx="6" class="good"/>
+<text x="930" y="99" class="b" text-anchor="middle">Finished</text>
+<path d="M875 95 L887 95" class="l" marker-end="url(#h)"/>
+<path d="M348 70 L348 40 L833 40 L833 68" class="l d" marker-end="url(#h)"/>
+<text x="590.5" y="32" class="m" text-anchor="middle">if only the code moves, and not the database</text>
+<text x="16" y="99" class="m">Phase</text>
+<text x="16" y="156" class="m">Moves on</text>
+<text x="154" y="156" class="b" text-anchor="middle">a person</text>
+<text x="251" y="156" class="m" text-anchor="middle">by itself</text>
+<text x="348" y="156" class="m" text-anchor="middle">by itself</text>
+<text x="445" y="156" class="m" text-anchor="middle">by itself</text>
+<text x="542" y="156" class="m" text-anchor="middle">by itself</text>
+<text x="639" y="156" class="b" text-anchor="middle">two people</text>
+<text x="736" y="156" class="m" text-anchor="middle">by itself</text>
+<text x="833" y="156" class="b" text-anchor="middle">a person</text>
+<text x="16" y="201" class="m">Users get</text>
+<rect x="112" y="180" width="181" height="34" rx="6" class="old"/>
+<text x="202.5" y="201.5" text-anchor="middle">the old service</text>
+<rect x="306" y="180" width="84" height="34" rx="6" class="box"/>
+<text x="348.0" y="201.5" text-anchor="middle">1 to 100%</text>
+<rect x="403" y="180" width="569" height="34" rx="6" class="new"/>
+<text x="687.5" y="201.5" text-anchor="middle">the new service</text>
+<text x="16" y="247" class="m">Database</text>
+<rect x="112" y="226" width="666" height="34" rx="6" class="old"/>
+<text x="445.0" y="247.5" text-anchor="middle">old</text>
+<rect x="791" y="226" width="181" height="34" rx="6" class="new"/>
+<text x="881.5" y="247.5" text-anchor="middle">new</text>
+<text x="16" y="293" class="m">Changes flow</text>
+<rect x="112" y="272" width="278" height="34" rx="6" class="box"/>
+<text x="251.0" y="293.5" text-anchor="middle">nowhere</text>
+<rect x="403" y="272" width="375" height="34" rx="6" class="box"/>
+<text x="590.5" y="293.5" text-anchor="middle">from the old to the new database</text>
+<rect x="791" y="272" width="84" height="34" rx="6" class="box"/>
+<text x="833.0" y="293.5" text-anchor="middle">new to old</text>
+<rect x="888" y="272" width="84" height="34" rx="6" class="box"/>
+<text x="930.0" y="293.5" text-anchor="middle">nowhere</text>
+<text x="16" y="339" class="m">Going back</text>
+<rect x="209" y="318" width="472" height="34" rx="6" class="good"/>
+<text x="445.0" y="339.5" text-anchor="middle">at once: everybody gets the old service again</text>
+<rect x="694" y="318" width="181" height="34" rx="6" class="warn"/>
+<text x="784.5" y="339.5" text-anchor="middle">after a short wait</text>
+<rect x="888" y="318" width="84" height="34" rx="6" class="bad"/>
+<text x="930.0" y="339.5" text-anchor="middle">no longer</text>
+<text x="16" y="380" class="m">Ferry goes back by itself from Shifting traffic on, if the new service fails more often or gets slower. A person can do it until the move is finished.</text>
+</svg>

@@ -27,7 +27,7 @@ func TestDesignColors(t *testing.T) {
 		darks[m[1]] = m[2]
 	}
 	lights := color.FindAllStringSubmatch(light, -1)
-	if len(lights) != 24 || len(darks) != 24 {
+	if len(lights) != 28 || len(darks) != 28 {
 		t.Errorf("%d light and %d dark colors in DESIGN.md", len(lights), len(darks))
 	}
 	for _, m := range lights {

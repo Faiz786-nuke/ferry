@@ -18,6 +18,7 @@ import (
 	"ferry/internal/perf"
 	"ferry/internal/routing"
 	"ferry/internal/store"
+	"ferry/internal/trail"
 )
 
 type world struct {
@@ -497,4 +498,111 @@ func TestPerformanceIsDeliveredOnce(t *testing.T) {
 	if len(a.unsent) != 0 || len(got) != 4 || got[0].Seq >= got[1].Seq || got[0].Seconds < 59 || got[3].Rows[0].Requests != 1 {
 		t.Fatalf("%d waiting, delivered %+v", len(a.unsent), got)
 	}
+}
+
+// A request that went wrong can be followed afterwards, and the ID that the
+// user sees is the same everywhere.
+func TestRequestsWorthALookAreKept(t *testing.T) {
+	w := setup(t, 100, 0)
+	kept := func(want string) trail.Record {
+		t.Helper()
+		var found trail.Record
+		wait(t, func() bool {
+			for _, r := range w.p.trails.take() {
+				if r.Kept == want {
+					found = r
+				}
+			}
+			return found.ID != ""
+		})
+		if !found.Valid(w.cfg.Routes) {
+			t.Errorf("the control plane would refuse %+v", found)
+		}
+		return found
+	}
+	w.send("GET", "/read/secret-name", "")
+	r := kept(trail.Slowest)
+	if r.Route != "/read/{x...}" || r.Version != 1 || r.Service != "new" || r.Why != trail.Everyone || len(r.Tries) != 1 || r.Tries[0].Took > r.Took {
+		t.Errorf("%+v", r)
+	}
+	if b, _ := json.Marshal(r); strings.Contains(string(b), "secret-name") {
+		t.Errorf("the path was kept: %s", b)
+	}
+
+	var seen atomic.Value
+	w.old.Store(ptr(func(_ http.ResponseWriter, r *http.Request) { seen.Store(r.Header.Get("X-Request-Id")) }))
+	w.new.Store(ptr(fail))
+	res, err := http.Get(w.URL + "/read/1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = res.Body.Close()
+	r = kept(trail.Retried)
+	if id := res.Header.Get("X-Request-Id"); id != r.ID || seen.Load() != id {
+		t.Errorf("the user saw %q, the service %q and Ferry kept %q", id, seen.Load(), r.ID)
+	}
+	if len(r.Tries) != 2 || !r.Tries[0].New || r.Tries[0].Failure != "status" || r.Tries[1].New || r.Tries[1].Start < r.Tries[0].Took {
+		t.Errorf("%+v", r.Tries)
+	}
+	w.send("POST", "/safe", "x")
+	if r = kept(trail.Failed); r.Service != "new" || r.Status != 500 {
+		t.Errorf("%+v", r)
+	}
+
+	w.new.Store(ptr(func(rw http.ResponseWriter, _ *http.Request) { fmt.Fprint(rw, `{"from":"y"}`) }))
+	w.old.Store(ptr(func(rw http.ResponseWriter, _ *http.Request) { fmt.Fprint(rw, `{"from":"x"}`) }))
+	w.send("GET", "/read/1", "", "traceparent", "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01")
+	if r = kept(trail.Asked); r.TraceID != "4bf92f3577b34da6a3ce929d0e0e4736" {
+		t.Errorf("%+v", r)
+	}
+	w.update(func(c *routing.Config) { c.Weight, c.ShadowPercent = 0, 100 })
+	w.send("GET", "/read/1", "")
+	if r = kept(trail.Differs); r.Why != trail.Nobody || r.Compared == nil || len(r.Compared.Differences) != 1 || strings.Contains(r.Compared.Differences[0], "y") {
+		t.Errorf("%+v %+v", r, r.Compared)
+	}
+
+	w.update(func(c *routing.Config) {
+		c.Hold, c.ShadowPercent = &migration.Hold{ID: "h", Limit: migration.Duration(100 * time.Millisecond)}, 0
+	})
+	w.send("GET", "/read/1", "")
+	if r = kept(trail.Waited); r.Waited < 20_000 || r.Took < r.Waited {
+		t.Errorf("%+v", r)
+	}
+}
+
+// Trouble must not fill the memory.
+func TestFewRequestsAreKept(t *testing.T) {
+	var k keeper
+	for i := range 1000 {
+		k.keep(trail.Record{Kept: trail.Failed})
+		k.keep(trail.Record{Kept: trail.Slowest, Took: int64(i)})
+	}
+	got := k.take()
+	if len(got) != perSecond[trail.Failed]+1 || got[len(got)-1].Took != 999 {
+		t.Errorf("%d requests were kept", len(got))
+	}
+	most := 1
+	for _, n := range perSecond {
+		most += n
+	}
+	if most > trail.MaxMessage {
+		t.Errorf("%d requests don't fit into a message", most)
+	}
+}
+
+// Only a switch makes a request wait. A busy computer also delays requests, and
+// they must not be blamed on a switch that never ran.
+func TestOnlyASwitchMakesRequestsWait(t *testing.T) {
+	g := &gate{changed: make(chan struct{}, 1)}
+	g.apply(routing.Config{Version: 1})
+	_, held, done, err := g.enter(t.Context())
+	if err != nil || held != 0 {
+		t.Fatalf("held for %s without a switch: %v", held, err)
+	}
+	done()
+	g.apply(routing.Config{Version: 2, Hold: &migration.Hold{ID: "h", Limit: migration.Duration(30 * time.Millisecond)}})
+	if _, held, done, err = g.enter(t.Context()); err != nil || held < 20*time.Millisecond {
+		t.Fatalf("held for %s: %v", held, err)
+	}
+	done()
 }

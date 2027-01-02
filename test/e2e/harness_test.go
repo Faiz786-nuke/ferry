@@ -302,6 +302,25 @@ func (w *world) differences() (d httpapi.Differences) {
 }
 
 // status reads the database directly, so it works while ferry-control is down.
+// traced follows a request that waited for the switch back to who caused it.
+func (w *world) traced() {
+	w.t.Helper()
+	base := "/" + w.mig.ID + "/requests"
+	var list httpapi.Requests
+	w.api(w.operator, "GET", base+"?kept=waited", nil, &list)
+	if len(list.Requests) == 0 {
+		w.t.Errorf("no request that waited was kept: %v", list.Counts)
+		return
+	}
+	var one httpapi.Trail
+	w.api(w.operator, "GET", base+"/"+list.Requests[0].ID, nil, &one)
+	if len(one.Requests) != 1 || one.Requests[0].Cause == nil || one.Requests[0].Waited == 0 || one.Requests[0].Service != "new" {
+		w.t.Errorf("the request can't be followed: %+v", one)
+		return
+	}
+	w.t.Logf("RESULT one request:\n%s", one.Text())
+}
+
 func (w *world) status() (st httpapi.Status) {
 	w.t.Helper()
 	m, err := w.st.MigrationByID(ctx, w.mig.ID)

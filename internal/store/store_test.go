@@ -260,6 +260,51 @@ func TestObserveAndDuplicateReports(t *testing.T) {
 	}
 }
 
+// Slowness counts without the old service only if it lasts for three windows.
+func TestSteadySlowness(t *testing.T) {
+	t.Parallel()
+	s := open(t)
+	m := seed(t, s)
+	m, err := s.Mutate(ctx, Change{ID: m.ID, Actor: "a", Action: "x", Apply: func(m *migration.Migration) error {
+		m.BaselineP95 = 20 * time.Millisecond
+		return start(m)
+	}})
+	if err != nil || m.BaselineP95 != 20*time.Millisecond {
+		t.Fatalf("%+v %v", m, err)
+	}
+	seq := int64(0)
+	save := func(ago time.Duration, version, n int64, bucket int) {
+		t.Helper()
+		seq++
+		if err := s.SaveReport(ctx, m.ID, Report{ProxyID: "p", Seq: seq, ConfigVersion: version, Legacy: SideCounts{Hist: []int64{}}, Candidate: SideCounts{n, 0, hist(bucket, n)}}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := s.db.Exec(ctx, `UPDATE samples SET at = now() - $3::interval WHERE migration_id=$1 AND seq=$2`, m.ID, seq, ago); err != nil {
+			t.Fatal(err)
+		}
+	}
+	want := func(d time.Duration) {
+		t.Helper()
+		if o, err := s.Observe(ctx, m); err != nil || o.SteadyP95 != d {
+			t.Fatalf("got %s, %v, want %s", o.SteadyP95, err, d)
+		}
+	}
+	w := m.Spec.Health.Window.D()
+	want(0)
+	save(w/2, m.Version, 100, 11)
+	save(w+w/2, m.Version, 100, 10)
+	save(2*w+w/2, m.Version-1, 100, 11) // measured in an earlier step
+	want(0)
+	save(2*w+w/2, m.Version, 5, 11) // too few
+	want(0)
+	save(2*w+w/2, m.Version, 15, 11)
+	want(250 * time.Millisecond) // the best of the three
+	save(3*w+w/2, m.Version, 100, 0)
+	want(250 * time.Millisecond)
+	save(w+w/2, m.Version, 9000, 2)
+	want(5 * time.Millisecond)
+}
+
 func TestTraffic(t *testing.T) {
 	t.Parallel()
 	s := open(t)

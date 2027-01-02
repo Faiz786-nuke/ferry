@@ -5,7 +5,7 @@ export FERRY_TEST_REQUIRED = 1
 CONVERTED := orders shop traps links tickets library
 CHART_ARGS := control.baseURL=https://x,control.upstreamAllow=a:1,proxy.enabled=true,proxy.projectID=p,proxy.migrationID=m,backup.enabled=true,backup.recipient=r,backup.claim=c,monitoring.rules=true,monitoring.serviceMonitor=true
 
-.PHONY: build demo test-db test-db-stop unit convert e2e ui model lint vuln chart alerts perf backup-test images scan zap kind check
+.PHONY: build demo test-db test-db-stop unit convert e2e ui docs-images model lint vuln chart alerts perf backup-test images scan zap kind check
 build: ## all programs, into bin/
 	go build -trimpath -o bin/ ./cmd/... ./examples/orders-go
 	cd examples/orders-converted && go build -trimpath -o ../../bin/orders-converted .
@@ -32,9 +32,12 @@ e2e: build test-db examples/orders-node/node_modules ## zero-downtime scenarios
 	./test/run-e2e.sh
 ui: test-db test/ui/node_modules ## accessibility, screen sizes, keyboard
 	cd test/ui && npx playwright test
+docs-images: test-db test/ui/node_modules ## the pictures in docs/guide.md
+	cd test/ui && DOCS_IMAGES="$(CURDIR)/docs/images" npx playwright test docs.spec.js
 model: ## every order of events in a database switch
 	./docs/model/check.sh $(MODEL)
 lint:
+	go mod tidy -diff
 	golangci-lint run ./...
 	for d in $(CONVERTED); do (cd examples/$$d-converted && golangci-lint run --config ../../internal/convert/target/skeleton/golangci.yml ./...) || exit 1; done
 	golangci-lint run --build-tags e2e ./test/...

@@ -23,9 +23,15 @@ import (
 	"ferry/internal/httpx"
 	"ferry/internal/migration"
 	"ferry/internal/routing"
+	"ferry/internal/trail"
 
 	"github.com/prometheus/client_golang/prometheus"
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/propagation"
+	"go.opentelemetry.io/otel/trace"
 )
 
 // maxBuffer limits what is kept in memory for a comparison or a retry.
@@ -40,6 +46,8 @@ type Options struct {
 	Record func(*http.Request, []byte)
 	// MirrorWorkers limits how many comparisons run at once.
 	MirrorWorkers int
+	// Tracing sends spans to a collector. Without one it would be wasted work.
+	Tracing bool
 }
 
 // Proxy is an http.Handler.
@@ -47,6 +55,7 @@ type Proxy struct {
 	Options
 	gate      *gate
 	stats     stats
+	trails    keeper
 	transport http.RoundTripper
 	forward   *httputil.ReverseProxy
 	mirrors   chan mirrorJob
@@ -60,6 +69,8 @@ type Proxy struct {
 	held     prometheus.Histogram
 }
 
+var tracer = otel.Tracer("ferry/proxy")
+
 // New builds a proxy that answers 503 until it gets its first config.
 func New(o Options) *Proxy {
 	if o.MirrorWorkers == 0 {
@@ -72,11 +83,11 @@ func New(o Options) *Proxy {
 		// The client's own encoding is passed through untouched.
 		DisableCompression: true,
 	}
-	p := &Proxy{Options: o, gate: newGate(), mirrors: make(chan mirrorJob, 256),
-		transport: otelhttp.NewTransport(base)}
-	p.forward = &httputil.ReverseProxy{Rewrite: p.rewrite, Transport: p.transport, ModifyResponse: p.inspect,
+	p := &Proxy{Options: o, gate: newGate(), mirrors: make(chan mirrorJob, 256)}
+	p.forward = &httputil.ReverseProxy{Rewrite: p.rewrite, ModifyResponse: p.inspect,
 		ErrorHandler: p.upstreamError, ErrorLog: slog.NewLogLogger(o.Log.Handler(), slog.LevelDebug),
 		BufferPool: &bufferPool{}, FlushInterval: 0}
+	p.setTransport(base)
 	p.seconds = prometheus.NewHistogramVec(prometheus.HistogramOpts{Name: "ferry_proxy_request_seconds", Help: "User request time by service.",
 		Buckets: []float64{.001, .0025, .005, .01, .025, .05, .1, .25, .5, 1, 2.5, 5, 10}}, []string{"service", "code"})
 	p.retries = prometheus.NewCounterVec(prometheus.CounterOpts{Name: "ferry_proxy_retries_total", Help: "Requests the old service answered after the new one failed."}, []string{"reason"})
@@ -95,11 +106,22 @@ func New(o Options) *Proxy {
 	return p
 }
 
+func (p *Proxy) setTransport(t http.RoundTripper) {
+	if p.transport = t; p.Tracing {
+		p.transport = otelhttp.NewTransport(t)
+	}
+	p.forward.Transport = p.transport
+}
+
 // Close stops background comparisons.
 func (p *Proxy) Close() { p.stop(); p.wg.Wait() }
 
 // Apply installs a config if it is newer than the current one.
 func (p *Proxy) Apply(c routing.Config) {
+	if err := c.Prepare(); err != nil {
+		p.Log.Error("config refused: a service has an invalid address", "version", c.Version, "err", err)
+		return
+	}
 	if !p.gate.apply(c) {
 		return
 	}
@@ -124,10 +146,38 @@ type attempt struct {
 	// capture keeps a copy of the body for a comparison.
 	capture *captured
 
+	// leave tells the gate that a switch needn't wait for this request.
+	leave func()
+	isNew bool // the new service
+
 	connected atomic.Bool
 	failed    bool
 	reason    string
 	status    int
+	start     time.Time
+	// answered is how long a stream took to begin. Its length says nothing
+	// about the speed of a service. Zero for everything else.
+	answered time.Duration
+	lasted   time.Duration // until the end of the answer
+}
+
+// took is the response time that counts for health and performance.
+func (a *attempt) took() time.Duration {
+	if a.answered > 0 {
+		return a.answered
+	}
+	return a.lasted
+}
+
+// streams reports whether an answer arrives bit by bit with no known end, so
+// that waiting for all of it would keep it from the user.
+func streams(res *http.Response) bool {
+	kind, _, _ := strings.Cut(res.Header.Get("Content-Type"), ";")
+	switch strings.ToLower(strings.TrimSpace(kind)) {
+	case "text/event-stream", "application/x-ndjson", "application/jsonl", "multipart/x-mixed-replace":
+		return true
+	}
+	return strings.EqualFold(res.Header.Get("X-Accel-Buffering"), "no") // what services already tell nginx
 }
 
 type captured struct {
@@ -144,7 +194,7 @@ func (p *Proxy) rewrite(pr *httputil.ProxyRequest) {
 	a := attemptOf(pr.In.Context())
 	pr.SetURL(a.target)
 	pr.Out.Host = pr.In.Host
-	if p.Trusted.ClientIP(pr.In) != (httpx.Trusted{}).ClientIP(pr.In) { // a known balancer: keep its chain
+	if len(p.Trusted) > 0 && p.Trusted.ClientIP(pr.In) != (httpx.Trusted{}).ClientIP(pr.In) { // a known balancer: keep its chain
 		pr.Out.Header["X-Forwarded-For"] = pr.In.Header["X-Forwarded-For"]
 	}
 	proto := pr.In.Header.Get("X-Forwarded-Proto")
@@ -167,12 +217,25 @@ var errRetry = errors.New("answer from the old service instead")
 func (p *Proxy) inspect(res *http.Response) error {
 	a := attemptOf(res.Request.Context())
 	a.status = res.StatusCode
+	if res.Header.Get(httpx.RequestIDHeader) == "" { // so that people can say which request they mean
+		defer res.Header.Set(httpx.RequestIDHeader, httpx.RequestID(res.Request.Context()))
+	}
 	if a.mayRetry && res.StatusCode >= 500 {
 		a.reason = "status"
 		return errRetry
 	}
+	if streams(res) {
+		a.answered = max(time.Since(a.start), 1)
+		if a.capture != nil {
+			a.capture.overflow = true // there is no whole answer to compare
+		}
+		if a.leave != nil {
+			a.leave()
+		}
+		return nil
+	}
 	if a.buffer && res.ContentLength <= maxBuffer && res.StatusCode != http.StatusSwitchingProtocols {
-		head, err := io.ReadAll(io.LimitReader(res.Body, maxBuffer+1))
+		head, err := readAll(res.Body, res.ContentLength)
 		if err != nil {
 			a.reason = "body"
 			return errRetry
@@ -187,6 +250,17 @@ func (p *Proxy) inspect(res *http.Response) error {
 		res.Body = &tee{ReadCloser: res.Body, c: c}
 	}
 	return nil
+}
+
+// readAll reads up to one byte more than may be kept. A known size saves
+// growing the memory step by step.
+func readAll(r io.Reader, size int64) ([]byte, error) {
+	var b bytes.Buffer
+	if size > 0 {
+		b.Grow(int(min(size, maxBuffer)) + bytes.MinRead)
+	}
+	_, err := b.ReadFrom(io.LimitReader(r, maxBuffer+1))
+	return b.Bytes(), err
 }
 
 type tee struct {
@@ -221,11 +295,13 @@ func (p *Proxy) writeFailure(w http.ResponseWriter, r *http.Request, err error) 
 		w.WriteHeader(499) // the user went away
 		return
 	}
-	p.Log.Warn("upstream failed", "request_id", httpx.RequestID(r.Context()), "err", err)
+	p.Log.WarnContext(r.Context(), "upstream failed", "err", err)
+	w.Header().Set(httpx.RequestIDHeader, httpx.RequestID(r.Context()))
 	http.Error(w, "The service is temporarily unavailable.", http.StatusBadGateway)
 }
 
 func (p *Proxy) try(w http.ResponseWriter, r *http.Request, a *attempt) {
+	a.start = time.Now()
 	ctx := context.WithValue(r.Context(), attemptKey{}, a)
 	ctx = httptrace.WithClientTrace(ctx, &httptrace.ClientTrace{
 		// The transport asks for another connection only when it knows that the
@@ -238,6 +314,7 @@ func (p *Proxy) try(w http.ResponseWriter, r *http.Request, a *attempt) {
 		r.Body = &unsentBody{ReadCloser: r.Body, a: a}
 	}
 	p.forward.ServeHTTP(w, r)
+	a.lasted = time.Since(a.start)
 }
 
 // unsentBody stays open when no connection was made, so another service can
@@ -258,7 +335,21 @@ func (b *unsentBody) Close() error {
 func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	start := time.Now()
 	r = httpx.WithRequestID(r)
-	cfg, done, err := p.gate.enter(r.Context())
+	var sampled bool
+	var span trace.Span
+	if p.Tracing {
+		ctx := otel.GetTextMapPropagator().Extract(r.Context(), propagation.HeaderCarrier(r.Header))
+		sampled = trace.SpanContextFromContext(ctx).IsSampled()
+		ctx, span = tracer.Start(ctx, r.Method, trace.WithSpanKind(trace.SpanKindServer))
+		defer span.End()
+		r = r.WithContext(ctx)
+	} else if h := r.Header.Get("Traceparent"); h != "" {
+		var id string
+		if id, sampled = trail.Parent(h); id != "" {
+			r = r.WithContext(httpx.WithTraceID(r.Context(), id))
+		}
+	}
+	cfg, held, done, err := p.gate.enter(r.Context())
 	if err != nil {
 		return // the user went away while waiting
 	}
@@ -268,28 +359,53 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "The service is starting.", http.StatusServiceUnavailable)
 		return
 	}
-	if waited := time.Since(start); waited > time.Millisecond {
-		p.held.Observe(waited.Seconds())
+	t := trip{start: start, waited: held, route: trail.Unlisted}
+	if t.waited > 0 {
+		p.held.Observe(t.waited.Seconds())
 	}
 	rec := &httpx.Recorder{ResponseWriter: w}
-	service := p.serve(rec, r, cfg)
+	service := p.serve(rec, r, cfg, done, &t)
 	took := time.Since(start)
+	kept := p.trails.reason(service, rec.Status, t.waited, took, sampled)
+	if kept != "" || t.mirror != nil {
+		tr := t.record(r, cfg, service, rec.Status, took)
+		tr.Kept = kept
+		if t.mirror != nil { // the comparison completes the record
+			t.mirror.trail = tr
+			p.enqueue(*t.mirror)
+		} else {
+			p.trails.keep(tr)
+		}
+	}
+	if span != nil {
+		span.SetName(r.Method + " " + t.route)
+		span.SetAttributes(attribute.String("http.request.method", r.Method), attribute.String("http.route", t.route), attribute.Int("http.response.status_code", rec.Status),
+			attribute.String("ferry.request_id", httpx.RequestID(r.Context())), attribute.String("ferry.service", service), attribute.String("ferry.why", t.why),
+			attribute.Int64("ferry.version", cfg.Version), attribute.Int64("ferry.waited_us", t.waited.Microseconds()))
+		if rec.Status >= 500 {
+			span.SetStatus(codes.Error, "")
+		}
+	}
 	p.seconds.WithLabelValues(service, strconv.Itoa(rec.Status)).Observe(took.Seconds())
-	p.Log.Info("request", "request_id", httpx.RequestID(r.Context()), "method", r.Method, "path", r.URL.Path,
-		"status", rec.Status, "service", service, "bytes", rec.Bytes, "ms", took.Milliseconds())
+	p.Log.LogAttrs(r.Context(), slog.LevelInfo, "request", slog.String("method", r.Method), slog.String("path", r.URL.Path),
+		slog.Int("status", rec.Status), slog.String("service", service), slog.String("why", t.why), slog.Int64("version", cfg.Version), slog.Int64("bytes", rec.Bytes),
+		slog.Int64("ms", took.Milliseconds()))
 }
 
-func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config) string {
-	legacy, errL := url.Parse(cfg.LegacyURL)
-	candidate, errC := url.Parse(cfg.CandidateURL)
-	if errL != nil || errC != nil {
-		p.writeFailure(w, r, errors.New("invalid upstream address"))
-		return "none"
-	}
+func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config, done func(), t *trip) string {
+	legacy, candidate := cfg.Old(), cfg.New()
 	route := routing.Match(cfg.Routes, r.Method, r.URL.Path)
 	stays := cfg.Stays(route)
 	if route == nil {
 		route = &migration.Route{}
+	} else {
+		t.route = route.Path
+	}
+	// An open stream would keep a database switch waiting for ever. On a route
+	// that only reads, it can go on: it writes nothing that could get lost.
+	var leave func()
+	if route.ReadOnly {
+		leave = done
 	}
 	if p.Record != nil {
 		body, ok := bufferBody(r)
@@ -299,27 +415,31 @@ func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config) s
 	}
 
 	if stays { // no comparison, and no effect on the health of the move
-		a := &attempt{target: legacy}
+		a := &attempt{target: legacy, leave: leave}
+		t.why = trail.Stays
+		t.add(a)
 		p.try(w, r, a)
 		if a.failed && w.Status == 0 {
 			p.writeFailure(w, r, errors.New(a.reason))
 		}
 		return "old"
 	}
-	if !p.useCandidate(r, cfg) {
-		a := &attempt{target: legacy}
+	if !p.useCandidate(r, cfg, t) {
+		a := &attempt{target: legacy, leave: leave}
+		t.add(a)
 		if cfg.ShadowPercent > 0 && route.ReadOnly && r.Method == http.MethodGet && rand.IntN(100) < cfg.ShadowPercent { //nolint:gosec // sampling, not a secret
 			a.capture = &captured{}
 		}
 		p.finish(w, r, cfg, route, a, false)
 		if c := a.capture; c != nil && !a.failed && !c.overflow && r.Context().Err() == nil {
 			c.Body = c.buf.Bytes()
-			p.enqueue(mirrorJob{cfg: cfg, route: route, req: r.Clone(context.WithoutCancel(r.Context())), legacy: c.Response, old: legacy, new: candidate})
+			t.mirror = &mirrorJob{cfg: cfg, route: route, req: r.Clone(context.WithoutCancel(r.Context())), legacy: c.Response, old: legacy, new: candidate}
 		}
 		return "old"
 	}
 
-	a := &attempt{target: candidate}
+	a := &attempt{target: candidate, leave: leave, isNew: true}
+	t.add(a)
 	if cfg.Fallback {
 		a.mayRetry = route.ReadOnly
 		a.buffer = route.ReadOnly
@@ -327,12 +447,11 @@ func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config) s
 			_, a.mayRetry = bufferBody(r)
 		}
 	}
-	start := time.Now()
 	p.try(w, r, a)
 	gone := r.Context().Err() != nil
 	if !gone { // a user who hangs up says nothing about the service
 		ok := !a.failed && a.status < 500
-		if p.stats.record(cfg, route, true, ok, time.Since(start)) {
+		if p.stats.record(cfg, route, true, ok, a.took()) {
 			p.breaker.Set(1)
 			p.Log.Error("breaker opened: this proxy stopped using the new service", "version", cfg.Version)
 			p.gate.poke()
@@ -351,29 +470,36 @@ func (p *Proxy) serve(w *httpx.Recorder, r *http.Request, cfg *routing.Config) s
 	if r.GetBody != nil {
 		r.Body, _ = r.GetBody()
 	}
-	p.finish(w, r, cfg, route, &attempt{target: legacy}, false)
+	second := &attempt{target: legacy, leave: leave}
+	t.add(second)
+	p.finish(w, r, cfg, route, second, false)
 	return "old_after_retry"
 }
 
 // finish makes the last try. Its failure is the user's answer.
 func (p *Proxy) finish(w *httpx.Recorder, r *http.Request, cfg *routing.Config, route *migration.Route, a *attempt, candidate bool) {
-	start := time.Now()
 	p.try(w, r, a)
 	if a.failed && w.Status == 0 {
 		p.writeFailure(w, r, errors.New(a.reason))
 	}
 	if r.Context().Err() == nil {
-		p.stats.record(cfg, route, candidate, !a.failed && a.status < 500, time.Since(start))
+		p.stats.record(cfg, route, candidate, !a.failed && a.status < 500, a.took())
 	}
 }
 
-func (p *Proxy) useCandidate(r *http.Request, cfg *routing.Config) bool {
-	if cfg.Weight == 0 || (cfg.Fallback && p.stats.isOpen()) {
+func (p *Proxy) useCandidate(r *http.Request, cfg *routing.Config, t *trip) bool {
+	switch {
+	case cfg.Weight == 0:
+		t.why = trail.Nobody
 		return false
-	}
-	if cfg.Weight >= 100 {
+	case cfg.Fallback && p.stats.isOpen():
+		t.why = trail.Stopped
+		return false
+	case cfg.Weight >= 100:
+		t.why = trail.Everyone
 		return true
 	}
+	t.why = trail.Share
 	key := ""
 	if cfg.Sticky.Header != "" {
 		key = r.Header.Get(cfg.Sticky.Header)
@@ -386,7 +512,8 @@ func (p *Proxy) useCandidate(r *http.Request, cfg *routing.Config) bool {
 	if key == "" {
 		key = p.Trusted.ClientIP(r)
 	}
-	return routing.Bucket(cfg.MigrationID, key) < cfg.Weight
+	t.position = routing.Bucket(cfg.MigrationID, key)
+	return t.position < cfg.Weight
 }
 
 // bufferBody makes a small request body repeatable. Large ones are left alone.
@@ -425,6 +552,7 @@ type mirrorJob struct {
 	req      *http.Request
 	legacy   compare.Response
 	old, new *url.URL
+	trail    trail.Record
 }
 
 // enqueue never blocks: under load, comparisons are dropped, not users.
@@ -433,6 +561,19 @@ func (p *Proxy) enqueue(j mirrorJob) {
 	case p.mirrors <- j:
 	default:
 		p.compares.WithLabelValues("dropped").Inc()
+		p.compared(j, time.Now(), 0, nil)
+	}
+}
+
+// compared completes the record of a request.
+func (p *Proxy) compared(j mirrorJob, began time.Time, tries int, kinds []string) {
+	r := j.trail
+	if len(kinds) > 0 {
+		r.Kept = trail.Differs
+	}
+	if r.Kept != "" {
+		r.Compared = &trail.Comparison{Start: began.Sub(r.At).Microseconds(), Took: time.Since(began).Microseconds(), Tries: tries, Differences: kinds}
+		p.trails.keep(r)
 	}
 }
 
@@ -451,8 +592,10 @@ func (p *Proxy) mirrorLoop(ctx context.Context) {
 // reads, so a difference only counts if it is still there on fresh reads of both.
 func (p *Proxy) mirror(ctx context.Context, j mirrorJob) {
 	if cur, _, _ := p.gate.current(); cur == nil || cur.ShadowPercent == 0 {
+		p.compared(j, time.Now(), 0, nil)
 		return
 	}
+	began, tries := time.Now(), 0
 	rules := compare.Rules{Headers: j.route.CompareHeaders, IgnoreFields: j.route.IgnoreFields, FormFields: j.route.FormFields}
 	old, kinds := j.legacy, []string(nil)
 	for try := range 3 {
@@ -464,6 +607,7 @@ func (p *Proxy) mirror(ctx context.Context, j mirrorJob) {
 			}
 			var err error
 			if old, err = p.fetch(ctx, j.req, j.old); err != nil {
+				p.compared(j, began, 0, nil)
 				return // the old service is the reference; without it there is no result
 			}
 		}
@@ -471,6 +615,7 @@ func (p *Proxy) mirror(ctx context.Context, j mirrorJob) {
 		if ctx.Err() != nil {
 			return
 		}
+		tries = try + 1
 		if err != nil {
 			kinds = []string{"the new service didn't answer"}
 			continue
@@ -480,12 +625,13 @@ func (p *Proxy) mirror(ctx context.Context, j mirrorJob) {
 		}
 	}
 	p.stats.comparison(j.cfg, j.route, kinds)
+	p.compared(j, began, tries, kinds)
 	if len(kinds) == 0 {
 		p.compares.WithLabelValues("same").Inc()
 		return
 	}
 	p.compares.WithLabelValues("different").Inc()
-	p.Log.Warn("responses differ", "request_id", httpx.RequestID(j.req.Context()), "method", j.req.Method, "route", j.route.Path, "difference", strings.Join(kinds, ", "))
+	p.Log.WarnContext(j.req.Context(), "responses differ", "method", j.req.Method, "route", j.route.Path, "difference", strings.Join(kinds, ", "))
 }
 
 func (p *Proxy) fetch(ctx context.Context, in *http.Request, target *url.URL) (compare.Response, error) {

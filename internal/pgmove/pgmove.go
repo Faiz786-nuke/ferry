@@ -365,7 +365,17 @@ func (m *Mover) subscribe(ctx context.Context, s Side, copyData bool) error {
 	if err := m.dropSlot(ctx, s); err != nil {
 		return err
 	}
-	_, err = m.db[s].Exec(ctx, fmt.Sprintf("CREATE SUBSCRIPTION %s CONNECTION %s PUBLICATION %s WITH (copy_data = %t, origin = none, streaming = parallel)",
+	// Left to itself, CREATE SUBSCRIPTION creates the slot on the other server
+	// in the middle of its own transaction. Creating a slot waits for every open
+	// transaction on a server, so two moves in opposite directions could wait
+	// for each other for ever.
+	if _, err := m.db[s.Other()].Exec(ctx, `SELECT pg_create_logical_replication_slot($1, 'pgoutput')`, m.sub[s]); err != nil {
+		if ctx.Err() != nil {
+			return fmt.Errorf("a transaction that is still open on the server of the %s keeps replication from starting: %w", s.Other(), err)
+		}
+		return fmt.Errorf("replication slot on the %s: %w", s.Other(), err)
+	}
+	_, err = m.db[s].Exec(ctx, fmt.Sprintf("CREATE SUBSCRIPTION %s CONNECTION %s PUBLICATION %s WITH (create_slot = false, copy_data = %t, origin = none, streaming = parallel)",
 		q(m.sub[s]), lit(m.remote[s.Other()]), q(m.pub[s.Other()]), copyData), pgx.QueryExecModeSimpleProtocol)
 	return err
 }
@@ -395,6 +405,29 @@ func (m *Mover) StartCopy(ctx context.Context) error {
 		return err
 	}
 	return m.subscribe(ctx, Target, true)
+}
+
+// Analyze collects the statistics that PostgreSQL plans queries with, and
+// returns the tables that still have none. They aren't copied, and autovacuum
+// gets to a new table later and to a partitioned one never. Without them, the
+// first queries after the switch can be far slower than on the old database.
+func (m *Mover) Analyze(ctx context.Context) (without []string, err error) {
+	ts, err := tables(ctx, m.db[Target], m.opt.Schemas)
+	if err != nil {
+		return nil, err
+	}
+	for _, t := range ts {
+		if _, err := m.db[Target].Exec(ctx, "ANALYZE "+t.ident()); err != nil {
+			return nil, fmt.Errorf("analyze %s: %w", t, err)
+		}
+	}
+	// PostgreSQL only warns if the user may not analyze a table.
+	rows, err := m.db[Target].Query(ctx, `SELECT format('%I.%I', n.nspname, c.relname) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+		WHERE c.relkind IN ('r','p') AND n.nspname = ANY($1) AND c.reltuples < 0 ORDER BY 1`, m.opt.Schemas)
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, pgx.RowTo[string])
 }
 
 // StartReverse sends later writes on the new database back to the old one. It
