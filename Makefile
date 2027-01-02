@@ -37,6 +37,7 @@ docs-images: test-db test/ui/node_modules ## the pictures in docs/guide.md
 model: ## every order of events in a database switch
 	./docs/model/check.sh $(MODEL)
 lint:
+	go mod tidy -diff
 	golangci-lint run ./...
 	for d in $(CONVERTED); do (cd examples/$$d-converted && golangci-lint run --config ../../internal/convert/target/skeleton/golangci.yml ./...) || exit 1; done
 	golangci-lint run --build-tags e2e ./test/...
